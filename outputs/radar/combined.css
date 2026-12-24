@@ -1,0 +1,47 @@
+.wkModes{display:inline-flex;gap:3px;padding:4px;border-radius:11px;margin-top:15px;background:#e4ebe2}
+.wkModes button{font-size:14px;color:#526a61;font-weight:600;padding:8px 16px;border-radius:8px}
+.wkModes [aria-pressed=true]{background:var(--green);color:#fff}
+.wkModes small{font:12px Arial;margin-left:7px;opacity:.85}
+#crossView .layout{margin-top:14px}
+#crossSearchLabel{width:285px}#crossSearch{width:100%;min-width:0}
+#crossSaved{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--green)}
+#crossSaved[aria-pressed=true]{background:#e8eee3}
+#crossCount{margin-left:auto;font-size:13px;color:var(--grey)}
+#crossList .row{gap:12px;align-items:center;padding:17px 16px}
+.crRank{color:#778c80;font:600 18px Georgia,serif;align-self:flex-start;text-align:center;min-width:24px}
+#crossList .row:nth-of-type(-n+3) .crRank{color:#a35529}
+.crContext{display:flex;flex-wrap:wrap;font-size:12px;color:#62766c;gap:4px 11px;line-height:1.55}
+.crContext b{font-weight:600;color:#226553}
+.crValue{text-align:right;color:#697c74;font-size:11px;min-width:56px}
+.crValue strong{display:block;color:#a45526;font:600 19px/1.5 Georgia,serif}
+#crossList .book{font-size:12px;color:#6e7566}
+#crossDetail .label{line-height:1.6}
+#crossDetail .tag{font-size:13px;line-height:1.6}
+.crEvidence{margin-top:22px;border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--green)}
+.crEvidence .hint{margin:6px 0 10px;line-height:1.8}
+.crSource{padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}
+.crSource:last-child{border-bottom:0}
+.crRaw{line-height:1.6;overflow-wrap:anywhere;margin:5px 0}
+.crRaw a{font-size:13px;color:#334940}.crRaw a:hover{text-decoration:underline}
+.crSource a svg{vertical-align:middle;margin-left:3px}
+.crFacts{display:flex;justify-content:space-between;gap:6px;color:var(--grey);flex-wrap:wrap}
+@media(max-width:650px){
+ .wkModes{display:flex}.wkModes button{flex:1}
+ #crossSearchLabel{flex:1 0 100%}
+ #crossView .wkControls{gap:7px}
+ #crossView select{max-width:37%;padding:6px 4px;font-size:12px}
+ #crossList .row{gap:6px;padding:13px 9px}
+ #crossList h3{font-size:15px}
+ .crRank{min-width:18px;font-size:15px}
+ .crValue{min-width:39px}.crValue strong{font-size:15px}
+ #crossCount{font-size:11px}
+ #crossSaved{font-size:12px;padding:6px}
+}
+
+.crTopics{display:block;color:#526c61;font-size:12px;line-height:1.8}
+.crQuestion{border-top:1px solid var(--line);padding:14px 0 17px}
+.crQuestion b{font-size:13px;color:var(--green)}
+.crQuestion .basic{font-size:12px;display:flex;align-items:center;gap:5px;padding:4px 6px}
+.crQuestion h3{font-size:17px;line-height:1.55;margin:6px 0;color:#183c33}
+.crQuestion p{color:#53635d;font-size:14px;line-height:1.75;margin:0}
+.crRead{font-size:13px;color:#526c61;background:#f2f6ee;padding:8px 10px;margin-top:9px;line-height:1.7}

@@ -1,0 +1,12 @@
+# Local backups, logs, locks and transient scrape caches
+work/
+outputs/radar/weekly_cache/
+outputs/radar/queue.json
+outputs/radar/__pycache__/
+*.pyc
+*.tmp
+*.part
+*.lock
+*.log
+.DS_Store
+Thumbs.db

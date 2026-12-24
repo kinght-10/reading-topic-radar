@@ -1,0 +1,30 @@
+#weekActions button{white-space:nowrap}
+.wkControls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:15px 0 12px}
+#weekSearchLabel{width:275px}#weekSearchLabel input{width:100%;min-width:0}
+.wkFullLabel{display:flex;align-items:center;gap:4px;font-size:13px;color:#475f55;cursor:pointer;white-space:nowrap}
+.wkFullLabel input{accent-color:var(--green);height:15px;width:15px}
+#weekCount{font-size:13px;margin-left:auto;color:var(--grey)}
+.wkNote{font-size:13px;color:#50685e;line-height:1.7;margin-bottom:16px}
+#weekGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start;padding-bottom:38px}
+#weekGrid>.empty{grid-column:1/-1}
+.wkCard{border:1px solid var(--line);border-radius:15px;background:#fffefa;box-shadow:0 3px 9px #253d330a;overflow:hidden}
+.wkHead{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:15px 16px;background:#fafbf5;color:var(--grey);font-size:12px}
+.wkHead h2{font-size:17px;color:#203c33;font-weight:650;line-height:1.45;margin:0 0 2px}
+.wkIcon{width:33px;height:33px;display:grid;place-items:center;color:white;border-radius:10px;font-size:16px;font-weight:650}
+.wkSpan{text-align:right;margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wkSpan>div{display:flex;gap:3px;margin-top:6px}
+.wkSpan i{background:#e4e9df;width:8px;height:5px;border-radius:1px}.wkSpan i.ok{background:#49826c}
+.wkEntry{border-bottom:1px solid #ebeee7}.wkEntry[open]{background:#f6f9f2}
+.wkEntry summary{list-style:none;display:flex;align-items:baseline;gap:9px;cursor:pointer;padding:12px 14px}
+.wkEntry summary::-webkit-details-marker{display:none}.wkEntry summary:hover{background:#f3f7ef}
+.wkNumber{color:#809188;font:600 15px/1.5 Arial;text-align:center;flex:0 0 19px}
+.wkEntry:nth-of-type(-n+3) .wkNumber{color:#b35e24}
+.wkBody{flex:1;min-width:0}.wkTitle{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.52;color:#213e34;font-size:15px;font-weight:550;overflow-wrap:anywhere}
+.wkEntry[open] .wkTitle{display:block}.wkArrow{font:16px Arial;color:#89a195;align-self:center}.wkEntry[open] .wkArrow{transform:rotate(180deg)}
+.wkSub{font-size:12px;color:var(--grey);display:block;margin-top:4px}.wkSub strong{color:#346555;font-weight:550}
+.wkMore{margin:-1px 16px 13px 42px;line-height:1.65;font-size:12px;color:#617167;overflow-wrap:anywhere}
+.wkMore>div,.wkMore a,.wkMore button{display:flex;align-items:center;gap:3px;flex-wrap:wrap;color:var(--green);font-size:12px}.wkMore>div{margin-top:8px;gap:14px}
+.wkFoot{padding:11px 16px;line-height:1.6;font-size:11px;color:#6a7d73;word-spacing:2px}
+@media(max-width:1120px){#weekGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:700px){#weekGrid{grid-template-columns:minmax(0,1fr)}.wkControls{gap:10px}#weekSearchLabel{flex:1 1 100%}#weekActions button svg{display:none}#weekActions{gap:10px}#weekCount{font-size:11px}#weekPlatform{max-width:130px}.wkControls .wkFullLabel{font-size:12px}.wkNote{font-size:12px}}
+
