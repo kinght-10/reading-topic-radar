@@ -67,8 +67,9 @@ function render(){
  for(const option of $('#cap').options)option.disabled=+option.value<minFans();
  if(cap()<minFans())$('#cap').value=10000;
  for(const r of data.items)r.hot=heatFor(r,minFans());
- let v=$('#query input').value.trim().toLowerCase(),p=+$('#platform').value,d=+$('#days').value;
- let pool=data.items.filter(r=>(!fresh||r.picked===data.at.slice(0,10))&&(!only||saved.has(r.id))&&(p<0||r.p===p)&&(!d||Date.parse(data.at.slice(0,10))-Date.parse(r.date)<d*86400000)&&[topicNames(r),...r.keywords,r.headline,r.book,r.author,r.title,r.hook,r.angle].join(' ').toLowerCase().includes(v));
+ let v=$('#query input').value.trim().toLowerCase(),p=+$('#platform').value,dmode=$('#days').value,from=$('#legacyFrom').value,to=$('#legacyTo').value;
+ let d=dmode==='custom'?0:+dmode,useRange=dmode==='custom'||!!from||!!to;
+ let pool=data.items.filter(r=>(!fresh||r.picked===data.at.slice(0,10))&&(!only||saved.has(r.id))&&(p<0||r.p===p)&&(useRange?((!from||r.date>=from)&&(!to||r.date<=to)):(!d||Date.parse(data.at.slice(0,10))-Date.parse(r.date)<d*86400000))&&[topicNames(r),...r.keywords,r.headline,r.book,r.author,r.title,r.hook,r.angle].join(' ').toLowerCase().includes(v));
  const a=pool.filter(r=>cat<0||r.cats.includes(cat));
  const active=pool.filter(r=>matches(r,mode));
  $('#fresh').textContent=fresh?'取消仅看本期':'本期新增 '+data.items.filter(r=>r.picked===data.at.slice(0,10)).length+' 题';
@@ -92,7 +93,7 @@ function render(){
  $('#list').innerHTML=shown.map(row).join('')||(a.length?'<div class="empty">'+(p===1&&mode<2?'当前没有达到门槛的已核实视频号作品。':'此分组暂无匹配的选题。')+'<button class="basic" id="seePool">查看当前筛选下的 '+a.length+' 个选题</button></div>':'<div class="empty">'+(only&&!saved.size?'点选题旁的书签，就能留到下次再看。':'当前没有符合条件的选题。')+'<button class="basic" id="reset">查看全部选题</button></div>');
  show(shown.find(x=>x.id===focusId))
 }
-function reset(){fresh=false;cat=-1;mode=3;only=false;$('#query input').value='';$('#platform').value=-1;$('#days').value=0;$('#floor').value=1000;$('#cap').value=10000;$('#sorter').value='default'}
+function reset(){fresh=false;cat=-1;mode=3;only=false;$('#query input').value='';$('#platform').value=-1;$('#days').value='0';$('#legacyFrom').value='';$('#legacyTo').value='';$('#floor').value=1000;$('#cap').value=10000;$('#sorter').value='default'}
 document.addEventListener('click',e=>{
  let t=e.target.closest('button');if(!t||(!t.closest('#legacy')&&!t.closest('#oldactions')))return;
  if(t.dataset.star)return toggleSave(t.dataset.star);
@@ -128,7 +129,7 @@ async function copyLegacyPrompt(r){
  try{await navigator.clipboard.writeText(txt);toast('已复制创作启动 Prompt')}catch{let t=document.createElement('textarea');t.value=txt;document.body.append(t);t.select();let ok=document.execCommand('copy');t.remove();toast(ok?'已复制创作启动 Prompt':'复制受限，请手动复制')}
 }
 window.legacyFocus=id=>{
- fresh=false;cat=-1;only=false;$('#query input').value='';$('#platform').value=-1;$('#days').value=0;$('#floor').value=0;
+ fresh=false;cat=-1;only=false;$('#query input').value='';$('#platform').value=-1;$('#days').value='0';$('#legacyFrom').value='';$('#legacyTo').value='';$('#floor').value=0;
  const target=data.items.find(x=>x.id===id);
  mode=(target&&matches(target,0))?0:3;
  focusId=id;render();
@@ -151,5 +152,9 @@ window.legacyStep=delta=>{
 };
 $('#query').insertAdjacentHTML('afterbegin',icon('find',16));
 const legacyMeta=data.at+' 更新　·　精选 <b>'+data.items.length+'</b> 题';
-for(let el of document.querySelectorAll('#legacy select,#legacy input'))el.addEventListener('input',()=>{focusId='';render()});
+for(let el of document.querySelectorAll('#legacy select,#legacy input'))el.addEventListener('input',e=>{
+ if(e.target.id==='legacyFrom'||e.target.id==='legacyTo'){$('#days').value=($('#legacyFrom').value||$('#legacyTo').value)?'custom':'0'}
+ else if(e.target.id==='days'&&e.target.value!=='custom'){$('#legacyFrom').value='';$('#legacyTo').value=''}
+ focusId='';render()
+});
 render();

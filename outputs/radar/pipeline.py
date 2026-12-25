@@ -113,6 +113,56 @@ def do_digest():
     return 0
 
 
+def check_embedded_js(html_path):
+    node = shutil.which('node')
+    if not node:
+        print(f'跳过 node 语法校验（未安装 node），产物 {html_path.stat().st_size} 字节')
+        return 0
+    html = html_path.read_text(encoding='utf-8')
+    m = re.search(r'<script>(.*)</script>', html, re.S)
+    if not m:
+        print(f'[ERR] {html_path.name} 中未找到 <script> 块')
+        return 1
+    tmp = Path(tempfile.gettempdir()) / 'radar_pipeline_check.js'
+    tmp.write_text(m.group(1), encoding='utf-8')
+    nr = subprocess.run([node, '--check', str(tmp)], capture_output=True, text=True)
+    if nr.returncode != 0:
+        print(f'[ERR] {html_path.name} JS 语法校验失败:', nr.stderr)
+        return 1
+    print(f'JS 语法校验通过 (node --check exit=0)，产物 {html_path.stat().st_size} 字节')
+    return 0
+
+
+def do_verify(strict_style=False):
+    print('=== 1. 运行 lint.py ===')
+    lr = run_py('lint.py', *(['--strict-style'] if strict_style else []))
+    print(lr.stdout.strip())
+    if lr.returncode != 0:
+        print('[FAIL] lint.py 未通过')
+        return lr.returncode
+
+    node = shutil.which('node')
+    if node:
+        print('=== 2. 校验前端源码 JS 语法 ===')
+        for js_file in sorted(ROOT.glob('*.js')):
+            nr = subprocess.run([node, '--check', str(js_file)], capture_output=True, text=True)
+            if nr.returncode != 0:
+                print(f'[ERR] {js_file.name} 语法校验失败:', nr.stderr)
+                return 1
+        print('前端源码 JS 语法校验通过')
+
+    print('=== 3. 校验已构建 HTML 产物与一致性 ===')
+    web_index = ROOT.parent.parent / 'index.html'
+    for p in (HTML_OUT, web_index):
+        if not p.exists():
+            print(f'[ERR] 缺少构建产物: {p}')
+            return 1
+    if HTML_OUT.read_bytes() != web_index.read_bytes():
+        print('[ERR] index.html 与 outputs/读书选题雷达.html 内容不一致，请运行 pipeline.py --build 同步')
+        return 1
+    return check_embedded_js(web_index)
+
+
 def do_build(strict_style=False):
     print('=== 1. 运行 lint.py ===')
     lr = run_py('lint.py', *(['--strict-style'] if strict_style else []))
@@ -129,23 +179,7 @@ def do_build(strict_style=False):
         return br.returncode
 
     print('=== 3. 校验内嵌 JS 语法 ===')
-    node = shutil.which('node')
-    if node:
-        html = HTML_OUT.read_text(encoding='utf-8')
-        m = re.search(r'<script>(.*)</script>', html, re.S)
-        if not m:
-            print('[ERR] 未找到 <script> 块')
-            return 1
-        tmp = Path(tempfile.gettempdir()) / 'radar_pipeline_check.js'
-        tmp.write_text(m.group(1), encoding='utf-8')
-        nr = subprocess.run([node, '--check', str(tmp)], capture_output=True, text=True)
-        if nr.returncode != 0:
-            print('[ERR] JS 语法校验失败:', nr.stderr)
-            return 1
-        print(f'JS 语法校验通过 (node --check exit=0)，产物 {HTML_OUT.stat().st_size} 字节')
-    else:
-        print(f'跳过 node 语法校验（未安装 node），产物 {HTML_OUT.stat().st_size} 字节')
-    return 0
+    return check_embedded_js(HTML_OUT)
 
 
 def do_push():
@@ -177,11 +211,12 @@ def main():
     p.add_argument('--collect', action='store_true', help='自动备份并顺序运行采集脚本')
     p.add_argument('--scan-limit', type=int, default=66, help='scan.py 每次扫描上限')
     p.add_argument('--digest', action='store_true', help='生成精简 Markdown 审阅简报 work/latest_digest.md')
+    p.add_argument('--verify', action='store_true', help='无损质检：运行 lint + 源码/内嵌 JS 语法与产物一致性校验')
     p.add_argument('--build', action='store_true', help='运行 lint + build + JS 校验')
-    p.add_argument('--strict-style', action='store_true', help='构建时严格拦截语义磨损词')
+    p.add_argument('--strict-style', action='store_true', help='构建或校验时严格拦截语义磨损词')
     p.add_argument('--push', action='store_true', help='提交并推送最新构建结果至 GitHub')
     a = p.parse_args()
-    if not (a.collect or a.digest or a.build or a.push):
+    if not (a.collect or a.digest or a.verify or a.build or a.push):
         p.print_help()
         return 1
     code = 0
@@ -189,6 +224,8 @@ def main():
         code = do_collect(a.scan_limit) or code
     if a.digest:
         code = do_digest() or code
+    if a.verify:
+        code = do_verify(a.strict_style) or code
     if a.build:
         code = do_build(a.strict_style) or code
     if a.push and code == 0:

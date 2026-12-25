@@ -1,0 +1,154 @@
+name: Daily Radar Collect & Publish
+
+on:
+  schedule:
+    # 每天北京时间 21:00（UTC 13:00），补齐 7 天周榜滚动快照并刷新网页
+    - cron: '0 13 * * *'
+  workflow_dispatch:
+    inputs:
+      build_and_push:
+        description: '采集完成后自动重建 index.html 并推送更新'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radar-content-update
+  cancel-in-progress: false
+
+jobs:
+  daily-collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      TZ: Asia/Shanghai
+      PYTHONUTF8: '1'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+
+      - name: Restore rolling weekly_cache
+        uses: actions/cache/restore@v4
+        with:
+          path: outputs/radar/weekly_cache
+          key: radar-weekly-cache-${{ github.run_id }}
+          restore-keys: |
+            radar-weekly-cache-
+
+      - name: Run daily zero-token collector
+        id: collect
+        shell: bash
+        run: |
+          mkdir -p work
+          set +e
+          python -X utf8 outputs/radar/daily_collect.py | tee work/ci_daily_stdout.log
+          rc=${PIPESTATUS[0]}
+          set -e
+          echo "rc=${rc}" >> "$GITHUB_OUTPUT"
+          if [ "$rc" -ne 0 ]; then
+            echo "::warning::daily_collect.py 返回非零状态码 (${rc})，部分平台可能暂时受限，继续尝试构建验证"
+          fi
+
+      - name: Check weekly_cache presence
+        id: cache-check
+        if: always()
+        shell: bash
+        run: |
+          if [ -d outputs/radar/weekly_cache ] && [ -n "$(ls -A outputs/radar/weekly_cache 2>/dev/null)" ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Save rolling weekly_cache
+        if: always() && steps.cache-check.outputs.exists == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: outputs/radar/weekly_cache
+          key: radar-weekly-cache-${{ github.run_id }}
+
+      - name: Build and validate radar HTML
+        id: build
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.build_and_push }}
+        shell: bash
+        run: |
+          mkdir -p work
+          set +e
+          python -X utf8 outputs/radar/pipeline.py --build | tee work/ci_build_stdout.log
+          rc=${PIPESTATUS[0]}
+          set -e
+          echo "rc=${rc}" >> "$GITHUB_OUTPUT"
+          if [ "$rc" -ne 0 ]; then
+            echo "::warning::pipeline.py --build 未通过 (${rc})，保留原网页不推送"
+          fi
+
+      - name: Commit and push updated data & Pages HTML
+        id: push
+        if: ${{ (github.event_name != 'workflow_dispatch' || inputs.build_and_push) && steps.build.outputs.rc == '0' }}
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add index.html "outputs/读书选题雷达.html" outputs/radar/*.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "无新增变更需要提交"
+            exit 0
+          fi
+
+          bj_stamp="$(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')"
+          git commit -m "chore(radar): daily automated update (${bj_stamp} CST)"
+          git pull --rebase --autostash origin main
+          git push origin main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Write job summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## 读书选题雷达 · 每日自动采集报告"
+            echo ""
+            echo "- **北京时间**: $(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M:%S CST')"
+            echo "- **采集退出码**: \`${{ steps.collect.outputs.rc || 'N/A' }}\`"
+            echo "- **构建退出码**: \`${{ steps.build.outputs.rc || 'skipped' }}\`"
+            echo "- **已推送更新**: \`${{ steps.push.outputs.changed || 'false' }}\`"
+            echo ""
+            if [ -f work/ci_daily_stdout.log ]; then
+              echo "### 采集日志"
+              echo '```text'
+              cat work/ci_daily_stdout.log
+              echo '```'
+            fi
+            echo "### 15 平台周榜覆盖概览"
+            echo '```text'
+            python -X utf8 outputs/radar/weekly.py || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Fail if both collection and build failed
+        if: ${{ steps.collect.outputs.rc != '0' && steps.build.outputs.rc != '0' }}
+        shell: bash
+        run: |
+          echo "::error::采集与构建均失败，请查看上方日志排查网络或数据门禁错误。"
+          exit 1

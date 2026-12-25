@@ -62,8 +62,9 @@ function matchtab(r,label){
  return label===r.type
 }
 function draw(){
- const term=$('#qsearch').value.toLowerCase().trim().split(/\s+/).filter(Boolean),platform=$('#qsource').value,days=+$('#qtime').value,sort=$('#qsort').value;
- let all=qs.filter(r=>(!fav||stars.has(r.id))&&(group==='全部'||r.cat===group)&&(!platform||platformsOf(r).includes(platform))&&(!days||(Date.parse(today)-Date.parse(pd(r)))<days*86400000)&&(!term.length||term.every(word=>[r.q,r.cat,r.need,r.scene,r.plan,r.book,...refs(r).flatMap(x=>[x.p,x.kind,x.label])].join(' ').toLowerCase().includes(word))));
+ const term=$('#qsearch').value.toLowerCase().trim().split(/\s+/).filter(Boolean),platform=$('#qsource').value,tmode=$('#qtime').value,from=$('#qFrom').value,to=$('#qTo').value,sort=$('#qsort').value;
+ const days=tmode==='custom'?0:+tmode,useRange=tmode==='custom'||!!from||!!to;
+ let all=qs.filter(r=>(!fav||stars.has(r.id))&&(group==='全部'||r.cat===group)&&(!platform||platformsOf(r).includes(platform))&&(useRange?((!from||pd(r)>=from)&&(!to||pd(r)<=to)):(!days||(Date.parse(today)-Date.parse(pd(r)))<days*86400000))&&(!term.length||term.every(word=>[r.q,r.cat,r.need,r.scene,r.plan,r.book,...refs(r).flatMap(x=>[x.p,x.kind,x.label])].join(' ').toLowerCase().includes(word))));
  const tabs=['全部','待回答','原帖提问','多平台','已回答'];
  const groups=unique(qs.map(x=>x.cat));
  $('#qgroup').innerHTML=['全部',...groups].map(g=>'<button class="'+(g===group?'on':'')+'" data-group="'+esc(g)+'">'+esc(g==='全部'?'全部生活场景':g)+'</button>').join('');
@@ -82,7 +83,7 @@ function draw(){
  $('#qlist').innerHTML=shown.slice(0,size).map(card).join('')+(shown.length>size?'<button id="qmore">再看 '+Math.min(35,shown.length-size)+' 条 ↓</button>':'')||'<div class="empty">当前筛选没有结果。<button class="basic" id="qreset">显示全部</button></div>';
  detail(shown.find(x=>x.id===selected))
 }
-function clear(){group='全部';tab='全部';size=35;selected='';fav=false;$('#qsearch').value='';$('#qtime').value=0;$('#qsource').value='';$('#qsort').value='default'}
+function clear(){group='全部';tab='全部';size=35;selected='';fav=false;$('#qsearch').value='';$('#qtime').value='0';$('#qFrom').value='';$('#qTo').value='';$('#qsource').value='';$('#qsort').value='default'}
 function viewAs(v){
  closeSheet();close();combinedView.close();const old=v==='legacy',weekly=v==='week',ana=v==='analysis',isQ=v==='questions';
  $('#weekActions').hidden=!weekly;$('#week').hidden=!weekly;
@@ -110,7 +111,11 @@ $('#inbox').addEventListener('click',e=>{
  else if(b.id==='qreset'){clear();tab='全部'}else return;
  size=35;selected='';draw()
 });
-for(let el of document.querySelectorAll('#inbox select,#inbox input'))el.addEventListener('input',()=>{size=35;selected='';draw()});
+for(let el of document.querySelectorAll('#inbox select,#inbox input'))el.addEventListener('input',e=>{
+ if(e.target.id==='qFrom'||e.target.id==='qTo'){$('#qtime').value=($('#qFrom').value||$('#qTo').value)?'custom':'0'}
+ else if(e.target.id==='qtime'&&e.target.value!=='custom'){$('#qFrom').value='';$('#qTo').value=''}
+ size=35;selected='';draw()
+});
 $('#qshade').onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 $('#qlabel').insertAdjacentHTML('afterbegin',icon('find',16));
 $('#qstars').onclick=()=>{const was=fav;clear();tab='全部';fav=!was;draw()};

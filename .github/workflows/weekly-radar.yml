@@ -1,0 +1,244 @@
+name: Weekly Radar Full Collect & Friday Digest
+
+on:
+  schedule:
+    # 每周五北京时间 06:00（UTC 周四 22:00），执行全量采集、生成审阅简报并触发周五选题分析待办
+    - cron: '0 22 * * 4'
+  workflow_dispatch:
+    inputs:
+      scan_limit:
+        description: 'B站 scan.py 本次扫描上限'
+        type: string
+        default: '66'
+      create_issue:
+        description: '自动创建/更新周五选题分析任务 GitHub Issue'
+        type: boolean
+        default: true
+      push_changes:
+        description: '构建通过后自动提交并推送到 main'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: radar-content-update
+  cancel-in-progress: false
+
+jobs:
+  weekly-pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      TZ: Asia/Shanghai
+      PYTHONUTF8: '1'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+
+      - name: Restore rolling weekly_cache
+        uses: actions/cache/restore@v4
+        with:
+          path: outputs/radar/weekly_cache
+          key: radar-weekly-cache-${{ github.run_id }}
+          restore-keys: |
+            radar-weekly-cache-
+
+      - name: Run weekly full collection and digest
+        id: collect
+        shell: bash
+        env:
+          SCAN_LIMIT: ${{ inputs.scan_limit || '66' }}
+        run: |
+          mkdir -p work
+          set +e
+          python -X utf8 outputs/radar/pipeline.py --collect --scan-limit "${SCAN_LIMIT}" --digest | tee work/ci_weekly_stdout.log
+          rc=${PIPESTATUS[0]}
+          set -e
+          echo "rc=${rc}" >> "$GITHUB_OUTPUT"
+          if [ "$rc" -ne 0 ]; then
+            echo "::warning::pipeline.py --collect --digest 返回非零状态码 (${rc})，请查看日志"
+          fi
+
+      - name: Check weekly_cache presence
+        id: cache-check
+        if: always()
+        shell: bash
+        run: |
+          if [ -d outputs/radar/weekly_cache ] && [ -n "$(ls -A outputs/radar/weekly_cache 2>/dev/null)" ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Save rolling weekly_cache
+        if: always() && steps.cache-check.outputs.exists == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: outputs/radar/weekly_cache
+          key: radar-weekly-cache-${{ github.run_id }}
+
+      - name: Build and validate radar HTML
+        id: build
+        shell: bash
+        run: |
+          mkdir -p work
+          set +e
+          python -X utf8 outputs/radar/pipeline.py --build | tee work/ci_build_stdout.log
+          rc=${PIPESTATUS[0]}
+          set -e
+          echo "rc=${rc}" >> "$GITHUB_OUTPUT"
+          if [ "$rc" -ne 0 ]; then
+            echo "::warning::pipeline.py --build 未通过 (${rc})，保留原网页"
+          fi
+
+      - name: Upload latest_digest.md artifact
+        if: always() && hashFiles('work/latest_digest.md') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly-digest-${{ github.run_id }}
+          path: work/latest_digest.md
+          retention-days: 30
+
+      - name: Commit and push updated data & Pages HTML
+        id: push
+        if: ${{ (github.event_name != 'workflow_dispatch' || inputs.push_changes) && steps.build.outputs.rc == '0' }}
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add index.html "outputs/读书选题雷达.html" outputs/radar/*.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "无新增变更需要提交"
+            exit 0
+          fi
+
+          bj_stamp="$(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')"
+          git commit -m "chore(radar): friday weekly automated update (${bj_stamp} CST)"
+          git pull --rebase --autostash origin main
+          git push origin main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Publish weekly digest to GitHub Issue
+        if: ${{ (github.event_name != 'workflow_dispatch' || inputs.create_issue) && hashFiles('work/latest_digest.md') != '' }}
+        uses: actions/github-script@v7
+        env:
+          COLLECT_RC: ${{ steps.collect.outputs.rc || 'N/A' }}
+          BUILD_RC: ${{ steps.build.outputs.rc || 'N/A' }}
+          PUSH_CHANGED: ${{ steps.push.outputs.changed || 'false' }}
+        with:
+          script: |
+            const fs = require('fs');
+            const { owner, repo } = context.repo;
+            const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const bjDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' }).format(new Date());
+            const issueTitle = `【周五选题分析任务】读书选题雷达 ${bjDate}`;
+            const labelName = 'weekly-digest';
+
+            try {
+              await github.rest.issues.createLabel({
+                owner,
+                repo,
+                name: labelName,
+                color: '0e8a16',
+                description: '每周五自动生成的读书选题雷达审阅简报与 Antigravity 分析任务'
+              });
+            } catch (e) {
+              if (e.status !== 422) core.warning(`Label setup skipped: ${e.message}`);
+            }
+
+            let digest = fs.readFileSync('work/latest_digest.md', 'utf8');
+            const header = [
+              `> 本期周五全量采集与审阅简报由 GitHub Actions 自动生成，已准备就绪，可直接交由 **Antigravity** 自动完成本周 \`laoming-write\` 深度选题分析。`,
+              `> - 运行记录：[Actions Run #${context.runNumber}](${runUrl})（完整简报见 Artifacts \`weekly-digest-${context.runId}\`）`,
+              `> - 采集退出码：\`${process.env.COLLECT_RC}\` ｜ 构建退出码：\`${process.env.BUILD_RC}\` ｜ 自动推送：\`${process.env.PUSH_CHANGED}\``,
+              '',
+              '### 一键交给 Antigravity 跑本周五选题分析',
+              '```text',
+              `请执行仓库内置技能 friday-topic-analysis，完成 ${bjDate} 这期「读书选题雷达」的周五选题分析：先拉取 main 最新每日抓取数据，生成并阅读审阅简报，更新 week_aliases.json、cross_topics.json、questions.json 与 analysis.json，跑通 pipeline.py --build --strict-style 质检门禁后提交更新并回复本期摘要。`,
+              '```',
+              '',
+              '### 本周五编审待办 Checklist',
+              '- [ ] 复核近 7 天各平台日榜与 `week_aliases.json` 重复事件归并',
+              '- [ ] 更新 `cross_topics.json` 跨平台综合热点与读者真问题',
+              '- [ ] 审阅待核实抖音/视频号高潜清单并补充 `questions.json` / `verified.json` / `ideas.json`',
+              `- [ ] 按 laoming-write 框架向 \`analysis.json\` 前置写入本期（\`${bjDate}\`）深度选题分析`,
+              '- [ ] 运行 `pipeline.py --build --strict-style` 并发布到 GitHub Pages',
+              '',
+              '---',
+              ''
+            ].join('\n');
+
+            const maxLen = 60000;
+            if (header.length + digest.length > maxLen) {
+              const allowed = maxLen - header.length - 120;
+              digest = digest.slice(0, allowed) + '\n```\n\n> ⚠️ 简报内容过长已截断，完整内容请下载上方 Actions Artifact `work/latest_digest.md`。';
+            }
+            const body = header + digest;
+
+            const existing = await github.rest.issues.listForRepo({
+              owner,
+              repo,
+              state: 'open',
+              labels: labelName,
+              per_page: 20
+            });
+            const match = existing.data.find(i => i.title === issueTitle);
+            if (match) {
+              await github.rest.issues.update({ owner, repo, issue_number: match.number, body });
+              core.info(`Updated existing weekly digest issue #${match.number}`);
+            } else {
+              const created = await github.rest.issues.create({
+                owner,
+                repo,
+                title: issueTitle,
+                body,
+                labels: [labelName]
+              });
+              core.info(`Created weekly digest issue #${created.data.number}`);
+            }
+
+      - name: Write job summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## 读书选题雷达 · 每周全量采集与简报"
+            echo ""
+            echo "- **北京时间**: $(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M:%S CST')"
+            echo "- **采集退出码**: \`${{ steps.collect.outputs.rc || 'N/A' }}\`"
+            echo "- **构建退出码**: \`${{ steps.build.outputs.rc || 'N/A' }}\`"
+            echo "- **已推送更新**: \`${{ steps.push.outputs.changed || 'false' }}\`"
+            echo ""
+            if [ -f work/latest_digest.md ]; then
+              head -n 120 work/latest_digest.md
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Fail if both collection and build failed
+        if: ${{ steps.collect.outputs.rc != '0' && steps.build.outputs.rc != '0' }}
+        shell: bash
+        run: |
+          echo "::error::周度采集与构建均失败，请检查上方日志。"
+          exit 1
