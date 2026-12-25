@@ -43,17 +43,17 @@ Register-ScheduledTask `
 
 $weeklyArgs = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$Runner`" -Mode weekly -ScanLimit $ScanLimit -Build$pushFlag"
 $weeklyAction = New-ScheduledTaskAction -Execute $psExe -Argument $weeklyArgs -WorkingDirectory $RepoRoot
-$weeklyTrigger = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Saturday -At $WeeklyTime
+$weeklyTrigger = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Friday -At $WeeklyTime
 
 Register-ScheduledTask `
     -TaskName 'ReadingTopicRadar-Weekly' `
     -Action $weeklyAction `
     -Trigger $weeklyTrigger `
     -Settings $settings `
-    -Description '读书选题雷达：每周全量采集、审阅简报与网页更新' `
+    -Description '读书选题雷达：每周五全量采集、审阅简报与网页更新' `
     -Force | Out-Null
 
 Write-Host '已注册以下 Windows 计划任务：' -ForegroundColor Green
 Write-Host "  1. ReadingTopicRadar-Daily  -> 每天 $DailyTime (Build=$(-not $SkipDailyBuild), Push=$Push)"
-Write-Host "  2. ReadingTopicRadar-Weekly -> 每周六 $WeeklyTime (ScanLimit=$ScanLimit, Build=True, Push=$Push)"
+Write-Host "  2. ReadingTopicRadar-Weekly -> 每周五 $WeeklyTime (ScanLimit=$ScanLimit, Build=True, Push=$Push)"
 Write-Host '提示：若电脑休眠错过时间，唤醒后会自动补跑（StartWhenAvailable）。'

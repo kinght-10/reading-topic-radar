@@ -40,19 +40,23 @@ def daily_chart(f):
   amount=number(parts[2]) if has_heat else None
   if has_heat and not amount:continue
   yield dt,title,url,amount,int(parts[0]),src
-def pack(last=None,full=False):
+def pack(last=None,full=False,history_days=30):
  log=read('weekly_cache/last.json',{})
  last=last or log.get('at',str(TODAY))[:10]
  end=date.fromisoformat(last)
  days=[str(end-timedelta(days=i)) for i in reversed(range(7))]
+ keep_days=set(str(end-timedelta(days=i)) for i in range(max(7,history_days)))
  pool=defaultdict(list)
+ daily_pool=defaultdict(lambda: defaultdict(list))
  # dates are either ranking dates, publication dates or observation dates, never mixed within a platform.
  def put(p,dt,title,url,value,rank,src):
-  if dt not in days or not safe(url) or not safe(src):return
+  if not dt or dt not in keep_days or not safe(url) or not safe(src):return
   title=' '.join(title.split()).strip('# "')
   if len(title)<2 or not topic_key(title,p) or re.search(r'1[3456789]\d{9}',title):return
-  pool[p].append(dict(dt=dt,title=title[:180],url=url,value=value,rank=rank,source=src))
- for dt in days:
+  rec=dict(dt=dt,title=title[:180],url=url,value=value,rank=rank,source=src)
+  daily_pool[dt][p].append(rec)
+  if dt in days:pool[p].append(rec)
+ for dt in sorted(keep_days):
   folder=CACHE/dt
   if not folder.exists():continue
   for f in sorted(folder.glob('*.md')):
@@ -95,10 +99,9 @@ def pack(last=None,full=False):
    v=re.search(r'阅读\s*([\d,\.万w]+)',x.get('metric',''))
    if v and number(v[1]):put(p if p=='百家号' else '公众号预览',x.get('date'),x['title'],x['url'],number(v[1]),None,x['url'])
  aliases=read('week_aliases.json',{})
- boards=[]
- for p in ORDER:
-  fallback=p=='公众号' and not pool[p]
-  raw=pool['公众号预览'] if fallback else pool[p]
+ def rank_board(p,raw_map):
+  fallback=p=='公众号' and not raw_map[p]
+  raw=raw_map['公众号预览'] if fallback else raw_map[p]
   unit,kind={'视频号':('点赞','发布样本'),'百家号':('阅读','发布样本'),'公众号':('阅读','发布样本') if fallback else ('榜位','文章榜期'),'腾讯新闻':('榜位','上榜日期'),'V2EX':('回复','采集快照'),'豆瓣小组':('喜欢','采集快照')}.get(p,('热度','上榜日期'))
   def priority(r):return (r.get('value') or 0,-(r.get('rank') or 999),r['dt'])
   topics=defaultdict(list)
@@ -120,7 +123,8 @@ def pack(last=None,full=False):
    return (v,x['days'],rank,dt) if unit!='榜位' else (x['points'],rank,dt)
   items.sort(key=order,reverse=True)
   dates=sorted(set(x['dt'] for x in raw))
-  boards.append(dict(name=p,dates=dates,kind=kind,unit=unit,items=items,total=len(items)))
+  return dict(name=p,dates=dates,kind=kind,unit=unit,items=items,total=len(items))
+ boards=[rank_board(p,pool) for p in ORDER]
  week=dict(start=days[0],end=last,days=days,boards=boards,at=log.get('at',''))
  if full:return week
  from combined import aggregate
@@ -128,6 +132,22 @@ def pack(last=None,full=False):
  for board in boards:
   board['items']=board['items'][:5]
   for item in board['items']:item.pop('_dates')
+ saved_hist=read('daily_history.json',{})
+ by_date={}
+ all_dts=sorted((set(daily_pool.keys())|set(saved_hist.keys()))&keep_days,reverse=True)
+ for dt in all_dts:
+  prev_day=saved_hist.get(dt,{}) if isinstance(saved_hist.get(dt),dict) else {}
+  day_map=dict(prev_day)
+  if dt in daily_pool:
+   for idx,p in enumerate(ORDER):
+    b=rank_board(p,daily_pool[dt])
+    if not b['items']:continue
+    top5=b['items'][:5]
+    for item in top5:item.pop('_dates',None)
+    day_map[str(idx)]=dict(unit=b['unit'],kind=b['kind'],total=b['total'],items=top5)
+  if day_map:by_date[dt]=day_map
+ week['dailyDates']=list(by_date.keys())
+ week['byDate']=by_date
  return week
 if __name__=='__main__':
  w=pack()

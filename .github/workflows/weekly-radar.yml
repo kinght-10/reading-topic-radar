@@ -1,9 +1,9 @@
-name: Weekly Radar Full Collect & Digest
+name: Weekly Radar Full Collect & Friday Digest
 
 on:
   schedule:
-    # 每周六北京时间 06:00（UTC 周五 22:00），执行全量采集、审阅简报与网页更新
-    - cron: '0 22 * * 5'
+    # 每周五北京时间 06:00（UTC 周四 22:00），执行全量采集、生成审阅简报并触发周五选题分析待办
+    - cron: '0 22 * * 4'
   workflow_dispatch:
     inputs:
       scan_limit:
@@ -11,7 +11,7 @@ on:
         type: string
         default: '66'
       create_issue:
-        description: '自动创建/更新每周审阅简报 GitHub Issue'
+        description: '自动创建/更新周五选题分析任务 GitHub Issue'
         type: boolean
         default: true
       push_changes:
@@ -135,7 +135,7 @@ jobs:
           fi
 
           bj_stamp="$(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')"
-          git commit -m "chore(radar): weekly automated update (${bj_stamp} CST)"
+          git commit -m "chore(radar): friday weekly automated update (${bj_stamp} CST)"
           git pull --rebase --autostash origin main
           git push origin main
           echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -153,7 +153,7 @@ jobs:
             const { owner, repo } = context.repo;
             const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
             const bjDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' }).format(new Date());
-            const issueTitle = `【周度审阅简报】读书选题雷达 ${bjDate}`;
+            const issueTitle = `【周五选题分析任务】读书选题雷达 ${bjDate}`;
             const labelName = 'weekly-digest';
 
             try {
@@ -162,7 +162,7 @@ jobs:
                 repo,
                 name: labelName,
                 color: '0e8a16',
-                description: '每周自动生成的读书选题雷达审阅简报'
+                description: '每周五自动生成的读书选题雷达审阅简报与 Antigravity 分析任务'
               });
             } catch (e) {
               if (e.status !== 422) core.warning(`Label setup skipped: ${e.message}`);
@@ -170,16 +170,21 @@ jobs:
 
             let digest = fs.readFileSync('work/latest_digest.md', 'utf8');
             const header = [
-              `> 本期周度自动采集与审阅简报由 GitHub Actions 自动生成。`,
+              `> 本期周五全量采集与审阅简报由 GitHub Actions 自动生成，已准备就绪，可直接交由 **Antigravity** 自动完成本周 \`laoming-write\` 深度选题分析。`,
               `> - 运行记录：[Actions Run #${context.runNumber}](${runUrl})（完整简报见 Artifacts \`weekly-digest-${context.runId}\`）`,
               `> - 采集退出码：\`${process.env.COLLECT_RC}\` ｜ 构建退出码：\`${process.env.BUILD_RC}\` ｜ 自动推送：\`${process.env.PUSH_CHANGED}\``,
               '',
-              '### 本周编审待办 Checklist',
-              '- [ ] 复核各平台周榜与 `week_aliases.json` 重复事件归并',
+              '### 一键交给 Antigravity 跑本周五选题分析',
+              '```text',
+              `请执行仓库内置技能 friday-topic-analysis，完成 ${bjDate} 这期「读书选题雷达」的周五选题分析：先拉取 main 最新每日抓取数据，生成并阅读审阅简报，更新 week_aliases.json、cross_topics.json、questions.json 与 analysis.json，跑通 pipeline.py --build --strict-style 质检门禁后提交更新并回复本期摘要。`,
+              '```',
+              '',
+              '### 本周五编审待办 Checklist',
+              '- [ ] 复核近 7 天各平台日榜与 `week_aliases.json` 重复事件归并',
               '- [ ] 更新 `cross_topics.json` 跨平台综合热点与读者真问题',
-              '- [ ] 审阅待核实抖音/视频号高潜清单并补充 `verified.json` / `ideas.json`',
-              '- [ ] 按 laoming-write 框架更新 `analysis.json` 本期深度选题分析',
-              '- [ ] 运行 `pipeline.py --build --push` 发布最终版本',
+              '- [ ] 审阅待核实抖音/视频号高潜清单并补充 `questions.json` / `verified.json` / `ideas.json`',
+              `- [ ] 按 laoming-write 框架向 \`analysis.json\` 前置写入本期（\`${bjDate}\`）深度选题分析`,
+              '- [ ] 运行 `pipeline.py --build --strict-style` 并发布到 GitHub Pages',
               '',
               '---',
               ''

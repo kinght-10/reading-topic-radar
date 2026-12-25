@@ -46,17 +46,18 @@ const combinedView=(()=>{
   d.classList.remove('open');$('#crossShade').hidden=true
  }
  function render(){
-  const key=$('#crossSearch').value.trim().toLowerCase(),min=+$('#crossMin').value,p=$('#crossPlatform').value;
-  visible=items.filter(r=>(!onlySaved||stars.has(r.id))&&r.sources.length>=min&&(!p||r.sources.some(x=>x.platform===p))&&(!key||[r.name,...r.questions.flatMap(q=>Object.values(q)),...r.sources.flatMap(x=>[x.title,x.platform])].join(' ').toLowerCase().includes(key)));
+  const key=$('#crossSearch').value.trim().toLowerCase(),min=+$('#crossMin').value,p=$('#crossPlatform').value,dt=$('#crossDate').value;
+  visible=items.filter(r=>(!onlySaved||stars.has(r.id))&&r.sources.length>=min&&(!dt||r.dates.includes(dt))&&(!p||r.sources.some(x=>x.platform===p))&&(!key||[r.name,...r.questions.flatMap(q=>Object.values(q)),...r.sources.flatMap(x=>[x.title,x.platform])].join(' ').toLowerCase().includes(key)));
   if(!visible.some(r=>r.id===selected))selected=visible[0]?.id||'';
   $('#crossSaved').innerHTML=icon('save',15,onlySaved)+(onlySaved?'退出收藏':'收藏')+' '+items.filter(r=>stars.has(r.id)).length;
   $('#crossSaved').setAttribute('aria-pressed',String(onlySaved));
-  $('#crossCount').textContent=visible.length+' 个话题 · '+count(visible)+' 问';
+  $('#crossCount').textContent=(dt?dt+' · ':'')+visible.length+' 个话题 · '+count(visible)+' 问';
   $('#weekExport').disabled=!visible.length;
   $('#crossList').innerHTML=visible.map(row).join('')||'<div class="empty">'+(items.length?'没有匹配的选题 <button class="basic" id="crossReset">重置筛选</button>':'本期暂无经过核对的跨平台话题')+'</div>';
   detail(visible.find(r=>r.id===selected));
   if(!visible.length)close()
  }
+ $('#crossDate').innerHTML='<option value="">全部 7 天</option>'+[...week.days].reverse().map(d=>{const n=items.filter(r=>r.dates.includes(d)).length;return '<option value="'+d+'">'+d+'（'+n+' 热点）</option>'}).join('');
  $('#crossPlatform').innerHTML='<option value="">全部平台</option>'+week.boards.filter(b=>items.some(r=>r.sources.some(x=>x.platform===b.name))).map(b=>'<option>'+esc(b.name)+'</option>').join('');
  $('#crossSearchLabel').insertAdjacentHTML('afterbegin',icon('find',16));
  $('#crossShade').onclick=close;
@@ -70,7 +71,7 @@ const combinedView=(()=>{
    try{localStorage.setItem(storeKey,JSON.stringify([...stars]))}catch{toast('收藏只在当前页面有效')}
    render()
   }else if(b.id==='crossReset'){
-   $('#crossSearch').value='';$('#crossMin').value='2';$('#crossPlatform').value='';onlySaved=false;render()
+   $('#crossSearch').value='';$('#crossDate').value='';$('#crossMin').value='2';$('#crossPlatform').value='';onlySaved=false;render()
   }else if(b.id==='crossSaved'){onlySaved=!onlySaved;render()}
   else if(cross){
    selected=cross;render();const d=$('#crossDetail');d.scrollTop=0;
@@ -81,9 +82,10 @@ const combinedView=(()=>{
  });
  function download(){
   if(!visible.length)return;
+  const dt=$('#crossDate').value;
   const rows=[['周内排名','热度分','统计开始','统计结束','合并话题','角度','读者问题','延伸阅读','书中角度','回答思路','平台数','出现日期','来源与周内排名','链接'],...visible.flatMap(r=>r.questions.map(q=>[r.position,r.score,week.start,week.end,r.name,q.label,q.question,q.book||'',q.angle||'',q.plan,r.sources.length,r.dates.join(' '),r.sources.map(x=>x.platform+' '+x.position+'/'+x.total+' '+x.title).join('\n'),r.sources.map(x=>x.url).join('\n')]))];
   const csv=rows.map(a=>a.map(v=>'"'+String(v).replace(/^\s*[=+@-]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\r\n');
-  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='读书选题综合榜-'+week.end+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='读书选题综合榜-'+(dt||week.end)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
  }
  function help(){modal('<p>综合榜从本周各平台的完整采集样本中寻找同一事件或同一个具体问题。至少两个平台有直接相关的出处才入选。不同议题即使含有相同关键词也应分开。</p><p>同一平台只计周内排名最高的一条。每个平台贡献 4 至 10 分，第一名 10 分，末位 4 分，按其在该平台周内样本中的位置等距递减。同一话题出现的不同日期各加 1 分，最多 7 分。总分越高越靠前。筛选不会改变原榜名次。</p><p>分数用于本期选题比较。样本日期与覆盖范围因平台而异，转载也可能让同一事件在多处出现。点各平台榜可以核对取样日期。榜单原题用于追溯来源，问题与书目是编辑建议。</p>')}
  function show(){
@@ -92,7 +94,7 @@ const combinedView=(()=>{
   render()
  }
  function focus(id){
-  $('#crossSearch').value='';$('#crossMin').value='2';$('#crossPlatform').value='';onlySaved=false;
+  $('#crossSearch').value='';$('#crossDate').value='';$('#crossMin').value='2';$('#crossPlatform').value='';onlySaved=false;
   selected=id;render();
   const rowEl=$('#crossList .row.selected');if(rowEl)rowEl.scrollIntoView({block:'center',behavior:'smooth'});
   if(matchMedia('(max-width:900px)').matches){

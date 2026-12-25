@@ -103,15 +103,25 @@ const analysisView=(()=>{
   ].join('\n');
  }
 
+ function findPeriodByDate(dt){
+  if(!dt)return -1;
+  return list.findIndex(x=>{
+   if(x.id===dt)return true;
+   const m=String(x.window||'').match(/(\d{4}-\d{2}-\d{2})\s*[至~到-]\s*(\d{4}-\d{2}-\d{2})/);
+   return m?dt>=m[1]&&dt<=m[2]:false;
+  });
+ }
+
  function render(){
   const root=$('#analysisBody'),it=current();
   if(!it){root.innerHTML='<div class="empty">暂无选题分析报告</div>';return}
-  const periodSelect=list.length>1?'<select id="anPeriod" aria-label="选择分析期次">'+list.map((x,i)=>'<option value="'+i+'"'+(i===idx?' selected':'')+'>'+esc(x.window)+'</option>').join('')+'</select>':'';
+  const periodSelect='<select id="anPeriod" aria-label="按期次筛选选题分析">'+list.map((x,i)=>'<option value="'+i+'"'+(i===idx?' selected':'')+'>'+esc(x.id)+' · '+esc(x.window)+'</option>').join('')+'</select>';
+  const dateJump='<input type="date" id="anDateJump" class="anDateInput" value="'+esc(it.id)+'" aria-label="按日期定位所属周度选题分析" title="选择任意日期，自动定位覆盖该日期的周五选题分析">';
   const bar='<div class="anBar"><div class="anModes" role="group" aria-label="分析视图">'
    +'<button data-anscope="all" aria-pressed="'+(scope==='all')+'">完整研报</button>'
    +'<button data-anscope="era" aria-pressed="'+(scope==='era')+'">时代情绪 · 一横</button>'
    +'<button data-anscope="cluster" aria-pressed="'+(scope==='cluster')+'">老树新芽 · 选题卡</button>'
-   +'</div><div class="flex">'+periodSelect+'<span class="mini">'+esc(it.window)+' · 更新于 '+esc(it.updated)+'</span></div></div>';
+   +'</div><div class="flex" style="flex-wrap:wrap">'+periodSelect+dateJump+'<span class="mini">共 '+list.length+' 期 · 更新于 '+esc(it.updated)+'</span></div></div>';
 
   const hero='<section class="anHero"><span class="anRoute">'+esc(it.framework)+'</span><h2>'+esc(it.title)+'</h2><div class="anProp">'+esc(it.proposition)+'</div><p class="anSum">'+esc(it.summary30s)+'</p></section>';
 
@@ -147,7 +157,13 @@ const analysisView=(()=>{
 
   root.innerHTML=bar+hero+eraSection+clusterSection;
   const sel=$('#anPeriod');
-  if(sel)sel.onchange=()=>{idx=+sel.value;render()};
+  if(sel)sel.onchange=()=>{idx=+sel.value;show()};
+  const dj=$('#anDateJump');
+  if(dj)dj.onchange=()=>{
+   const picked=dj.value,found=findPeriodByDate(picked);
+   if(found>=0){idx=found;show();toast('已定位到 '+list[found].window+' 期选题分析')}
+   else if(picked){toast('暂未归档覆盖 '+picked+' 的周度选题分析')}
+  };
  }
 
  $('#analysisBody').addEventListener('click',e=>{

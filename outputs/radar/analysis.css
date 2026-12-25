@@ -3,6 +3,8 @@
 .anModes{display:inline-flex;gap:3px;padding:4px;border-radius:11px;background:#e4ebe2}
 .anModes button{font-size:13px;color:#526a61;font-weight:600;padding:7px 14px;border-radius:8px}
 .anModes [aria-pressed=true]{background:var(--green);color:#fff}
+.anDateInput{border:1px solid #d8ded5;background:#fffefa;border-radius:8px;padding:6px 9px;font-size:13px;color:#1e302b}
+.anDateInput:focus{border-color:#3c8c75;outline:none}
 .anHero{background:linear-gradient(135deg,#134c40 0%,#1d6555 100%);color:#f9fbf8;border-radius:16px;padding:26px 28px;margin-bottom:20px;box-shadow:0 6px 18px #134c401c}
 .anRoute{display:inline-block;font-size:11px;letter-spacing:1px;padding:4px 10px;border-radius:999px;background:#ffffff1f;color:#e4f2eb;margin-bottom:12px}
 .anHero h2{font-size:24px;line-height:1.45;margin:0 0 14px;color:#fff}

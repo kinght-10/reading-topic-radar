@@ -70,6 +70,8 @@ def build():
     web_index=ROOT.parent.parent/'index.html'
     tmp_idx=web_index.with_suffix('.tmp');tmp_idx.write_text(page,'utf8');tmp_idx.replace(web_index)
     write('dates.json',dates)
+    if meta['week'].get('byDate'):
+        write('daily_history.json',meta['week']['byDate'])
     print('最新采集',asof,'素材库',stats,'选题',len(selected))
 def review():
     rows,_,_=pool()

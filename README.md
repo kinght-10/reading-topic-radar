@@ -34,7 +34,7 @@ py -3.11 -X utf8 outputs/radar/pipeline.py --build --push
 
 日常零 Token 补齐 7 天周榜缓存可直接运行 `py -3.11 -X utf8 outputs/radar/daily_collect.py`。详细口径见 [维护说明.md](./outputs/radar/维护说明.md)。
 
-## 自动化任务
+## 自动化任务（每日抓取 + 每周五 Antigravity 选题分析）
 
 ### 1. 云端 GitHub Actions（免开机，推荐）
 
@@ -42,19 +42,34 @@ py -3.11 -X utf8 outputs/radar/pipeline.py --build --push
 
 | 工作流 | 触发时间（北京时间） | 执行内容 |
 | --- | --- | --- |
-| [daily-radar.yml](.github/workflows/daily-radar.yml) | 每天 21:00 | 运行 `daily_collect.py`，通过 Actions Cache 滚动保留 21 天 `weekly_cache`，自动重建并通过质检后推送更新 GitHub Pages |
-| [weekly-radar.yml](.github/workflows/weekly-radar.yml) | 每周六 06:00 | 运行全量 `pipeline.py --collect --digest --build`，上传 `latest_digest.md` Artifact，自动创建/更新带编审 Checklist 的周度审阅 GitHub Issue，并推送最新网页 |
+| [daily-radar.yml](.github/workflows/daily-radar.yml) | 每天 21:00 | 运行 `daily_collect.py`，通过 Actions Cache 滚动保留 21 天 `weekly_cache`，生成按日索引（`byDate`）并自动重建推送 GitHub Pages，支持网页端按日期回看每日热点 |
+| [weekly-radar.yml](.github/workflows/weekly-radar.yml) | 每周五 06:00 | 运行全量 `pipeline.py --collect --digest --build`，上传 `latest_digest.md` Artifact，自动创建/更新带 **Antigravity 一键启动指令**的周五选题分析 GitHub Issue，并推送最新网页 |
 | [ci-verify.yml](.github/workflows/ci-verify.yml) | 每次 Push / PR | 自动校验 Python 语法、`lint.py` 门禁、前端源码与内嵌 JS 语法，以及 `index.html` 与 `outputs/读书选题雷达.html` 一致性 |
 
-> **启用提示**：推送本仓库到 GitHub 后，请确认仓库 **Settings → Actions → General → Workflow permissions** 已开启 **Read and write permissions**，以允许定时任务自动提交更新与创建周度审阅 Issue。
+> **启用提示**：请确认仓库 **Settings → Actions → General → Workflow permissions** 已开启 **Read and write permissions**，以允许定时任务自动提交更新与创建周五任务 Issue。
 
-### 2. 本机定时任务（国内网络直连备选）
+### 2. 每周五通过 Antigravity 自动跑选题分析
+
+仓库已内置项目技能 [.agents/skills/friday-topic-analysis/SKILL.md](.agents/skills/friday-topic-analysis/SKILL.md) 与启动模板 [scripts/friday_antigravity_prompt.md](scripts/friday_antigravity_prompt.md)：
+
+1. 每日 21:00 由 GitHub Actions 自动抓取各平台当日热点并入库；
+2. 每周五 06:00 自动完成整周全量采集并生成 `work/latest_digest.md` 与周五任务 Issue；
+3. 每周五在 Antigravity 中（或配置 Antigravity 定时任务）执行 `friday-topic-analysis`，即可全自动完成 `week_aliases.json`、`cross_topics.json`、`questions.json` 与 `analysis.json` 新一期分析写入、严格质检（`--strict-style`）与发布，所有历史期次自动按日期归档供网页 `#analysis` 按日期筛选。
+
+### 3. 全视图日期筛选
+
+- **各平台榜（`#week`）**：支持下拉选择近 21 天任意已抓取日期查看当日各平台 Top 5 热榜，也可直接点击卡片右上角绿色日期小格切换。
+- **跨平台综合榜（`#combined`）**：支持按具体出现日期筛选当日活跃跨平台热点。
+- **问题清单（`#questions`）与热门选题（`#legacy`）**：保留快捷时间预设，并新增起止日期区间选择器（`开始日期 至 结束日期`），支持查单日或任意区间。
+- **选题分析（`#analysis`）**：支持按期次下拉切换，并可通过日期选择器一键定位覆盖该日期的周五深度选题分析。
+
+### 4. 本机定时任务（国内网络直连备选）
 
 若部分国内公开榜站在海外机房偶发限流，可在自己电脑一键启用本机定时任务：
 
 - **Windows（任务计划程序）**：
   ```powershell
-  # 一键注册：每日 21:00 采集构建 + 每周六 06:00 全量采集与简报（支持休眠唤醒补跑）
+  # 一键注册：每日 21:00 采集构建 + 每周五 06:00 全量采集与简报（支持休眠唤醒补跑）
   powershell -ExecutionPolicy Bypass -File scripts/install_windows_tasks.ps1
 
   # 若需同时自动推送到 GitHub Pages，加上 -Push
@@ -66,6 +81,6 @@ py -3.11 -X utf8 outputs/radar/pipeline.py --build --push
 - **Linux / macOS（cron）**：
   ```cron
   0 21 * * * /path/to/reading-topic-radar/scripts/run_radar_task.sh daily --build
-  0 6 * * 6  /path/to/reading-topic-radar/scripts/run_radar_task.sh weekly --build --push
+  0 6 * * 5  /path/to/reading-topic-radar/scripts/run_radar_task.sh weekly --build --push
   ```
 
