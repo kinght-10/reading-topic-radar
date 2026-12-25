@@ -1,9 +1,8 @@
-name: Friday Cloud AI Topic Analysis
+name: Friday Cloud AI Topic Analysis (Manual API Fallback)
 
 on:
-  schedule:
-    # 每周五北京时间 08:00（UTC 周五 00:00），衔接 06:00 全量采集，云端自动生成 laoming-write 选题分析并发布
-    - cron: '0 0 * * 5'
+  # 默认由 Antigravity 云端 Automations（免配外部 API Key）在每周五 08:00 执行；
+  # 本工作流保留为可选手动触发入口（配置 GEMINI_API_KEY 或 OPENAI_API_KEY 后可手动运行）
   workflow_dispatch:
     inputs:
       force:
