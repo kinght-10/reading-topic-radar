@@ -1740,12 +1740,12 @@
    "source": "https://www.moyudata.com/hot/douyin",
    "label": "热门榜",
    "rank": 5,
-   "fans": 11135000,
-   "like": 889000,
-   "favorite": 161000,
+   "fans": 11145000,
+   "like": 897000,
+   "favorite": 162000,
    "reply": 11000,
    "approx": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-14 23:47"
   },
   "dmce4967ee0a": {
@@ -6758,13 +6758,13 @@
    "date": "2026-12-02",
    "source": "https://www.moyudata.com/hot/douyin",
    "label": "热门榜",
-   "rank": 4,
-   "fans": 222000,
-   "like": 1203000,
-   "favorite": 908000,
-   "reply": 18000,
+   "rank": 3,
+   "fans": 228000,
+   "like": 1224000,
+   "favorite": 923000,
+   "reply": 19000,
    "approx": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-19 15:10"
   },
   "dm4b7079c495": {
@@ -6776,12 +6776,12 @@
    "source": "https://www.moyudata.com/hot/douyin",
    "label": "热门榜",
    "rank": 6,
-   "fans": 3974000,
-   "like": 641000,
-   "favorite": 119000,
-   "reply": 7702,
+   "fans": 3978000,
+   "like": 650000,
+   "favorite": 120000,
+   "reply": 7796,
    "approx": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-19 15:10"
   },
   "dm69a2267a3e": {
@@ -6792,13 +6792,13 @@
    "date": "2026-12-01",
    "source": "https://www.moyudata.com/hot/douyin",
    "label": "热门榜",
-   "rank": 8,
+   "rank": 9,
    "fans": 2171000,
-   "like": 484000,
+   "like": 485000,
    "favorite": 18000,
-   "reply": 9325,
+   "reply": 9322,
    "approx": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-19 15:10"
   },
   "dm2dbaba8dd9": {
@@ -6810,12 +6810,12 @@
    "source": "https://www.moyudata.com/hot/douyin",
    "label": "热门榜",
    "rank": 10,
-   "fans": 58120000,
-   "like": 474000,
-   "favorite": 4672,
+   "fans": 58129000,
+   "like": 475000,
+   "favorite": 4675,
    "reply": 115,
    "approx": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-19 15:10"
   },
   "dm6ef3f80721": {
@@ -6826,13 +6826,13 @@
    "date": "2026-12-13",
    "source": "https://www.moyudata.com/hot/douyin",
    "label": "热门榜",
-   "rank": 9,
-   "fans": 11135000,
-   "like": 482000,
-   "favorite": 102000,
-   "reply": 8120,
+   "rank": 7,
+   "fans": 11145000,
+   "like": 499000,
+   "favorite": 106000,
+   "reply": 8315,
    "approx": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-19 15:10"
   },
   "dm3f31caf554": {
@@ -8209,7 +8209,7 @@
    "favorite": null,
    "reply": 183,
    "approx": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-19 15:10"
   },
   "wx4f425dfd90": {
@@ -8260,7 +8260,7 @@
    "favorite": null,
    "reply": 125,
    "approx": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-19 15:10"
   },
   "wx2db49bd8a7": {
@@ -8889,7 +8889,7 @@
    "favorite": null,
    "reply": 3732,
    "approx": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-19 15:10"
   },
   "wx6314c590e7": {
@@ -8917,13 +8917,13 @@
    "date": "2026-12-17",
    "source": "https://www.moyudata.com/hot/wechat-video/creator",
    "label": "自媒体榜",
-   "rank": 4,
+   "rank": 3,
    "fans": null,
    "like": 281,
    "favorite": null,
    "reply": 37,
    "approx": true,
-   "at": "2026-12-19 15:10",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-19 15:10"
   },
   "wxc8f4069d30": {
@@ -8934,13 +8934,13 @@
    "date": "2026-12-18",
    "source": "https://www.moyudata.com/hot/wechat-video/creator",
    "label": "自媒体榜",
-   "rank": 3,
+   "rank": 4,
    "fans": null,
    "like": 707,
    "favorite": null,
    "reply": 27,
    "approx": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-19 15:10"
   },
   "wx7f07a33a85": {
@@ -8951,13 +8951,13 @@
    "date": "2026-12-18",
    "source": "https://www.moyudata.com/hot/wechat-video/creator",
    "label": "自媒体榜",
-   "rank": 4,
+   "rank": 5,
    "fans": null,
    "like": 655,
    "favorite": null,
    "reply": 172,
    "approx": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-19 15:10"
   },
   "wx3b77f92cfb": {
@@ -8985,13 +8985,13 @@
    "date": "2026-12-17",
    "source": "https://www.moyudata.com/hot/wechat-video/creator",
    "label": "自媒体榜",
-   "rank": 8,
+   "rank": 7,
    "fans": null,
    "like": 977,
    "favorite": null,
    "reply": 88,
    "approx": true,
-   "at": "2026-12-19 15:10",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-19 15:10"
   },
   "wx8d86639a20": {
@@ -9019,13 +9019,13 @@
    "date": "2026-12-17",
    "source": "https://www.moyudata.com/hot/wechat-video/creator",
    "label": "自媒体榜",
-   "rank": 8,
+   "rank": 10,
    "fans": null,
    "like": 484,
    "favorite": null,
    "reply": 80,
    "approx": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-19 15:10"
   },
   "wxec0d20d4d0": {
@@ -9331,7 +9331,7 @@
    "favorite": null,
    "reply": 19,
    "approx": true,
-   "at": "2026-12-19 15:10",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-19 15:10"
   },
   "wxc7ecba9f51": {
@@ -9348,7 +9348,7 @@
    "favorite": null,
    "reply": null,
    "approx": true,
-   "at": "2026-12-19 15:10",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-19 15:10"
   },
   "wxb36aa6ef6a": {
@@ -9365,7 +9365,7 @@
    "favorite": null,
    "reply": null,
    "approx": true,
-   "at": "2026-12-19 15:10",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-19 15:10"
   },
   "wx2ee155c7bc": {
@@ -9382,7 +9382,7 @@
    "favorite": null,
    "reply": null,
    "approx": true,
-   "at": "2026-12-19 15:10",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-19 15:10"
   },
   "wx6033959182": {
@@ -9399,7 +9399,7 @@
    "favorite": null,
    "reply": null,
    "approx": true,
-   "at": "2026-12-19 15:10",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-19 15:10"
   },
   "wx7ba065025b": {
@@ -9416,7 +9416,7 @@
    "favorite": null,
    "reply": null,
    "approx": true,
-   "at": "2026-12-19 15:10",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-19 15:10"
   },
   "wx5c9826e27f": {
@@ -9601,7 +9601,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hot3f1529e194": {
@@ -9616,7 +9616,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hotb12e8447c8": {
@@ -9631,7 +9631,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hotd75b28408b": {
@@ -9646,7 +9646,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hotbf1310c68b": {
@@ -9661,7 +9661,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hot5be095f3b4": {
@@ -9676,7 +9676,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hot799137f11b": {
@@ -9691,7 +9691,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hot1b2448cf85": {
@@ -9706,7 +9706,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hotec69ea4a0d": {
@@ -9721,7 +9721,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hot4da4647e1e": {
@@ -9736,7 +9736,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hotc802f4627d": {
@@ -9751,7 +9751,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hotce52c27d23": {
@@ -9766,7 +9766,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hot3a356663fd": {
@@ -9781,7 +9781,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hot7dc3a27bc8": {
@@ -9796,7 +9796,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hot8895b8a1ac": {
@@ -9811,7 +9811,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hotad2740ba1a": {
@@ -9826,7 +9826,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hotfba01f4bd3": {
@@ -9841,7 +9841,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hot00b8065c57": {
@@ -9856,7 +9856,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hot91d0c998d0": {
@@ -9871,7 +9871,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hot1281d4e83f": {
@@ -9886,7 +9886,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hot6084781a03": {
@@ -9901,7 +9901,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hot595a30636c": {
@@ -9916,7 +9916,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hot5f316c6f13": {
@@ -9931,7 +9931,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hotfb910bfe40": {
@@ -9946,7 +9946,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hot3fcc330d70": {
@@ -9961,7 +9961,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hot463bd070fc": {
@@ -9976,7 +9976,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hote04d2adda4": {
@@ -9991,7 +9991,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hote6dfe9d8b4": {
@@ -10006,7 +10006,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hot58df7eaa5b": {
@@ -10021,7 +10021,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hot414f5c755c": {
@@ -10036,7 +10036,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hotc52246b33c": {
@@ -10051,7 +10051,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hot73814c9e87": {
@@ -10066,7 +10066,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hotaaac5b426f": {
@@ -10081,7 +10081,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hotc85e095358": {
@@ -10096,7 +10096,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hot1b016de213": {
@@ -10111,7 +10111,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hot6e11efce2f": {
@@ -10126,7 +10126,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hot91b07c88c7": {
@@ -10141,7 +10141,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hotfbcd9a729b": {
@@ -10156,7 +10156,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hot78d5535d92": {
@@ -10171,7 +10171,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hota691be026f": {
@@ -10186,7 +10186,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hot8af76a6efc": {
@@ -10201,7 +10201,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hota4ad76566c": {
@@ -10216,7 +10216,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hot3c89c0b2bc": {
@@ -10231,7 +10231,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hot65433a9495": {
@@ -10246,7 +10246,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hotef1c8378e6": {
@@ -10261,7 +10261,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hot5b11cd44b2": {
@@ -10276,7 +10276,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hot1ce87a2100": {
@@ -10291,7 +10291,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hot138e2a716a": {
@@ -10306,7 +10306,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hot411c0919f4": {
@@ -10321,7 +10321,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hot2aa0570fab": {
@@ -10336,7 +10336,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "hote0b2e6200d": {
@@ -10351,7 +10351,7 @@
    "label": "热搜榜",
    "board": true,
    "trend": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "dy7721697592476685413": {
@@ -10366,7 +10366,7 @@
    "label": "低粉爆款榜",
    "low": true,
    "board": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "dy7721796465416864886": {
@@ -10381,7 +10381,7 @@
    "label": "低粉爆款榜",
    "low": true,
    "board": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "dy7721643428975238351": {
@@ -10396,7 +10396,7 @@
    "label": "低粉爆款榜",
    "low": true,
    "board": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "dy7721981499512017514": {
@@ -10411,7 +10411,7 @@
    "label": "低粉爆款榜",
    "low": true,
    "board": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "dy7722042663223428731": {
@@ -10426,7 +10426,7 @@
    "label": "低粉爆款榜",
    "low": true,
    "board": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "dy7721600842797570410": {
@@ -10441,7 +10441,7 @@
    "label": "低粉爆款榜",
    "low": true,
    "board": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "dy7721788873916300731": {
@@ -10456,7 +10456,7 @@
    "label": "低粉爆款榜",
    "low": true,
    "board": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "dy7721252120120545786": {
@@ -10606,7 +10606,7 @@
    "label": "高点赞率榜",
    "low": false,
    "board": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "dy7721580120025222886": {
@@ -10621,7 +10621,7 @@
    "label": "高点赞率榜",
    "low": false,
    "board": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "dy7721782605674237888": {
@@ -10636,7 +10636,7 @@
    "label": "高完播率榜",
    "low": false,
    "board": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "dy7721852697364849316": {
@@ -10651,7 +10651,7 @@
    "label": "高点赞率榜",
    "low": false,
    "board": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "dy7721623057534145265": {
@@ -10666,7 +10666,7 @@
    "label": "高点赞率榜",
    "low": false,
    "board": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "dy7720642327673813990": {
@@ -10681,7 +10681,7 @@
    "label": "高点赞率榜",
    "low": false,
    "board": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "dy7720878496529219942": {
@@ -10696,7 +10696,7 @@
    "label": "高涨粉率榜",
    "low": false,
    "board": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "dy7721185740620713267": {
@@ -10711,7 +10711,7 @@
    "label": "高涨粉率榜",
    "low": false,
    "board": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "dy7721826756256189731": {
@@ -10726,7 +10726,7 @@
    "label": "高涨粉率榜",
    "low": false,
    "board": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "dy7715645614105047034": {
@@ -10741,7 +10741,7 @@
    "label": "高涨粉率榜",
    "low": false,
    "board": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "dy7721734165460636281": {
@@ -10756,7 +10756,7 @@
    "label": "高涨粉率榜",
    "low": false,
    "board": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "dy7720590512960425266": {
@@ -10771,7 +10771,7 @@
    "label": "高涨粉率榜",
    "low": false,
    "board": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "dy7721691321500901285": {
@@ -10786,7 +10786,7 @@
    "label": "高涨粉率榜",
    "low": false,
    "board": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "dy7721083251351114618": {
@@ -10801,7 +10801,7 @@
    "label": "高完播率榜",
    "low": false,
    "board": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "dy7721705487952240987": {
@@ -10816,7 +10816,7 @@
    "label": "高完播率榜",
    "low": false,
    "board": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "dm255efe6832": {
@@ -10825,15 +10825,15 @@
    "title": "你连称为我对手的资格都没有",
    "author": "文王",
    "date": "2026-12-20",
-   "source": "https://www.moyudata.com/hot/douyin",
-   "label": "热门榜",
+   "source": "https://www.moyudata.com/hot/douyin/workplace",
+   "label": "职场管理榜",
    "rank": 1,
    "fans": 8105000,
    "like": 3780000,
    "favorite": 65000,
    "reply": 124000,
    "approx": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "dma1e13499c3": {
@@ -10842,15 +10842,15 @@
    "title": "残缺的玉叫做王 两撇一捺叫做狂",
    "author": "文王",
    "date": "2026-12-21",
-   "source": "https://www.moyudata.com/hot/douyin",
-   "label": "热门榜",
+   "source": "https://www.moyudata.com/hot/douyin/workplace",
+   "label": "职场管理榜",
    "rank": 2,
    "fans": 8105000,
    "like": 3739000,
    "favorite": 66000,
    "reply": 130000,
    "approx": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "dmf51ff77f03": {
@@ -10859,15 +10859,15 @@
    "title": "《OK了老铁们》第三集 大山的孩子 下",
    "author": "陈泽",
    "date": "2026-11-25",
-   "source": "https://www.moyudata.com/hot/douyin",
-   "label": "热门榜",
+   "source": "https://www.moyudata.com/hot/douyin/workplace",
+   "label": "职场管理榜",
    "rank": 3,
    "fans": 43758000,
-   "like": 3342000,
+   "like": 3341000,
    "favorite": 406000,
    "reply": 88000,
    "approx": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "dm02b158f746": {
@@ -10878,13 +10878,13 @@
    "date": "2026-12-22",
    "source": "https://www.moyudata.com/hot/douyin",
    "label": "热门榜",
-   "rank": 7,
-   "fans": 933000,
-   "like": 611000,
-   "favorite": 52000,
-   "reply": 4095,
+   "rank": 4,
+   "fans": 983000,
+   "like": 933000,
+   "favorite": 83000,
+   "reply": 6358,
    "approx": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "dmda77b40dd8": {
@@ -11054,7 +11054,7 @@
    "favorite": null,
    "reply": 503,
    "approx": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "wxfb8f9b51e2": {
@@ -11071,7 +11071,7 @@
    "favorite": null,
    "reply": 139,
    "approx": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "wx0bd1093b44": {
@@ -11088,7 +11088,7 @@
    "favorite": null,
    "reply": 147,
    "approx": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "wx071b7dc24f": {
@@ -11105,7 +11105,7 @@
    "favorite": null,
    "reply": 152,
    "approx": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "wx451f3fd65e": {
@@ -11122,7 +11122,7 @@
    "favorite": null,
    "reply": 4940,
    "approx": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "wxca30d1de55": {
@@ -11139,7 +11139,7 @@
    "favorite": null,
    "reply": 42,
    "approx": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "wx24fcc8338d": {
@@ -11156,7 +11156,7 @@
    "favorite": null,
    "reply": 56,
    "approx": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "wx99242b5c3a": {
@@ -11173,7 +11173,7 @@
    "favorite": null,
    "reply": 129,
    "approx": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "wx66fbe28ff3": {
@@ -11190,7 +11190,7 @@
    "favorite": null,
    "reply": 864,
    "approx": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "wx5aa7b95223": {
@@ -11201,13 +11201,13 @@
    "date": "2026-12-19",
    "source": "https://www.moyudata.com/hot/wechat-video/creator",
    "label": "自媒体榜",
-   "rank": 5,
+   "rank": 6,
    "fans": null,
    "like": 142,
    "favorite": null,
    "reply": 26,
    "approx": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "wxe65ccdab44": {
@@ -11218,13 +11218,13 @@
    "date": "2026-12-19",
    "source": "https://www.moyudata.com/hot/wechat-video/creator",
    "label": "自媒体榜",
-   "rank": 6,
+   "rank": 8,
    "fans": null,
    "like": 915,
    "favorite": null,
    "reply": 646,
    "approx": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "wx54e5eaf9c0": {
@@ -11235,13 +11235,13 @@
    "date": "2026-12-19",
    "source": "https://www.moyudata.com/hot/wechat-video/creator",
    "label": "自媒体榜",
-   "rank": 7,
+   "rank": 9,
    "fans": null,
    "like": 539,
    "favorite": null,
    "reply": 177,
    "approx": true,
-   "at": "2026-12-24 23:54",
+   "at": "2026-12-26 03:13",
    "first": "2026-12-24 23:16"
   },
   "wx5ab54ede83": {
@@ -11277,6 +11277,57 @@
    "approx": true,
    "at": "2026-12-24 23:54",
    "first": "2026-12-24 23:16"
+  },
+  "dmd56ffeee60": {
+   "id": "dmd56ffeee60",
+   "p": 0,
+   "title": "文王一字狂的故事",
+   "author": "文王",
+   "date": "2026-12-15",
+   "source": "https://www.moyudata.com/hot/douyin",
+   "label": "热门榜",
+   "rank": 1,
+   "fans": 8345000,
+   "like": 7054000,
+   "favorite": 352000,
+   "reply": 58000,
+   "approx": true,
+   "at": "2026-12-26 03:13",
+   "first": "2026-12-26 03:13"
+  },
+  "dm379654ca5d": {
+   "id": "dm379654ca5d",
+   "p": 0,
+   "title": "智商和美商并存很难吗",
+   "author": "文王",
+   "date": "2026-12-19",
+   "source": "https://www.moyudata.com/hot/douyin",
+   "label": "热门榜",
+   "rank": 2,
+   "fans": 8345000,
+   "like": 5895000,
+   "favorite": 153000,
+   "reply": 41000,
+   "approx": true,
+   "at": "2026-12-26 03:13",
+   "first": "2026-12-26 03:13"
+  },
+  "dm4bbdaf6d8d": {
+   "id": "dm4bbdaf6d8d",
+   "p": 0,
+   "title": "《移动的家》第四话：全家福 人这一生，总有一天会放下肩上的担子。愿那时的你，依然有自己喜欢的事…",
+   "author": "编导李让",
+   "date": "2026-12-24",
+   "source": "https://www.moyudata.com/hot/douyin",
+   "label": "热门榜",
+   "rank": 8,
+   "fans": 983000,
+   "like": 488000,
+   "favorite": 41000,
+   "reply": 3176,
+   "approx": true,
+   "at": "2026-12-26 03:13",
+   "first": "2026-12-26 03:13"
   }
  },
  "logs": [
@@ -12823,6 +12874,155 @@
     "https://www.moyudata.com/hot/wechat-video/auto": 10
    },
    "failed": {}
+  },
+  {
+   "time": "2026-12-26 03:13",
+   "seen": [
+    "hot23525b8dd3",
+    "hot3f1529e194",
+    "hotb12e8447c8",
+    "hotd75b28408b",
+    "hotbf1310c68b",
+    "hot5be095f3b4",
+    "hot799137f11b",
+    "hot1b2448cf85",
+    "hotec69ea4a0d",
+    "hot4da4647e1e",
+    "hotc802f4627d",
+    "hotce52c27d23",
+    "hot3a356663fd",
+    "hot7dc3a27bc8",
+    "hot8895b8a1ac",
+    "hotad2740ba1a",
+    "hotfba01f4bd3",
+    "hot00b8065c57",
+    "hot91d0c998d0",
+    "hot1281d4e83f",
+    "hot6084781a03",
+    "hot595a30636c",
+    "hot5f316c6f13",
+    "hotfb910bfe40",
+    "hot3fcc330d70",
+    "hot463bd070fc",
+    "hote04d2adda4",
+    "hote6dfe9d8b4",
+    "hot58df7eaa5b",
+    "hot414f5c755c",
+    "hotc52246b33c",
+    "hot73814c9e87",
+    "hotaaac5b426f",
+    "hotc85e095358",
+    "hot1b016de213",
+    "hot6e11efce2f",
+    "hot91b07c88c7",
+    "hotfbcd9a729b",
+    "hot78d5535d92",
+    "hota691be026f",
+    "hot8af76a6efc",
+    "hota4ad76566c",
+    "hot3c89c0b2bc",
+    "hot65433a9495",
+    "hotef1c8378e6",
+    "hot5b11cd44b2",
+    "hot1ce87a2100",
+    "hot138e2a716a",
+    "hot411c0919f4",
+    "hot2aa0570fab",
+    "hote0b2e6200d",
+    "dy7721697592476685413",
+    "dy7721796465416864886",
+    "dy7721643428975238351",
+    "dy7721981499512017514",
+    "dy7722042663223428731",
+    "dy7721600842797570410",
+    "dy7721788873916300731",
+    "dy7721787715525076706",
+    "dy7721580120025222886",
+    "dy7721782605674237888",
+    "dy7721852697364849316",
+    "dy7721623057534145265",
+    "dy7720642327673813990",
+    "dy7720878496529219942",
+    "dy7721185740620713267",
+    "dy7721826756256189731",
+    "dy7715645614105047034",
+    "dy7721734165460636281",
+    "dy7720590512960425266",
+    "dy7721691321500901285",
+    "dy7721083251351114618",
+    "dy7721705487952240987",
+    "dmd56ffeee60",
+    "dm379654ca5d",
+    "dmb96a44122a",
+    "dm02b158f746",
+    "dm3d69683f84",
+    "dm4b7079c495",
+    "dm6ef3f80721",
+    "dm4bbdaf6d8d",
+    "dm69a2267a3e",
+    "dm2dbaba8dd9",
+    "dm255efe6832",
+    "dma1e13499c3",
+    "dmf51ff77f03",
+    "wxa20158ada0",
+    "wxf56db18ebb",
+    "wxfb8f9b51e2",
+    "wx0bd1093b44",
+    "wx071b7dc24f",
+    "wx451f3fd65e",
+    "wxca30d1de55",
+    "wx0bb2c6d91a",
+    "wx24fcc8338d",
+    "wx99242b5c3a",
+    "wx66fbe28ff3",
+    "wxa990fbd742",
+    "wx96d01a2f86",
+    "wxc8f4069d30",
+    "wx7f07a33a85",
+    "wx5aa7b95223",
+    "wx92f3e96e62",
+    "wxe65ccdab44",
+    "wx54e5eaf9c0",
+    "wxf1c4800513",
+    "wx582107ac6e",
+    "wxc7ecba9f51",
+    "wxb36aa6ef6a",
+    "wx2ee155c7bc",
+    "wx6033959182",
+    "wx7ba065025b"
+   ],
+   "ok": {
+    "https://okdata.online/zh/tools/hot-search/douyin.md": 51,
+    "https://okdata.online/zh/tools/hot-search/douyin/videos-low-fan.md": 7,
+    "https://okdata.online/zh/tools/hot-search/douyin/videos-high-like.md": 10,
+    "https://okdata.online/zh/tools/hot-search/douyin/videos-high-follow.md": 7,
+    "https://okdata.online/zh/tools/hot-search/douyin/videos-high-completion.md": 8,
+    "https://www.moyudata.com/hot/douyin": 10,
+    "https://www.moyudata.com/hot/douyin/workplace": 10,
+    "https://www.moyudata.com/hot/douyin/finance": 10,
+    "https://www.moyudata.com/hot/douyin/education": 10,
+    "https://www.moyudata.com/hot/douyin/lifestyle": 10,
+    "https://www.moyudata.com/hot/douyin/creator": 10,
+    "https://www.moyudata.com/hot/douyin/ai-tech": 10,
+    "https://www.moyudata.com/hot/douyin/health": 10,
+    "https://www.moyudata.com/hot/douyin/entertainment": 10,
+    "https://www.moyudata.com/hot/douyin/food": 10,
+    "https://www.moyudata.com/hot/douyin/auto": 10,
+    "https://www.moyudata.com/hot/wechat-video": 10,
+    "https://www.moyudata.com/hot/wechat-video/workplace": 10,
+    "https://www.moyudata.com/hot/wechat-video/finance": 10,
+    "https://www.moyudata.com/hot/wechat-video/education": 10,
+    "https://www.moyudata.com/hot/wechat-video/lifestyle": 10,
+    "https://www.moyudata.com/hot/wechat-video/creator": 10,
+    "https://www.moyudata.com/hot/wechat-video/ai-tech": 10,
+    "https://www.moyudata.com/hot/wechat-video/health": 10,
+    "https://www.moyudata.com/hot/wechat-video/entertainment": 10,
+    "https://www.moyudata.com/hot/wechat-video/food": 6,
+    "https://www.moyudata.com/hot/wechat-video/auto": 10
+   },
+   "failed": {
+    "https://okdata.online/zh/tools/hot-search/douyin/videos-low-fan/2026-12-25.md": "404 Client Error: Not Found for url: https://okdata.online/zh/tools/hot-search/douyin/videos-low-fan/2026-12-2"
+   }
   }
  ]
 }
