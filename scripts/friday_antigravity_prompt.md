@@ -8,5 +8,5 @@
 2. 生成并阅读 work/latest_digest.md；
 3. 按 laoming-write（时代情绪探测 · 一横 × 老树新芽概念簇）更新 week_aliases.json、cross_topics.json、questions.json，并在 analysis.json 首位新增本周五的深度选题分析（保留全部历史期次以支持按日期筛选）；
 4. 运行 python3 -X utf8 outputs/radar/pipeline.py --build --strict-style，确保 0 校验错误、0 语义磨损警告并同步重建 index.html；
-5. 提交变更并推送（或创建 PR），最后给我一份本期核心命题与 3 张推荐选题卡摘要。
+5. 提交变更并推送（或创建 PR），最后给我一份本期核心命题与 7 张推荐选题卡摘要。
 ```

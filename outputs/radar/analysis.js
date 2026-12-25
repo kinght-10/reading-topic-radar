@@ -164,12 +164,12 @@ const analysisView=(()=>{
   ):'';
 
   const clusterSection=(scope==='all'||scope==='cluster')?(
-   '<section class="anBlock"><div class="anBlockHead"><h3>二、老树新芽选题方向（概念簇重铸）</h3><span>反语义磨损 · 可命名现象 · 三张推荐选题卡</span></div>'
+   '<section class="anBlock"><div class="anBlockHead"><h3>二、老树新芽选题方向（概念簇重铸）</h3><span>反语义磨损 · 可命名现象 · '+it.cards.length+' 张推荐选题卡</span></div>'
    +'<div class="anWearGrid">'+it.wearWarnings.map(w=>'<div class="anWear"><b>禁区 · '+esc(w.label)+'</b>'+esc(w.why)+'</div>').join('')+'</div>'
    +'<div class="anTableWrap"><table class="anTable"><thead><tr><th>可命名现象</th><th>定义</th><th>跨领域同构</th><th>实测依据</th><th>重铸命题</th></tr></thead><tbody>'
    +it.phenomena.map(p=>'<tr><td>'+esc(p.name)+'</td><td>'+esc(p.def)+'</td><td>'+esc(p.model)+'</td><td>'+esc(p.evidence)+'</td><td><b>'+esc(p.proposition)+'</b></td></tr>').join('')
    +'</tbody></table></div>'
-   +'<div class="anTopicCards" style="margin-top:18px">'+it.cards.map((c,i)=>'<article class="anTopicCard"><div class="anTopicTop"><span class="anBadge">'+esc(c.badge)+'</span><div class="anCardBtns"><button class="anCopyOne" data-ancopy="'+i+'">'+icon('copy',13)+'复制</button><button class="anPromptBtn" data-anprompt="'+i+'">'+icon('star',12,true)+'创作 Prompt</button></div></div><h4>'+esc(c.title)+'</h4><div class="anMetaLine"><b>老树 → 新芽：</b>'+esc(c.oldToNew)+'<br><b>共读书目：</b>《'+esc(c.book)+'》</div><div class="anHook">“'+esc(c.hook)+'”</div><div class="anField"><b>核心命题</b>'+esc(c.proposition)+'</div><div class="anField"><b>从书里怎么展开</b>'+esc(c.angle)+'</div><div class="anField"><b>实测依据</b>'+esc(c.evidence)+'</div>'+jumpTags(c.refs)+'<div class="anRisk"><b>写作风险提示：</b>'+esc(c.risk)+'</div></article>').join('')+'</div>'
+   +'<div class="anTopicCards" style="margin-top:18px">'+it.cards.map((c,i)=>'<article class="anTopicCard'+(i===0&&it.cards.length%3===1&&it.cards.length>3?' lead':'')+'"><div class="anTopicTop"><span class="anBadge">'+String(i+1).padStart(2,'0')+' · '+esc(c.badge)+'</span><div class="anCardBtns"><button class="anCopyOne" data-ancopy="'+i+'">'+icon('copy',13)+'复制</button><button class="anPromptBtn" data-anprompt="'+i+'">'+icon('star',12,true)+'创作 Prompt</button></div></div><h4>'+esc(c.title)+'</h4><div class="anMetaLine"><b>老树 → 新芽：</b>'+esc(c.oldToNew)+'<br><b>共读书目：</b>《'+esc(c.book)+'》</div><div class="anHook">“'+esc(c.hook)+'”</div><div class="anField"><b>核心命题</b>'+esc(c.proposition)+'</div><div class="anField"><b>从书里怎么展开</b>'+esc(c.angle)+'</div><div class="anField"><b>实测依据</b>'+esc(c.evidence)+'</div>'+jumpTags(c.refs)+'<div class="anRisk"><b>写作风险提示：</b>'+esc(c.risk)+'</div></article>').join('')+'</div>'
    +'</section>'
   ):'';
 

@@ -51,7 +51,7 @@ python3 -X utf8 outputs/radar/pipeline.py --collect --digest
      - `theories`（至少 2 组，建议 3 组）：每组含 `title`、`plain`、`theory`、`boundary`
      - `wearWarnings`（至少 2 条）：`label`、`why`
      - `phenomena`（至少 3 个）：`name`、`def`、`model`、`evidence`、`proposition`
-     - `cards`（至少 3 张推荐选题卡）：每张含 `badge`、`title`、`oldToNew`、`proposition`、`evidence`、`book`、`hook`、`angle`、`risk`、`refs`（所有 `refs` 必须有效！）
+     - `cards`（至少 7 张推荐选题卡，建议覆盖不同生活切面且书目互不重复）：第 1 张为主力旗舰卡（网页大屏通栏展示），其余 6 张分别切入不同领域（如周期/风险、职场/个体状态、副业/商业止损、AI/职业重估、沟通/人际博弈、亲密/代际关系等），每张含 `badge`、`title`、`oldToNew`、`proposition`、`evidence`、`book`、`hook`、`angle`、`risk`、`refs`（所有 `refs` 必须有效，严禁不同卡片重复推荐同一本书！）
 
 ### 5. 严格质检与网页重建
 ```bash
@@ -64,5 +64,5 @@ python3 -X utf8 outputs/radar/pipeline.py --build --strict-style
 
 ### 6. 提交、推送与汇报
 - 将变更提交到分支并推送（若在功能分支则创建 PR；若用户授权直推 `main` 则推送至 `main`）。
-- 若存在当日 `weekly-digest` GitHub Issue，可在完成后回复本期分析链接（`https://kinght-10.github.io/reading-topic-radar/#analysis`）与三张推荐选题卡摘要。
-- 向用户输出简洁的周五结案简报：本期周期、新增跨平台热点/问题数、本期时代共鸣命题、三张推荐选题卡标题与共读书目。
+- 若存在当日 `weekly-digest` GitHub Issue，可在完成后回复本期分析链接（`https://kinght-10.github.io/reading-topic-radar/#analysis`）与 7 张推荐选题卡摘要。
+- 向用户输出简洁的周五结案简报：本期周期、新增跨平台热点/问题数、本期时代共鸣命题、7 张推荐选题卡标题与共读书目。
