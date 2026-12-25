@@ -36,25 +36,24 @@ py -3.11 -X utf8 outputs/radar/pipeline.py --build --push
 
 ## 自动化任务（每日抓取 + 每周五 Antigravity 选题分析）
 
-### 1. 云端 GitHub Actions（免开机，推荐）
+### 1. 云端 GitHub Actions（免开机，全自动闭环）
 
-仓库已内置 3 套工作流（均支持在 GitHub Actions 页面一键 `Run workflow` 手动触发）：
+仓库已内置 4 套工作流（均支持在 GitHub Actions 页面一键 `Run workflow` 手动触发）：
 
 | 工作流 | 触发时间（北京时间） | 执行内容 |
 | --- | --- | --- |
-| [daily-radar.yml](.github/workflows/daily-radar.yml) | 每天 21:00 | 运行 `daily_collect.py`，通过 Actions Cache 滚动保留 21 天 `weekly_cache`，生成按日索引（`byDate`）并自动重建推送 GitHub Pages，支持网页端按日期回看每日热点 |
-| [weekly-radar.yml](.github/workflows/weekly-radar.yml) | 每周五 06:00 | 运行全量 `pipeline.py --collect --digest --build`，上传 `latest_digest.md` Artifact，自动创建/更新带 **Antigravity 一键启动指令**的周五选题分析 GitHub Issue，并推送最新网页 |
+| [daily-radar.yml](.github/workflows/daily-radar.yml) | 每天 21:00 | 运行 `daily_collect.py`，通过 Actions Cache 滚动保留 21 天 `weekly_cache`，生成按日索引（`byDate` / `daily_history.json`）并自动重建推送 GitHub Pages，支持网页端按日期回看每日热点 |
+| [weekly-radar.yml](.github/workflows/weekly-radar.yml) | 每周五 06:00 | 运行全量 `pipeline.py --collect --digest --build`，上传 `latest_digest.md` Artifact，自动创建/更新周五任务 Issue，并推送最新网页 |
+| [friday-analysis.yml](.github/workflows/friday-analysis.yml) | 每周五 08:00 | 运行 `outputs/radar/friday_analyze.py`（默认调用 Gemini `gemini-4-neon` Structured Output，支持自修复校验与 OpenAI/DeepSeek 兼容接口），自动向 `analysis.json` 前置写入本期 `laoming-write` 深度选题分析，跑通 `--build --strict-style` 后自动发布 GitHub Pages 并在周五 Issue 回复摘要 |
 | [ci-verify.yml](.github/workflows/ci-verify.yml) | 每次 Push / PR | 自动校验 Python 语法、`lint.py` 门禁、前端源码与内嵌 JS 语法，以及 `index.html` 与 `outputs/读书选题雷达.html` 一致性 |
 
-> **启用提示**：请确认仓库 **Settings → Actions → General → Workflow permissions** 已开启 **Read and write permissions**，以允许定时任务自动提交更新与创建周五任务 Issue。
+> **云端启用提示**：
+> 1. 确认仓库 **Settings → Actions → General → Workflow permissions** 已开启 **Read and write permissions**。
+> 2. 在仓库 **Settings → Secrets and variables → Actions → Repository secrets** 添加 **`GEMINI_API_KEY`**（默认模型 `gemini-4-neon`，可在 **Variables** 中配置 `GEMINI_MODEL` 如 `gemini-helium` / `gemini-4-carbon`；若使用 OpenAI / DeepSeek 等兼容接口，改为添加 `OPENAI_API_KEY` 并在 Variables 配置 `OPENAI_BASE_URL` 与 `OPENAI_MODEL`）。
 
-### 2. 每周五通过 Antigravity 自动跑选题分析
+### 2. 手动或通过 Antigravity 深度编审（可选补充）
 
-仓库已内置项目技能 [.agents/skills/friday-topic-analysis/SKILL.md](.agents/skills/friday-topic-analysis/SKILL.md) 与启动模板 [scripts/friday_antigravity_prompt.md](scripts/friday_antigravity_prompt.md)：
-
-1. 每日 21:00 由 GitHub Actions 自动抓取各平台当日热点并入库；
-2. 每周五 06:00 自动完成整周全量采集并生成 `work/latest_digest.md` 与周五任务 Issue；
-3. 每周五在 Antigravity 中（或配置 Antigravity 定时任务）执行 `friday-topic-analysis`，即可全自动完成 `week_aliases.json`、`cross_topics.json`、`questions.json` 与 `analysis.json` 新一期分析写入、严格质检（`--strict-style`）与发布，所有历史期次自动按日期归档供网页 `#analysis` 按日期筛选。
+若希望在云端自动分析之外做更深度的跨平台归并（`cross_topics.json` / `questions.json` / `ideas.json`），仓库同样内置了项目技能 [.agents/skills/friday-topic-analysis/SKILL.md](.agents/skills/friday-topic-analysis/SKILL.md) 与启动模板 [scripts/friday_antigravity_prompt.md](scripts/friday_antigravity_prompt.md)，随时可在 Antigravity 中一键触发。
 
 ### 3. 全视图日期筛选
 

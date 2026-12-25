@@ -1,0 +1,216 @@
+name: Friday Cloud AI Topic Analysis
+
+on:
+  schedule:
+    # 每周五北京时间 08:00（UTC 周五 00:00），衔接 06:00 全量采集，云端自动生成 laoming-write 选题分析并发布
+    - cron: '0 0 * * 5'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: '若当日已存在分析期次，强制重新生成并覆盖'
+        type: boolean
+        default: false
+      dry_run:
+        description: '仅试跑生成与质检，不提交推送'
+        type: boolean
+        default: false
+      collect_first:
+        description: '分析前先补跑一次当日采集（daily_collect.py）'
+        type: boolean
+        default: false
+      model:
+        description: '可选覆盖模型（留空默认 gemini-4-neon，如 gemini-helium / gemini-4-carbon）'
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: radar-content-update
+  cancel-in-progress: false
+
+jobs:
+  friday-analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: Asia/Shanghai
+      PYTHONUTF8: '1'
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-4-neon' }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      OPENAI_BASE_URL: ${{ vars.OPENAI_BASE_URL || 'https://api.openai.com/v1' }}
+      OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-4.1' }}
+
+    steps:
+      - name: Check AI API Secret configuration
+        shell: bash
+        run: |
+          if [ -z "${GEMINI_API_KEY}" ] && [ -z "${OPENAI_API_KEY}" ]; then
+            {
+              echo "## ⚠️ 尚未配置云端模型 API Key"
+              echo ""
+              echo "请在 GitHub 仓库 **Settings → Secrets and variables → Actions → Repository secrets** 中添加以下任一密钥："
+              echo "- **推荐**：\`GEMINI_API_KEY\`（默认模型 \`gemini-4-neon\`，可在 Variables 中通过 \`GEMINI_MODEL\` 切换）"
+              echo "- **备选**：\`OPENAI_API_KEY\`（兼容 OpenAI / DeepSeek 等接口，可在 Variables 中配置 \`OPENAI_BASE_URL\` 与 \`OPENAI_MODEL\`）"
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::未配置 GEMINI_API_KEY 或 OPENAI_API_KEY，请在仓库 Secrets 中添加后重试。"
+            exit 1
+          fi
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Python dependencies (including google-genai)
+        run: python -m pip install --upgrade pip && pip install -r requirements-analysis.txt
+
+      - name: Restore rolling weekly_cache
+        uses: actions/cache/restore@v4
+        with:
+          path: outputs/radar/weekly_cache
+          key: radar-weekly-cache-${{ github.run_id }}
+          restore-keys: |
+            radar-weekly-cache-
+
+      - name: Optional refresh of daily public charts
+        id: refresh
+        shell: bash
+        env:
+          COLLECT_FIRST: ${{ inputs.collect_first || 'false' }}
+        run: |
+          if [ "${COLLECT_FIRST}" = "true" ] || [ ! -f outputs/radar/weekly_cache/last.json ]; then
+            echo "补跑一次 daily_collect.py 刷新榜单缓存..."
+            set +e
+            python -X utf8 outputs/radar/daily_collect.py
+            rc=$?
+            set -e
+            echo "ran=true" >> "$GITHUB_OUTPUT"
+            echo "rc=${rc}" >> "$GITHUB_OUTPUT"
+          else
+            echo "ran=false" >> "$GITHUB_OUTPUT"
+          fi
+          if [ -d outputs/radar/weekly_cache ] && [ -n "$(ls -A outputs/radar/weekly_cache 2>/dev/null)" ]; then
+            echo "cache_exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "cache_exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Save rolling weekly_cache if refreshed
+        if: always() && steps.refresh.outputs.ran == 'true' && steps.refresh.outputs.cache_exists == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: outputs/radar/weekly_cache
+          key: radar-weekly-cache-${{ github.run_id }}
+
+      - name: Generate fresh weekly digest
+        run: python -X utf8 outputs/radar/pipeline.py --digest
+
+      - name: Run Friday laoming-write AI topic analysis
+        id: analyze
+        shell: bash
+        env:
+          INPUT_FORCE: ${{ inputs.force || 'false' }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          INPUT_MODEL: ${{ inputs.model || '' }}
+        run: |
+          mkdir -p work
+          ARGS=()
+          if [ "${INPUT_FORCE}" = "true" ]; then ARGS+=(--force); fi
+          if [ "${INPUT_DRY_RUN}" = "true" ]; then ARGS+=(--dry-run); fi
+          if [ -n "${INPUT_MODEL}" ]; then ARGS+=(--model "${INPUT_MODEL}"); fi
+          python -X utf8 outputs/radar/friday_analyze.py "${ARGS[@]}" | tee work/ci_friday_analyze.log
+
+      - name: Strict quality gate and rebuild radar HTML
+        id: build
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          python -X utf8 outputs/radar/pipeline.py --build --strict-style
+          python -X utf8 outputs/radar/pipeline.py --verify --strict-style
+
+      - name: Commit and push Friday analysis & Pages HTML
+        id: push
+        if: ${{ inputs.dry_run != true }}
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add outputs/radar/analysis.json outputs/radar/daily_history.json outputs/radar/dates.json index.html "outputs/读书选题雷达.html"
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "无新增变更需要提交"
+            exit 0
+          fi
+
+          bj_date="$(TZ=Asia/Shanghai date '+%Y-%m-%d')"
+          git commit -m "feat(analysis): automated friday topic analysis (${bj_date})"
+          git pull --rebase --autostash origin main
+          git push origin main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Notify Friday Issue & write Job Summary
+        if: always() && steps.analyze.outcome == 'success'
+        uses: actions/github-script@v7
+        env:
+          PUSH_CHANGED: ${{ steps.push.outputs.changed || 'false' }}
+          IS_DRY_RUN: ${{ inputs.dry_run || 'false' }}
+        with:
+          script: |
+            const fs = require('fs');
+            if (!fs.existsSync('outputs/radar/analysis.json')) return;
+            const { owner, repo } = context.repo;
+            const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const pagesUrl = `https://${owner}.github.io/${repo}/#analysis`;
+            const list = JSON.parse(fs.readFileSync('outputs/radar/analysis.json', 'utf8'));
+            const latest = list[0];
+
+            if (!latest) return;
+            const lines = [
+              `## 周五云端自动选题分析完成 · ${latest.id}`,
+              '',
+              `- **统计周期**：${latest.window}`,
+              `- **分析标题**：${latest.title}`,
+              `- **核心时代命题**：> ${latest.proposition}`,
+              `- **在线阅读（支持按日期筛选历史期次）**：${pagesUrl}`,
+              `- **运行记录**：[Actions Run #${context.runNumber}](${runUrl}) ｜ 推送状态：\`${process.env.PUSH_CHANGED}\` ｜ Dry-Run：\`${process.env.IS_DRY_RUN}\``,
+              '',
+              '### 本期推荐选题卡',
+              ...latest.cards.map((c, i) => `${i + 1}. **【${c.badge}】${c.title}** — 共读《${c.book}》\n   - ${c.proposition}`),
+            ];
+            const summaryMd = lines.join('\n') + '\n';
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summaryMd);
+
+            if (process.env.PUSH_CHANGED === 'true' && process.env.IS_DRY_RUN !== 'true') {
+              const issues = await github.rest.issues.listForRepo({
+                owner,
+                repo,
+                state: 'open',
+                labels: 'weekly-digest',
+                per_page: 10,
+              });
+              const target = issues.data.find(i => i.title.includes(latest.id));
+              if (target) {
+                await github.rest.issues.createComment({
+                  owner,
+                  repo,
+                  issue_number: target.number,
+                  body: summaryMd,
+                });
+                core.info(`Posted Friday analysis summary to issue #${target.number}`);
+              }
+            }
