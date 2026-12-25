@@ -44,16 +44,15 @@ py -3.11 -X utf8 outputs/radar/pipeline.py --build --push
 | --- | --- | --- |
 | [daily-radar.yml](.github/workflows/daily-radar.yml) | 每天 21:00 | 运行 `daily_collect.py`，通过 Actions Cache 滚动保留 21 天 `weekly_cache`，生成按日索引（`byDate` / `daily_history.json`）并自动重建推送 GitHub Pages，支持网页端按日期回看每日热点 |
 | [weekly-radar.yml](.github/workflows/weekly-radar.yml) | 每周五 06:00 | 运行全量 `pipeline.py --collect --digest --build`，上传 `latest_digest.md` Artifact，自动创建/更新周五任务 Issue，并推送最新网页 |
-| [friday-analysis.yml](.github/workflows/friday-analysis.yml) | 每周五 08:00 | 运行 `outputs/radar/friday_analyze.py`（默认调用 Gemini `gemini-4-neon` Structured Output，支持自修复校验与 OpenAI/DeepSeek 兼容接口），自动向 `analysis.json` 前置写入本期 `laoming-write` 深度选题分析，跑通 `--build --strict-style` 后自动发布 GitHub Pages 并在周五 Issue 回复摘要 |
+| [friday-analysis.yml](.github/workflows/friday-analysis.yml) | 手动触发（可选备选） | 仅在手动点击 `Run workflow` 且配置了 `GEMINI_API_KEY` / `OPENAI_API_KEY` 时运行，调用 `outputs/radar/friday_analyze.py` 生成分析并推送 |
 | [ci-verify.yml](.github/workflows/ci-verify.yml) | 每次 Push / PR | 自动校验 Python 语法、`lint.py` 门禁、前端源码与内嵌 JS 语法，以及 `index.html` 与 `outputs/读书选题雷达.html` 一致性 |
 
-> **云端启用提示**：
-> 1. 确认仓库 **Settings → Actions → General → Workflow permissions** 已开启 **Read and write permissions**。
-> 2. 在仓库 **Settings → Secrets and variables → Actions → Repository secrets** 添加 **`GEMINI_API_KEY`**（默认模型 `gemini-4-neon`，可在 **Variables** 中配置 `GEMINI_MODEL` 如 `gemini-helium` / `gemini-4-carbon`；若使用 OpenAI / DeepSeek 等兼容接口，改为添加 `OPENAI_API_KEY` 并在 Variables 配置 `OPENAI_BASE_URL` 与 `OPENAI_MODEL`）。
+### 2. 每周五 Antigravity 云端自动选题分析（推荐，免额外 API Key）
 
-### 2. 手动或通过 Antigravity 深度编审（可选补充）
+仓库已内置云端环境自动初始化配置 [.agents/environment.json](.agents/environment.json)（新开云端环境自动执行 `pip install -r requirements.txt`）、项目技能 [.agents/skills/friday-topic-analysis/SKILL.md](.agents/skills/friday-topic-analysis/SKILL.md) 与启动模板 [scripts/friday_antigravity_prompt.md](scripts/friday_antigravity_prompt.md)：
 
-若希望在云端自动分析之外做更深度的跨平台归并（`cross_topics.json` / `questions.json` / `ideas.json`），仓库同样内置了项目技能 [.agents/skills/friday-topic-analysis/SKILL.md](.agents/skills/friday-topic-analysis/SKILL.md) 与启动模板 [scripts/friday_antigravity_prompt.md](scripts/friday_antigravity_prompt.md)，随时可在 Antigravity 中一键触发。
+1. 每日 21:00 与每周五 06:00 由 GitHub Actions 零 Token 完成全平台热点采集、30 天日榜归档与 `work/latest_digest.md` 准备；
+2. 在 Antigravity Web（`antigravity.google.com`）左侧 **Automations** 中针对 `reading-topic-radar` 项目创建每周五 **08:00（`CRON_TZ=Asia/Shanghai 0 8 * * 5`）** 云端定时任务（模型选 **Pro** 档位），直接使用 Antigravity 账号额度自动完成 `laoming-write` 深度分析、严格质检（`--build --verify --strict-style`）与发布。
 
 ### 3. 全视图日期筛选
 
