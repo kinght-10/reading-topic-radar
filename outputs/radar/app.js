@@ -62,12 +62,25 @@ function show(r){
  $('#copy').onclick=()=>copy(r);$('#copyPrompt').onclick=()=>copyLegacyPrompt(r);$('#close').onclick=closeSheet
 }
 function closeSheet(){$('#sheet').classList.remove('open');$('#shade').hidden=true;document.body.style.overflow=''}
+const legacyArchiveCount={};
+for(const r of data.items){if(r.date)legacyArchiveCount[r.date]=(legacyArchiveCount[r.date]||0)+1}
+const legacyArchiveMap=Object.fromEntries(Object.entries(legacyArchiveCount).map(([d,n])=>[d,{tip:n+' 条选题归档'}]));
+const legacyPicker=createArchiveDatePicker('#legacyDatePicker',{
+ mode:'range',
+ emptyLabel:'按归档日期',
+ ariaLabel:'按归档日期筛选热门选题',
+ dates:legacyArchiveMap,
+ onChange:v=>{
+  $('#days').value=(v.from||v.to)?'custom':'0';
+  focusId='';render()
+ }
+});
 function render(){
  $('#cap').hidden=mode!==1;
  for(const option of $('#cap').options)option.disabled=+option.value<minFans();
  if(cap()<minFans())$('#cap').value=10000;
  for(const r of data.items)r.hot=heatFor(r,minFans());
- let v=$('#query input').value.trim().toLowerCase(),p=+$('#platform').value,dmode=$('#days').value,from=$('#legacyFrom').value,to=$('#legacyTo').value;
+ let v=$('#query input').value.trim().toLowerCase(),p=+$('#platform').value,dmode=$('#days').value,rng=legacyPicker?legacyPicker.get():{from:'',to:''},from=rng.from,to=rng.to;
  let d=dmode==='custom'?0:+dmode,useRange=dmode==='custom'||!!from||!!to;
  let pool=data.items.filter(r=>(!fresh||r.picked===data.at.slice(0,10))&&(!only||saved.has(r.id))&&(p<0||r.p===p)&&(useRange?((!from||r.date>=from)&&(!to||r.date<=to)):(!d||Date.parse(data.at.slice(0,10))-Date.parse(r.date)<d*86400000))&&[topicNames(r),...r.keywords,r.headline,r.book,r.author,r.title,r.hook,r.angle].join(' ').toLowerCase().includes(v));
  const a=pool.filter(r=>cat<0||r.cats.includes(cat));
@@ -93,7 +106,7 @@ function render(){
  $('#list').innerHTML=shown.map(row).join('')||(a.length?'<div class="empty">'+(p===1&&mode<2?'当前没有达到门槛的已核实视频号作品。':'此分组暂无匹配的选题。')+'<button class="basic" id="seePool">查看当前筛选下的 '+a.length+' 个选题</button></div>':'<div class="empty">'+(only&&!saved.size?'点选题旁的书签，就能留到下次再看。':'当前没有符合条件的选题。')+'<button class="basic" id="reset">查看全部选题</button></div>');
  show(shown.find(x=>x.id===focusId))
 }
-function reset(){fresh=false;cat=-1;mode=3;only=false;$('#query input').value='';$('#platform').value=-1;$('#days').value='0';$('#legacyFrom').value='';$('#legacyTo').value='';$('#floor').value=1000;$('#cap').value=10000;$('#sorter').value='default'}
+function reset(){fresh=false;cat=-1;mode=3;only=false;$('#query input').value='';$('#platform').value=-1;$('#days').value='0';legacyPicker?.clear(true);$('#floor').value=1000;$('#cap').value=10000;$('#sorter').value='default'}
 document.addEventListener('click',e=>{
  let t=e.target.closest('button');if(!t||(!t.closest('#legacy')&&!t.closest('#oldactions')))return;
  if(t.dataset.star)return toggleSave(t.dataset.star);
@@ -129,7 +142,7 @@ async function copyLegacyPrompt(r){
  try{await navigator.clipboard.writeText(txt);toast('已复制创作启动 Prompt')}catch{let t=document.createElement('textarea');t.value=txt;document.body.append(t);t.select();let ok=document.execCommand('copy');t.remove();toast(ok?'已复制创作启动 Prompt':'复制受限，请手动复制')}
 }
 window.legacyFocus=id=>{
- fresh=false;cat=-1;only=false;$('#query input').value='';$('#platform').value=-1;$('#days').value='0';$('#legacyFrom').value='';$('#legacyTo').value='';$('#floor').value=0;
+ fresh=false;cat=-1;only=false;$('#query input').value='';$('#platform').value=-1;$('#days').value='0';legacyPicker?.clear(true);$('#floor').value=0;
  const target=data.items.find(x=>x.id===id);
  mode=(target&&matches(target,0))?0:3;
  focusId=id;render();
@@ -153,8 +166,10 @@ window.legacyStep=delta=>{
 $('#query').insertAdjacentHTML('afterbegin',icon('find',16));
 const legacyMeta=data.at+' 更新　·　精选 <b>'+data.items.length+'</b> 题';
 for(let el of document.querySelectorAll('#legacy select,#legacy input'))el.addEventListener('input',e=>{
- if(e.target.id==='legacyFrom'||e.target.id==='legacyTo'){$('#days').value=($('#legacyFrom').value||$('#legacyTo').value)?'custom':'0'}
- else if(e.target.id==='days'&&e.target.value!=='custom'){$('#legacyFrom').value='';$('#legacyTo').value=''}
+ if(e.target.id==='days'){
+  if(e.target.value==='custom')setTimeout(()=>legacyPicker?.open(),0);
+  else legacyPicker?.clear(true);
+ }
  focusId='';render()
 });
 render();

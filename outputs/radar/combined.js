@@ -45,8 +45,20 @@ const combinedView=(()=>{
   if(d.classList.contains('open'))document.body.style.overflow='';
   d.classList.remove('open');$('#crossShade').hidden=true
  }
+ const crossArchiveMap={};
+ for(const d of week.days){
+  const n=items.filter(r=>r.dates.includes(d)).length;
+  if(n>0)crossArchiveMap[d]={tip:n+' 个跨平台热点'};
+ }
+ const crossPicker=createArchiveDatePicker('#crossDate',{
+  mode:'single',
+  emptyLabel:'全部 7 天',
+  ariaLabel:'按归档日期筛选综合榜',
+  dates:crossArchiveMap,
+  onChange:()=>{selected='';render()}
+ });
  function render(){
-  const key=$('#crossSearch').value.trim().toLowerCase(),min=+$('#crossMin').value,p=$('#crossPlatform').value,dt=$('#crossDate').value;
+  const key=$('#crossSearch').value.trim().toLowerCase(),min=+$('#crossMin').value,p=$('#crossPlatform').value,dt=crossPicker?crossPicker.get():'';
   visible=items.filter(r=>(!onlySaved||stars.has(r.id))&&r.sources.length>=min&&(!dt||r.dates.includes(dt))&&(!p||r.sources.some(x=>x.platform===p))&&(!key||[r.name,...r.questions.flatMap(q=>Object.values(q)),...r.sources.flatMap(x=>[x.title,x.platform])].join(' ').toLowerCase().includes(key)));
   if(!visible.some(r=>r.id===selected))selected=visible[0]?.id||'';
   $('#crossSaved').innerHTML=icon('save',15,onlySaved)+(onlySaved?'退出收藏':'收藏')+' '+items.filter(r=>stars.has(r.id)).length;
@@ -57,7 +69,6 @@ const combinedView=(()=>{
   detail(visible.find(r=>r.id===selected));
   if(!visible.length)close()
  }
- $('#crossDate').innerHTML='<option value="">全部 7 天</option>'+[...week.days].reverse().map(d=>{const n=items.filter(r=>r.dates.includes(d)).length;return '<option value="'+d+'">'+d+'（'+n+' 热点）</option>'}).join('');
  $('#crossPlatform').innerHTML='<option value="">全部平台</option>'+week.boards.filter(b=>items.some(r=>r.sources.some(x=>x.platform===b.name))).map(b=>'<option>'+esc(b.name)+'</option>').join('');
  $('#crossSearchLabel').insertAdjacentHTML('afterbegin',icon('find',16));
  $('#crossShade').onclick=close;
@@ -71,7 +82,7 @@ const combinedView=(()=>{
    try{localStorage.setItem(storeKey,JSON.stringify([...stars]))}catch{toast('收藏只在当前页面有效')}
    render()
   }else if(b.id==='crossReset'){
-   $('#crossSearch').value='';$('#crossDate').value='';$('#crossMin').value='2';$('#crossPlatform').value='';onlySaved=false;render()
+   $('#crossSearch').value='';crossPicker?.clear(true);$('#crossMin').value='2';$('#crossPlatform').value='';onlySaved=false;render()
   }else if(b.id==='crossSaved'){onlySaved=!onlySaved;render()}
   else if(cross){
    selected=cross;render();const d=$('#crossDetail');d.scrollTop=0;
@@ -82,7 +93,7 @@ const combinedView=(()=>{
  });
  function download(){
   if(!visible.length)return;
-  const dt=$('#crossDate').value;
+  const dt=crossPicker?crossPicker.get():'';
   const rows=[['周内排名','热度分','统计开始','统计结束','合并话题','角度','读者问题','延伸阅读','书中角度','回答思路','平台数','出现日期','来源与周内排名','链接'],...visible.flatMap(r=>r.questions.map(q=>[r.position,r.score,week.start,week.end,r.name,q.label,q.question,q.book||'',q.angle||'',q.plan,r.sources.length,r.dates.join(' '),r.sources.map(x=>x.platform+' '+x.position+'/'+x.total+' '+x.title).join('\n'),r.sources.map(x=>x.url).join('\n')]))];
   const csv=rows.map(a=>a.map(v=>'"'+String(v).replace(/^\s*[=+@-]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\r\n');
   let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='读书选题综合榜-'+(dt||week.end)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
@@ -94,7 +105,7 @@ const combinedView=(()=>{
   render()
  }
  function focus(id){
-  $('#crossSearch').value='';$('#crossDate').value='';$('#crossMin').value='2';$('#crossPlatform').value='';onlySaved=false;
+  $('#crossSearch').value='';crossPicker?.clear(true);$('#crossMin').value='2';$('#crossPlatform').value='';onlySaved=false;
   selected=id;render();
   const rowEl=$('#crossList .row.selected');if(rowEl)rowEl.scrollIntoView({block:'center',behavior:'smooth'});
   if(matchMedia('(max-width:900px)').matches){

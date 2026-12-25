@@ -2,7 +2,7 @@
 const weekView=(()=>{
  const w=data.week,boards=w.boards,dailyDates=w.dailyDates||[],byDate=w.byDate||{};
  const short=d=>d.slice(5).replace('-','/');
- const weekday=d=>'周'+'日一二三四五六'[new Date(d+'T00:00:00+08:00').getDay()];
+ const weekday=d=>'周'+'日一二三四五六'[new Date(d+'T00:00:00Z').getUTCDay()];
  const number=v=>v>=1e8?+(v/1e8).toFixed(2)+'亿':v>=10000?+(v/10000).toFixed(2)+'万':v.toLocaleString('zh-CN');
  const iconMap={'抖音':'抖','视频号':'视','B 站':'B','小红书':'红','知乎':'知','公众号':'公','微博':'微','百度':'百','今日头条':'头','快手':'快','贴吧':'贴','腾讯新闻':'腾','百家号':'号','豆瓣小组':'豆','V2EX':'V'};
  const colors=['#253434','#df8225','#3483a1','#be494c','#3467aa','#21805e','#bf5142','#536db0','#bb4336','#be5c1c','#556bb0','#267593','#364aa1','#3f8155','#666b7e'];
@@ -13,7 +13,22 @@ const weekView=(()=>{
  let chosen=-1,view=[];
  const options=boards.map((b,i)=>'<option value="'+i+'">'+esc(b.name)+'</option>').join('');
  $('#weekPlatform').innerHTML='<option value="-1">全部平台</option>'+options;
- $('#weekDate').innerHTML='<option value="">全部 7 天（周榜汇总）</option>'+dailyDates.map(dt=>'<option value="'+dt+'">'+dt+'（'+weekday(dt)+' · '+Object.keys(byDate[dt]||{}).length+' 平台）</option>').join('');
+ const weekArchiveMap={};
+ for(const dt of dailyDates){
+  const dm=byDate[dt]||{};
+  const pCount=Object.keys(dm).length;
+  if(!pCount)continue;
+  const iCount=Object.values(dm).reduce((s,b)=>s+(b.items?.length||0),0);
+  weekArchiveMap[dt]={tip:weekday(dt)+' · '+pCount+' 平台 · '+iCount+' 条热榜'};
+ }
+ const weekPicker=createArchiveDatePicker('#weekDate',{
+  mode:'single',
+  emptyLabel:'全部 7 天（周榜）',
+  ariaLabel:'按归档日期筛选热榜',
+  dates:weekArchiveMap,
+  formatLabel:v=>v?v+'（'+weekday(v)+'）':'全部 7 天（周榜）',
+  onChange:()=>render()
+ });
  $('#weekSearchLabel').insertAdjacentHTML('afterbegin',icon('find',16));
  $('#weekExport').innerHTML=icon('down',16)+'导出';
  $('#weekHelp').innerHTML=icon('rule',16)+'周榜口径';
@@ -31,7 +46,7 @@ const weekView=(()=>{
   }
  }
  function render(){
-  const q=$('#weekSearch').value.trim().toLowerCase(),full=$('#weekFull').checked,selDate=$('#weekDate').value;
+  const q=$('#weekSearch').value.trim().toLowerCase(),full=$('#weekFull').checked,selDate=weekPicker?weekPicker.get():'';
   chosen=Number($('#weekPlatform').value);
   $('#weekFullWrap').hidden=!!selDate;
   view=[];let html='',activePlats=0;
@@ -73,13 +88,15 @@ const weekView=(()=>{
  }
  $('#weekGrid').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.id==='wkClear'){$('#weekPlatform').value=-1;$('#weekDate').value='';$('#weekSearch').value='';$('#weekFull').checked=false;render();return}
+  if(b.id==='wkClear'){$('#weekPlatform').value=-1;weekPicker?.clear(true);$('#weekSearch').value='';$('#weekFull').checked=false;render();return}
   if(b.dataset.wkdate){
    const target=b.dataset.wkdate;
-   if(byDate[target]){
-    $('#weekDate').value=$('#weekDate').value===target?'':target;
+   if(weekArchiveMap[target]){
+    const cur=weekPicker?weekPicker.get():'';
+    const next=cur===target?'':target;
+    weekPicker?.set(next,true);
     render();
-    toast($('#weekDate').value?'已切换至 '+target+' 当日热榜':'已返回 7 天周榜汇总');
+    toast(next?'已切换至 '+target+' 当日热榜':'已返回 7 天周榜汇总');
    }
    return;
   }
@@ -90,11 +107,11 @@ const weekView=(()=>{
   const txt=[x.label,board.name+' · '+span+' · 样本第 '+(j+1)+' 名',metric(board,x)+' · '+x.dt+' '+stamp(board),x.url].join('\n');
   try{await navigator.clipboard.writeText(txt);toast('已复制话题和出处')}catch{let a=document.createElement('textarea');a.value=txt;document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();toast(ok?'已复制':'请手动选择话题复制')}
  });
- for(const id of ['#weekPlatform','#weekDate','#weekSearch','#weekFull'])$(id).addEventListener('input',render);
- const platformHelp=()=>modal('<p>周榜汇总范围为北京时间 '+w.start+' 至 '+w.end+'，含采集当天；通过上方「按日期筛选」下拉框或点击绿色小格，可切换查看近 '+dailyDates.length+' 个已抓取日期的每日各平台前 5 热榜。仅用于观察热度，榜单标题中的说法仍需核实。</p><p>抖音、B 站、小红书、知乎、微博、百度、今日头条、快手和贴吧采用 okdata 日榜。取同一话题在已采到的日榜中的最高热度，热度相同优先出现天数多的。缺少热度数值的条目不参与。日榜快照可能错过短时高峰。</p><p>公众号采用 JustOneAPI 所列微小榜近三日榜的榜期，腾讯新闻取热搜日榜。按每个榜期内最高名次的倒数累计，积分相同先看最高名次。若无公众号日榜则用墨鱼数据的文章阅读样本。</p><p>视频号看墨鱼数据公开样本中的单条点赞，百家号看阅读，按作品发布日期筛选。豆瓣小组看精选讨论的喜欢，V2EX 看讨论回复，按采集日归入本周。平台不公布的指标不作推算。部分来源仅能打开滚动榜单。</p><p>相同标题及已核对的同一话题合并，保留表现最好的一条。未核对的不同表述可能分列。绿色小格从左到右对应这七天有数据的日期，点击任意绿色小格可直达该日热榜。周榜不受粉丝、书目、题材筛选影响。</p>');
+ for(const id of ['#weekPlatform','#weekSearch','#weekFull'])$(id).addEventListener('input',render);
+ const platformHelp=()=>modal('<p>周榜汇总范围为北京时间 '+w.start+' 至 '+w.end+'，含采集当天；点击「归档日历」仅显示有抓取数据的日期（共 '+Object.keys(weekArchiveMap).length+' 天，无归档日期自动置灰禁用），点击卡片右上角绿色小格也可直达该日热榜。仅用于观察热度，榜单标题中的说法仍需核实。</p><p>抖音、B 站、小红书、知乎、微博、百度、今日头条、快手和贴吧采用 okdata 日榜。取同一话题在已采到的日榜中的最高热度，热度相同优先出现天数多的。缺少热度数值的条目不参与。日榜快照可能错过短时高峰。</p><p>公众号采用 JustOneAPI 所列微小榜近三日榜的榜期，腾讯新闻取热搜日榜。按每个榜期内最高名次的倒数累计，积分相同先看最高名次。若无公众号日榜则用墨鱼数据的文章阅读样本。</p><p>视频号看墨鱼数据公开样本中的单条点赞，百家号看阅读，按作品发布日期筛选。豆瓣小组看精选讨论的喜欢，V2EX 看讨论回复，按采集日归入本周。平台不公布的指标不作推算。部分来源仅能打开滚动榜单。</p><p>相同标题及已核对的同一话题合并，保留表现最好的一条。未核对的不同表述可能分列。周榜不受粉丝、书目、题材筛选影响。</p>');
  const platformExport=()=>{
   if(!view.length)return;
-  const selDate=$('#weekDate').value;
+  const selDate=weekPicker?weekPicker.get():'';
   const rows=[['平台','样本排名','话题','原始标题','统计开始','统计结束','有数据日期','日期口径','代表日期','指标','数值','日榜最高位次或峰值当日排名','出现天数','链接','榜单'],...view.map(({b,x,j})=>[b.name,j+1,x.label,x.title,selDate||w.start,selDate||w.end,b.dates.join(' '),b.kind,x.dt,unit(b),x.points??x.value,x.rank??'',x.days,x.url,x.source])];
   const csv=rows.map(a=>a.map(v=>'"'+String(v).replace(/^\s*[=+@-]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\r\n');
   let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download=(selDate?'各平台日榜-'+selDate:'各平台周榜-'+w.end)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
