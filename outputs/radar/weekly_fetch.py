@@ -96,6 +96,13 @@ def fetch(source):
    n+=1
   except Exception as exc:errors.append((key,dt,str(exc)[:96]))
  return dict(ok=n,errors=errors)
+def prune_cache(keep_days=21):
+ import shutil
+ cutoff=str(TODAY-timedelta(days=keep_days))
+ if not CACHE.exists():return
+ for entry in CACHE.iterdir():
+  if entry.is_dir() and re.fullmatch(r'20\d\d-\d\d-\d\d',entry.name) and entry.name<cutoff:
+   shutil.rmtree(entry,ignore_errors=True)
 def run():
  CACHE.mkdir(exist_ok=True)
  with ThreadPoolExecutor(4) as ex:logs=dict(zip(['daily','category','articles','community','douban'],ex.map(fetch,['daily','category','articles','community','douban'])))
@@ -105,6 +112,7 @@ def run():
  tmp=target.with_suffix('.tmp')
  tmp.write_text(json.dumps(logs,ensure_ascii=False,indent=1),'utf8')
  tmp.replace(target)
+ prune_cache()
  if not ok:raise RuntimeError('周榜未能获取数据，保留上一轮有效日期')
  print(logs)
 if __name__=='__main__':run()

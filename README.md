@@ -13,7 +13,7 @@
 
 ## 本地一键更新与发布
 
-依赖本机 **Python 3.11**、`requests`、`beautifulsoup4`（可选 `node` 做内嵌 JS 语法校验）：
+依赖本机 **Python 3.11+**（安装依赖：`pip install -r requirements.txt`），可选 `node` 做内嵌 JS 语法校验：
 
 ```powershell
 # 1. 自动备份并采集多平台最新线索与周榜缓存
@@ -22,11 +22,50 @@ py -3.11 -X utf8 outputs/radar/pipeline.py --collect
 # 2. 生成精简审阅简报 work/latest_digest.md
 py -3.11 -X utf8 outputs/radar/pipeline.py --digest
 
-# 3. 编辑台账后执行质检门禁、网页重建与 JS 语法校验（同步输出 index.html）
+# 3. 无损质检（lint + 源码/内嵌 JS 语法 + HTML 产物一致性）
+py -3.11 -X utf8 outputs/radar/pipeline.py --verify
+
+# 4. 编辑台账后执行质检门禁、网页重建与 JS 语法校验（同步输出 index.html）
 py -3.11 -X utf8 outputs/radar/pipeline.py --build
 
-# 4. 可选：构建并通过校验后推送至 GitHub Pages
+# 5. 可选：构建并通过校验后推送至 GitHub Pages
 py -3.11 -X utf8 outputs/radar/pipeline.py --build --push
 ```
 
 日常零 Token 补齐 7 天周榜缓存可直接运行 `py -3.11 -X utf8 outputs/radar/daily_collect.py`。详细口径见 [维护说明.md](./outputs/radar/维护说明.md)。
+
+## 自动化任务
+
+### 1. 云端 GitHub Actions（免开机，推荐）
+
+仓库已内置 3 套工作流（均支持在 GitHub Actions 页面一键 `Run workflow` 手动触发）：
+
+| 工作流 | 触发时间（北京时间） | 执行内容 |
+| --- | --- | --- |
+| [daily-radar.yml](.github/workflows/daily-radar.yml) | 每天 21:00 | 运行 `daily_collect.py`，通过 Actions Cache 滚动保留 21 天 `weekly_cache`，自动重建并通过质检后推送更新 GitHub Pages |
+| [weekly-radar.yml](.github/workflows/weekly-radar.yml) | 每周六 06:00 | 运行全量 `pipeline.py --collect --digest --build`，上传 `latest_digest.md` Artifact，自动创建/更新带编审 Checklist 的周度审阅 GitHub Issue，并推送最新网页 |
+| [ci-verify.yml](.github/workflows/ci-verify.yml) | 每次 Push / PR | 自动校验 Python 语法、`lint.py` 门禁、前端源码与内嵌 JS 语法，以及 `index.html` 与 `outputs/读书选题雷达.html` 一致性 |
+
+> **启用提示**：推送本仓库到 GitHub 后，请确认仓库 **Settings → Actions → General → Workflow permissions** 已开启 **Read and write permissions**，以允许定时任务自动提交更新与创建周度审阅 Issue。
+
+### 2. 本机定时任务（国内网络直连备选）
+
+若部分国内公开榜站在海外机房偶发限流，可在自己电脑一键启用本机定时任务：
+
+- **Windows（任务计划程序）**：
+  ```powershell
+  # 一键注册：每日 21:00 采集构建 + 每周六 06:00 全量采集与简报（支持休眠唤醒补跑）
+  powershell -ExecutionPolicy Bypass -File scripts/install_windows_tasks.ps1
+
+  # 若需同时自动推送到 GitHub Pages，加上 -Push
+  powershell -ExecutionPolicy Bypass -File scripts/install_windows_tasks.ps1 -Push
+
+  # 一键卸载计划任务
+  powershell -ExecutionPolicy Bypass -File scripts/uninstall_windows_tasks.ps1
+  ```
+- **Linux / macOS（cron）**：
+  ```cron
+  0 21 * * * /path/to/reading-topic-radar/scripts/run_radar_task.sh daily --build
+  0 6 * * 6  /path/to/reading-topic-radar/scripts/run_radar_task.sh weekly --build --push
+  ```
+
