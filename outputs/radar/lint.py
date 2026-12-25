@@ -63,12 +63,18 @@ def run(strict_style=False):
             if len(item.get('phenomena') or []) < 3:
                 errors.append(f'{prefix} phenomena 至少 3 个可命名现象')
             cards = item.get('cards') or []
-            if len(cards) < 3:
-                errors.append(f'{prefix} cards 至少需 3 张推荐选题卡')
+            if len(cards) < 7:
+                errors.append(f'{prefix} cards 至少需 7 张推荐选题卡')
+            seen_books = set()
             for ci, card in enumerate(cards):
                 for cf in ('badge', 'title', 'oldToNew', 'proposition', 'evidence', 'book', 'hook', 'angle', 'risk'):
                     if not str(card.get(cf, '')).strip():
                         errors.append(f'{prefix}.cards[{ci}] 缺少 {cf}')
+                bk = str(card.get('book', '')).strip().strip('《》')
+                if bk:
+                    if bk in seen_books:
+                        errors.append(f'{prefix}.cards[{ci}] 共读书目重复《{bk}》，7 张选题卡须搭配不同书目')
+                    seen_books.add(bk)
                 for ref in (card.get('refs') or []):
                     rt, rid = ref.get('type'), ref.get('id')
                     if rt == 'cross' and rid not in ct:

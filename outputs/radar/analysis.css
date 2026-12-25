@@ -44,11 +44,17 @@
 .anTable td:first-child{font-weight:700;color:#154c3f;white-space:nowrap}
 .anTopicCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .anTopicCard{background:#fffefa;border:1px solid #d7e2d9;border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:11px;box-shadow:0 3px 10px #1945390d}
+.anTopicCard.lead{grid-column:1/-1;background:linear-gradient(180deg,#f9fcf9 0%,#fffefa 100%);border-color:#b9d4c7;box-shadow:0 4px 14px #11645414}
 .anTopicTop{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .anBadge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#e6f2ec;color:var(--green)}
 .anTopicCard:nth-child(2) .anBadge{background:#f9ece3;color:#a8471f}
 .anTopicCard:nth-child(3) .anBadge{background:#ebeef9;color:#415693}
+.anTopicCard:nth-child(4) .anBadge{background:#f7efe0;color:#8f5a18}
+.anTopicCard:nth-child(5) .anBadge{background:#e6f2f6;color:#1e627a}
+.anTopicCard:nth-child(6) .anBadge{background:#f2eaf7;color:#6c3f8a}
+.anTopicCard:nth-child(7) .anBadge{background:#fae9ec;color:#a03a4f}
 .anTopicCard h4{margin:0;font-size:17px;line-height:1.5;color:#152e27}
+.anTopicCard.lead h4{font-size:19px}
 .anMetaLine{font-size:12px;color:#506860;line-height:1.65;background:#f4f7f2;padding:7px 10px;border-radius:8px}
 .anHook{background:#f1f5ed;border-left:3px solid var(--green);padding:10px 12px;border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.75;color:#234338;font-family:Georgia,"SimSun",serif;font-weight:600}
 .anField{font-size:13px;line-height:1.75;color:#3e4f48}
@@ -67,5 +73,6 @@
 .bkBox{background:#f5f8f3;border:1px solid #dde6db;border-radius:10px;padding:12px 14px;margin:12px 0;font-size:13px;line-height:1.8;color:#2f473f}
 .bkBtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .bkBtns button{padding:8px 14px;border-radius:8px;font-size:13px;display:inline-flex;align-items:center;gap:6px}
-@media(max-width:1080px){.anTopicCards,.anGrid3{grid-template-columns:1fr}.anGrid2,.anNar,.anCauseList,.anWearGrid{grid-template-columns:1fr}}
+@media(max-width:1180px){.anTopicCards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.anTopicCards,.anGrid3{grid-template-columns:1fr}.anGrid2,.anNar,.anCauseList,.anWearGrid{grid-template-columns:1fr}}
 @media(max-width:600px){.anHero{padding:18px 16px}.anHero h2{font-size:19px}.anProp{font-size:15px}.anBlock{padding:16px 14px}#analysisActions{gap:9px}#analysisActions button{font-size:11px}#analysisActions button svg{display:none}.headerRight{gap:8px}.stateBtn{font-size:11px;padding:4px 7px}.stateBtn svg{display:none}}

@@ -133,8 +133,8 @@ ANALYSIS_SCHEMA = {
         },
         'cards': {
             'type': 'array',
-            'minItems': 3,
-            'maxItems': 3,
+            'minItems': 7,
+            'maxItems': 7,
             'items': {
                 'type': 'object',
                 'properties': {
@@ -164,12 +164,13 @@ ANALYSIS_SCHEMA = {
 
 SYSTEM_INSTRUCTION = """你是「读书选题雷达」的资深内容主编，精通 laoming-write 双核方法论：
 1. 时代情绪探测（一横）：从本周全网 15 平台实测热榜、跨平台综合热点、读者真问题与高播粉比样本中，穿透表层情绪，定位深层结构矛盾、正在失效的旧叙事与残留旧评价标准，给出远因/中因/近因/放大器/证据边界五层归因与 2–3 组带明确解释边界的理论透镜。
-2. 老树新芽概念簇重铸：先排雷语义磨损禁区，再提炼 3–5 个可命名现象与跨领域同构，最后产出 3 张高张力、可直接启动创作的推荐选题卡（每张含真实经典书名、不带书名号、极具体感的口播开场与书中展开机理）。
+2. 老树新芽概念簇重铸：先排雷语义磨损禁区，再提炼 3–5 个可命名现象与跨领域同构，最后产出 **7 张**高张力、互不重叠、覆盖多元现实切片（如职场边界、消费信任、自我心理、副业风险、AI与岗位、人际沟通、亲密与代际等）的推荐选题卡（每张必须搭配**互不重复**的真实经典书名、不带书名号、极具体感的口播开场与书中展开机理）。
 
 硬性纪律：
 - 所有热度、名次、平台数、播放与点赞必须严格来源于输入简报与台账，严禁编造数字或虚构网友原话；不把新闻标题当已证实结论。
 - 除 `wearWarnings`（语义磨损禁区警示）外，严禁在标题、命题、摘要、信号簇、现象表、选题卡等任何正文字段中出现以下语义磨损禁用词：告别内耗、学会爱自己、松弛感、情绪价值拉满、三招搞定、干货满满、普通人逆袭、快收藏起来。
 - clusters[].refs 与 cards[].refs 只能从输入提供的「可用引用 ID 白名单」中选择精确匹配的 type 和 id，严禁自造 ID。
+- 7 张推荐选题卡须做到：切入领域不撞车、核心命题不重复、共读书目不重复、第 1 张为本期最稳压轴旗舰卡。
 - 所有字段使用自然、锋利、克制的中文，绝不空泛说教。严格输出符合 Schema 的单个 JSON 对象。"""
 
 
@@ -321,12 +322,19 @@ def sanitize_and_validate(entry, valid_refs):
         errors.append('phenomena 至少 3 个可命名现象')
 
     cards = entry.get('cards') or []
-    if len(cards) < 3:
-        errors.append('cards 至少需 3 张推荐选题卡')
+    if len(cards) < 7:
+        errors.append('cards 至少需 7 张推荐选题卡')
+    seen_books = {}
     for ci, card in enumerate(cards):
         for cf in ('badge', 'title', 'oldToNew', 'proposition', 'evidence', 'book', 'hook', 'angle', 'risk'):
             if not str(card.get(cf, '')).strip():
                 errors.append(f'cards[{ci}] 缺少 {cf}')
+        book = str(card.get('book', '')).strip()
+        if book:
+            if book in seen_books:
+                errors.append(f'cards[{ci}] 书目《{book}》与 cards[{seen_books[book]}] 重复，须保持 7 张卡书目互异')
+            else:
+                seen_books[book] = ci
 
     checked_copy = {k: v for k, v in entry.items() if k != 'wearWarnings'}
     serialized = json.dumps(checked_copy, ensure_ascii=False)
