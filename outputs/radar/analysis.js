@@ -103,12 +103,31 @@ const analysisView=(()=>{
   ].join('\n');
  }
 
+ function parseRange(win){
+  const m=String(win||'').match(/(\d{4}-\d{2}-\d{2})\s*[至~到-]\s*(\d{4}-\d{2}-\d{2})/);
+  return m?[m[1],m[2]]:null;
+ }
+
+ const anArchiveMap={};
+ for(const x of list){
+  const r=parseRange(x.window);
+  if(r){
+   let cur=new Date(r[0]+'T00:00:00Z'),end=new Date(r[1]+'T00:00:00Z'),guard=0;
+   while(cur<=end&&guard++<60){
+    const dt=cur.toISOString().slice(0,10);
+    if(!anArchiveMap[dt]||dt===x.id)anArchiveMap[dt]={tip:x.window+' · '+x.title,mark:dt===x.id};
+    cur.setUTCDate(cur.getUTCDate()+1);
+   }
+  }
+  if(x.id)anArchiveMap[x.id]={tip:'发布日 · '+x.window+' · '+x.title,mark:true};
+ }
+
  function findPeriodByDate(dt){
   if(!dt)return -1;
   return list.findIndex(x=>{
    if(x.id===dt)return true;
-   const m=String(x.window||'').match(/(\d{4}-\d{2}-\d{2})\s*[至~到-]\s*(\d{4}-\d{2}-\d{2})/);
-   return m?dt>=m[1]&&dt<=m[2]:false;
+   const r=parseRange(x.window);
+   return r?dt>=r[0]&&dt<=r[1]:false;
   });
  }
 
@@ -116,12 +135,11 @@ const analysisView=(()=>{
   const root=$('#analysisBody'),it=current();
   if(!it){root.innerHTML='<div class="empty">暂无选题分析报告</div>';return}
   const periodSelect='<select id="anPeriod" aria-label="按期次筛选选题分析">'+list.map((x,i)=>'<option value="'+i+'"'+(i===idx?' selected':'')+'>'+esc(x.id)+' · '+esc(x.window)+'</option>').join('')+'</select>';
-  const dateJump='<input type="date" id="anDateJump" class="anDateInput" value="'+esc(it.id)+'" aria-label="按日期定位所属周度选题分析" title="选择任意日期，自动定位覆盖该日期的周五选题分析">';
   const bar='<div class="anBar"><div class="anModes" role="group" aria-label="分析视图">'
    +'<button data-anscope="all" aria-pressed="'+(scope==='all')+'">完整研报</button>'
    +'<button data-anscope="era" aria-pressed="'+(scope==='era')+'">时代情绪 · 一横</button>'
    +'<button data-anscope="cluster" aria-pressed="'+(scope==='cluster')+'">老树新芽 · 选题卡</button>'
-   +'</div><div class="flex" style="flex-wrap:wrap">'+periodSelect+dateJump+'<span class="mini">共 '+list.length+' 期 · 更新于 '+esc(it.updated)+'</span></div></div>';
+   +'</div><div class="flex" style="flex-wrap:wrap">'+periodSelect+'<span id="anDateJump"></span><span class="mini">共 '+list.length+' 期 · 更新于 '+esc(it.updated)+'</span></div></div>';
 
   const hero='<section class="anHero"><span class="anRoute">'+esc(it.framework)+'</span><h2>'+esc(it.title)+'</h2><div class="anProp">'+esc(it.proposition)+'</div><p class="anSum">'+esc(it.summary30s)+'</p></section>';
 
@@ -158,12 +176,18 @@ const analysisView=(()=>{
   root.innerHTML=bar+hero+eraSection+clusterSection;
   const sel=$('#anPeriod');
   if(sel)sel.onchange=()=>{idx=+sel.value;show()};
-  const dj=$('#anDateJump');
-  if(dj)dj.onchange=()=>{
-   const picked=dj.value,found=findPeriodByDate(picked);
-   if(found>=0){idx=found;show();toast('已定位到 '+list[found].window+' 期选题分析')}
-   else if(picked){toast('暂未归档覆盖 '+picked+' 的周度选题分析')}
-  };
+  createArchiveDatePicker('#anDateJump',{
+   mode:'single',
+   allowClear:false,
+   value:it.id,
+   ariaLabel:'按归档日期定位周度选题分析',
+   dates:anArchiveMap,
+   formatLabel:v=>(v||it.id)+' 归档日历',
+   onChange:picked=>{
+    const found=findPeriodByDate(picked);
+    if(found>=0&&found!==idx){idx=found;show();toast('已定位到 '+list[found].window+' 期选题分析')}
+   }
+  });
  }
 
  $('#analysisBody').addEventListener('click',e=>{

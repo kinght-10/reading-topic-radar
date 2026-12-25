@@ -61,8 +61,21 @@ function matchtab(r,label){
  if(label==='多平台')return platformsOf(r).length>=2;
  return label===r.type
 }
+const qArchiveCount={};
+for(const r of qs){const d=pd(r);if(d)qArchiveCount[d]=(qArchiveCount[d]||0)+1}
+const qArchiveMap=Object.fromEntries(Object.entries(qArchiveCount).map(([d,n])=>[d,{tip:'收录 '+n+' 个问题'}]));
+const qPicker=createArchiveDatePicker('#qDatePicker',{
+ mode:'range',
+ emptyLabel:'按归档日期',
+ ariaLabel:'按收录归档日期筛选问题',
+ dates:qArchiveMap,
+ onChange:v=>{
+  $('#qtime').value=(v.from||v.to)?'custom':'0';
+  size=35;selected='';draw()
+ }
+});
 function draw(){
- const term=$('#qsearch').value.toLowerCase().trim().split(/\s+/).filter(Boolean),platform=$('#qsource').value,tmode=$('#qtime').value,from=$('#qFrom').value,to=$('#qTo').value,sort=$('#qsort').value;
+ const term=$('#qsearch').value.toLowerCase().trim().split(/\s+/).filter(Boolean),platform=$('#qsource').value,tmode=$('#qtime').value,rng=qPicker?qPicker.get():{from:'',to:''},from=rng.from,to=rng.to,sort=$('#qsort').value;
  const days=tmode==='custom'?0:+tmode,useRange=tmode==='custom'||!!from||!!to;
  let all=qs.filter(r=>(!fav||stars.has(r.id))&&(group==='全部'||r.cat===group)&&(!platform||platformsOf(r).includes(platform))&&(useRange?((!from||pd(r)>=from)&&(!to||pd(r)<=to)):(!days||(Date.parse(today)-Date.parse(pd(r)))<days*86400000))&&(!term.length||term.every(word=>[r.q,r.cat,r.need,r.scene,r.plan,r.book,...refs(r).flatMap(x=>[x.p,x.kind,x.label])].join(' ').toLowerCase().includes(word))));
  const tabs=['全部','待回答','原帖提问','多平台','已回答'];
@@ -83,7 +96,7 @@ function draw(){
  $('#qlist').innerHTML=shown.slice(0,size).map(card).join('')+(shown.length>size?'<button id="qmore">再看 '+Math.min(35,shown.length-size)+' 条 ↓</button>':'')||'<div class="empty">当前筛选没有结果。<button class="basic" id="qreset">显示全部</button></div>';
  detail(shown.find(x=>x.id===selected))
 }
-function clear(){group='全部';tab='全部';size=35;selected='';fav=false;$('#qsearch').value='';$('#qtime').value='0';$('#qFrom').value='';$('#qTo').value='';$('#qsource').value='';$('#qsort').value='default'}
+function clear(){group='全部';tab='全部';size=35;selected='';fav=false;$('#qsearch').value='';$('#qtime').value='0';qPicker?.clear(true);$('#qsource').value='';$('#qsort').value='default'}
 function viewAs(v){
  closeSheet();close();combinedView.close();const old=v==='legacy',weekly=v==='week',ana=v==='analysis',isQ=v==='questions';
  $('#weekActions').hidden=!weekly;$('#week').hidden=!weekly;
@@ -112,8 +125,10 @@ $('#inbox').addEventListener('click',e=>{
  size=35;selected='';draw()
 });
 for(let el of document.querySelectorAll('#inbox select,#inbox input'))el.addEventListener('input',e=>{
- if(e.target.id==='qFrom'||e.target.id==='qTo'){$('#qtime').value=($('#qFrom').value||$('#qTo').value)?'custom':'0'}
- else if(e.target.id==='qtime'&&e.target.value!=='custom'){$('#qFrom').value='';$('#qTo').value=''}
+ if(e.target.id==='qtime'){
+  if(e.target.value==='custom')setTimeout(()=>qPicker?.open(),0);
+  else qPicker?.clear(true);
+ }
  size=35;selected='';draw()
 });
 $('#qshade').onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});

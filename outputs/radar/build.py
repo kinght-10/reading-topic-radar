@@ -61,8 +61,8 @@ def build():
     print('周榜',meta['week']['start'],meta['week']['end'],sum(len(b['items']) for b in meta['week']['boards']))
     print('综合榜',len(meta['week']['combined']),'选题分析',len(meta['analysis']))
     s=(ROOT/'page.html').read_text('utf-8-sig')
-    s=s.replace('</style>',(ROOT/'inbox.css').read_text('utf-8-sig')+(ROOT/'week.css').read_text('utf-8-sig')+(ROOT/'combined.css').read_text('utf-8-sig')+(ROOT/'analysis.css').read_text('utf-8-sig')+'</style>')
-    js='\n'.join((ROOT/file).read_text('utf-8-sig') for file in ['heat.js','app.js','combined.js','week.js','analysis.js','inbox.js'])
+    s=s.replace('</style>',(ROOT/'inbox.css').read_text('utf-8-sig')+(ROOT/'week.css').read_text('utf-8-sig')+(ROOT/'combined.css').read_text('utf-8-sig')+(ROOT/'analysis.css').read_text('utf-8-sig')+(ROOT/'datepicker.css').read_text('utf-8-sig')+'</style>')
+    js='\n'.join((ROOT/file).read_text('utf-8-sig') for file in ['heat.js','datepicker.js','app.js','combined.js','week.js','analysis.js','inbox.js'])
     page=s.replace('</script>',js+'</script>').replace('/*DATA*/',json.dumps(meta,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c'))
     assert '/*DATA*/' in s and len(selected)>0
     out=ROOT.parent/'读书选题雷达.html'
