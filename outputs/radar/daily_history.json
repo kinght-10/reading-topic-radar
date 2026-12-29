@@ -1,10 +1,617 @@
 {
- "2026-12-29": {
+ "2026-12-30": {
   "0": {
    "unit": "热度",
    "kind": "上榜日期",
    "total": 50,
    "items": [
+    {
+     "dt": "2026-12-30",
+     "title": "普京确认俄导弹误入芬兰",
+     "url": "https://www.douyin.com/search/%E6%99%AE%E4%BA%AC%E7%A1%AE%E8%AE%A4%E4%BF%84%E5%AF%BC%E5%BC%B9%E8%AF%AF%E5%85%A5%E8%8A%AC%E5%85%B0",
+     "value": 12101834,
+     "rank": 2,
+     "source": "https://okdata.online/zh/tools/hot-search/douyin/2026-12-30/",
+     "days": 1,
+     "label": "普京确认俄导弹误入芬兰"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "副部级“老虎”倪强被判死缓",
+     "url": "https://www.douyin.com/search/%E5%89%AF%E9%83%A8%E7%BA%A7%E2%80%9C%E8%80%81%E8%99%8E%E2%80%9D%E5%80%AA%E5%BC%BA%E8%A2%AB%E5%88%A4%E6%AD%BB%E7%BC%93",
+     "value": 11961812,
+     "rank": 3,
+     "source": "https://okdata.online/zh/tools/hot-search/douyin/2026-12-30/",
+     "days": 1,
+     "label": "副部级“老虎”倪强被判死缓"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "节前消费市场热起来了",
+     "url": "https://www.douyin.com/search/%E8%8A%82%E5%89%8D%E6%B6%88%E8%B4%B9%E5%B8%82%E5%9C%BA%E7%83%AD%E8%B5%B7%E6%9D%A5%E4%BA%86",
+     "value": 11538260,
+     "rank": 4,
+     "source": "https://okdata.online/zh/tools/hot-search/douyin/2026-12-30/",
+     "days": 1,
+     "label": "节前消费市场热起来了"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "小蛋糕才是糕手跨年硬通货",
+     "url": "https://www.douyin.com/search/%E5%B0%8F%E8%9B%8B%E7%B3%95%E6%89%8D%E6%98%AF%E7%B3%95%E6%89%8B%E8%B7%A8%E5%B9%B4%E7%A1%AC%E9%80%9A%E8%B4%A7",
+     "value": 11472665,
+     "rank": 5,
+     "source": "https://okdata.online/zh/tools/hot-search/douyin/2026-12-30/",
+     "days": 1,
+     "label": "小蛋糕才是糕手跨年硬通货"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "年末将至请健康请幸福请顺利",
+     "url": "https://www.douyin.com/search/%E5%B9%B4%E6%9C%AB%E5%B0%86%E8%87%B3%E8%AF%B7%E5%81%A5%E5%BA%B7%E8%AF%B7%E5%B9%B8%E7%A6%8F%E8%AF%B7%E9%A1%BA%E5%88%A9",
+     "value": 10877348,
+     "rank": 6,
+     "source": "https://okdata.online/zh/tools/hot-search/douyin/2026-12-30/",
+     "days": 1,
+     "label": "年末将至请健康请幸福请顺利"
+    }
+   ]
+  },
+  "2": {
+   "unit": "热度",
+   "kind": "上榜日期",
+   "total": 50,
+   "items": [
+    {
+     "dt": "2026-12-30",
+     "title": "匿名证大黎曼猜想者疑为莱文特",
+     "url": "https://search.bilibili.com/all?keyword=%E5%8C%BF%E5%90%8D%E8%AF%81%E5%A4%A7%E9%BB%8E%E6%9B%BC%E7%8C%9C%E6%83%B3%E8%80%85%E7%96%91%E4%B8%BA%E8%8E%B1%E6%96%87%E7%89%B9",
+     "value": 1849189,
+     "rank": 1,
+     "source": "https://okdata.online/zh/tools/hot-search/bilibili/2026-12-30/",
+     "days": 1,
+     "label": "匿名证大黎曼猜想者疑为莱文特"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "终末地联动流浪地球3前瞻预告",
+     "url": "https://search.bilibili.com/all?keyword=%E7%BB%88%E6%9C%AB%E5%9C%B0%E8%81%94%E5%8A%A8%E6%B5%81%E6%B5%AA%E5%9C%B0%E7%90%833%E5%89%8D%E7%9E%BB%E9%A2%84%E5%91%8A",
+     "value": 1672855,
+     "rank": 2,
+     "source": "https://okdata.online/zh/tools/hot-search/bilibili/2026-12-30/",
+     "days": 1,
+     "label": "终末地联动流浪地球3前瞻预告"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "中国好声音但唐诗宋词",
+     "url": "https://search.bilibili.com/all?keyword=%E4%B8%AD%E5%9B%BD%E5%A5%BD%E5%A3%B0%E9%9F%B3%E4%BD%86%E5%94%90%E8%AF%97%E5%AE%8B%E8%AF%8D",
+     "value": 1627293,
+     "rank": 3,
+     "source": "https://okdata.online/zh/tools/hot-search/bilibili/2026-12-30/",
+     "days": 1,
+     "label": "中国好声音但唐诗宋词"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "摩尔线程发布S180",
+     "url": "https://search.bilibili.com/all?keyword=%E6%91%A9%E5%B0%94%E7%BA%BF%E7%A8%8B%E5%8F%91%E5%B8%83S180",
+     "value": 1035756,
+     "rank": 4,
+     "source": "https://okdata.online/zh/tools/hot-search/bilibili/2026-12-30/",
+     "days": 1,
+     "label": "摩尔线程发布S180"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "终末地2.0版本PV",
+     "url": "https://search.bilibili.com/all?keyword=%E7%BB%88%E6%9C%AB%E5%9C%B02.0%E7%89%88%E6%9C%ACPV",
+     "value": 759458,
+     "rank": 5,
+     "source": "https://okdata.online/zh/tools/hot-search/bilibili/2026-12-30/",
+     "days": 1,
+     "label": "终末地2.0版本PV"
+    }
+   ]
+  },
+  "4": {
+   "unit": "热度",
+   "kind": "上榜日期",
+   "total": 30,
+   "items": [
+    {
+     "dt": "2026-12-30",
+     "title": "网传「南大碎尸案」疑告破，91岁男子被捕，警方称以官方通报为准，有哪些已证实信息？这类悬案侦破难在哪？",
+     "url": "https://www.zhihu.com/question/2121283716538557485",
+     "value": 121330000,
+     "rank": 1,
+     "source": "https://okdata.online/zh/tools/hot-search/zhihu/2026-12-30/",
+     "days": 1,
+     "label": "网传「南大碎尸案」疑告破，91岁男子被捕，警方称以官方通报为准，有哪些已证实信息？这类悬案侦破难在哪？"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "怎么看待 AI 公司创始人黄斌香港酒店坠楼身亡，生前疑投资亏损 1 亿港元?",
+     "url": "https://www.zhihu.com/question/2120952702813352894",
+     "value": 7790000,
+     "rank": 2,
+     "source": "https://okdata.online/zh/tools/hot-search/zhihu/2026-12-30/",
+     "days": 1,
+     "label": "怎么看待 AI 公司创始人黄斌香港酒店坠楼身亡，生前疑投资亏损 1 亿港元?"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "如何评价刘强东启动京东「涅槃计划」，希望在AI时代尽可能保住员工岗位？这个计划能实现吗？",
+     "url": "https://www.zhihu.com/question/2121281641649922051",
+     "value": 3970000,
+     "rank": 3,
+     "source": "https://okdata.online/zh/tools/hot-search/zhihu/2026-12-30/",
+     "days": 1,
+     "label": "如何评价刘强东启动京东「涅槃计划」，希望在AI时代尽可能保住员工岗位？这个计划能实现吗？"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "如果让AI参加高考（满分750），AI可以取得多少分？",
+     "url": "https://www.zhihu.com/question/2106001267780863616",
+     "value": 2320000,
+     "rank": 4,
+     "source": "https://okdata.online/zh/tools/hot-search/zhihu/2026-12-30/",
+     "days": 1,
+     "label": "如果让AI参加高考（满分750），AI可以取得多少分？"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "王传福给比亚迪高管立规矩，「不能评价同行和竞品，一定要说就去夸同行」，对此你怎么看？落地执行难度大吗？",
+     "url": "https://www.zhihu.com/question/2120944728942434234",
+     "value": 2100000,
+     "rank": 5,
+     "source": "https://okdata.online/zh/tools/hot-search/zhihu/2026-12-30/",
+     "days": 1,
+     "label": "王传福给比亚迪高管立规矩，「不能评价同行和竞品，一定要说就去夸同行」，对此你怎么看？落地执行难度大吗？"
+    }
+   ]
+  },
+  "6": {
+   "unit": "热度",
+   "kind": "上榜日期",
+   "total": 50,
+   "items": [
+    {
+     "dt": "2026-12-30",
+     "title": "长白头发可能是身体在保护你",
+     "url": "https://s.weibo.com/weibo?q=%23%E9%95%BF%E7%99%BD%E5%A4%B4%E5%8F%91%E5%8F%AF%E8%83%BD%E6%98%AF%E8%BA%AB%E4%BD%93%E5%9C%A8%E4%BF%9D%E6%8A%A4%E4%BD%A0%23",
+     "value": 274526,
+     "rank": 1,
+     "source": "https://okdata.online/zh/tools/hot-search/weibo/2026-12-30/",
+     "days": 1,
+     "label": "长白头发可能是身体在保护你"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "内娱拍不出的上位感AI短剧给了",
+     "url": "https://s.weibo.com/weibo?q=%23%E5%86%85%E5%A8%B1%E6%8B%8D%E4%B8%8D%E5%87%BA%E7%9A%84%E4%B8%8A%E4%BD%8D%E6%84%9FAI%E7%9F%AD%E5%89%A7%E7%BB%99%E4%BA%86%23",
+     "value": 219981,
+     "rank": 2,
+     "source": "https://okdata.online/zh/tools/hot-search/weibo/2026-12-30/",
+     "days": 1,
+     "label": "内娱拍不出的上位感AI短剧给了"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "稳岗扩容提质行动持续推进",
+     "url": "https://s.weibo.com/weibo?q=%23%E7%A8%B3%E5%B2%97%E6%89%A9%E5%AE%B9%E6%8F%90%E8%B4%A8%E8%A1%8C%E5%8A%A8%E6%8C%81%E7%BB%AD%E6%8E%A8%E8%BF%9B%23",
+     "value": 162974,
+     "rank": 3,
+     "source": "https://okdata.online/zh/tools/hot-search/weibo/2026-12-30/",
+     "days": 1,
+     "label": "稳岗扩容提质行动持续推进"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "王天辰郭晓婷吻戏激烈",
+     "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E5%A4%A9%E8%BE%B0%E9%83%AD%E6%99%93%E5%A9%B7%E5%90%BB%E6%88%8F%E6%BF%80%E7%83%88%23",
+     "value": 154872,
+     "rank": 4,
+     "source": "https://okdata.online/zh/tools/hot-search/weibo/2026-12-30/",
+     "days": 1,
+     "label": "王天辰郭晓婷吻戏激烈"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "发现AI的浓度越来越高了",
+     "url": "https://s.weibo.com/weibo?q=%23%E5%8F%91%E7%8E%B0AI%E7%9A%84%E6%B5%93%E5%BA%A6%E8%B6%8A%E6%9D%A5%E8%B6%8A%E9%AB%98%E4%BA%86%23",
+     "value": 142425,
+     "rank": 5,
+     "source": "https://okdata.online/zh/tools/hot-search/weibo/2026-12-30/",
+     "days": 1,
+     "label": "发现AI的浓度越来越高了"
+    }
+   ]
+  },
+  "7": {
+   "unit": "热度",
+   "kind": "上榜日期",
+   "total": 50,
+   "items": [
+    {
+     "dt": "2026-12-30",
+     "title": "多家央国企股价跌入1元区 国资委出手",
+     "url": "https://www.baidu.com/s?wd=%E5%A4%9A%E5%AE%B6%E5%A4%AE%E5%9B%BD%E4%BC%81%E8%82%A1%E4%BB%B7%E8%B7%8C%E5%85%A51%E5%85%83%E5%8C%BA+%E5%9B%BD%E8%B5%84%E5%A7%94%E5%87%BA%E6%89%8B",
+     "value": 7809796,
+     "rank": 1,
+     "source": "https://okdata.online/zh/tools/hot-search/baidu/2026-12-30/",
+     "days": 1,
+     "label": "多家央国企股价跌入1元区 国资委出手"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "国家免费“健身课”来了",
+     "url": "https://www.baidu.com/s?wd=%E5%9B%BD%E5%AE%B6%E5%85%8D%E8%B4%B9%E2%80%9C%E5%81%A5%E8%BA%AB%E8%AF%BE%E2%80%9D%E6%9D%A5%E4%BA%86",
+     "value": 7711970,
+     "rank": 2,
+     "source": "https://okdata.online/zh/tools/hot-search/baidu/2026-12-30/",
+     "days": 1,
+     "label": "国家免费“健身课”来了"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "激发“进”的动能",
+     "url": "https://www.baidu.com/s?wd=%E6%BF%80%E5%8F%91%E2%80%9C%E8%BF%9B%E2%80%9D%E7%9A%84%E5%8A%A8%E8%83%BD",
+     "value": 7615733,
+     "rank": 3,
+     "source": "https://okdata.online/zh/tools/hot-search/baidu/2026-12-30/",
+     "days": 1,
+     "label": "激发“进”的动能"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "普京同古巴国家主席通话",
+     "url": "https://www.baidu.com/s?wd=%E6%99%AE%E4%BA%AC%E5%90%8C%E5%8F%A4%E5%B7%B4%E5%9B%BD%E5%AE%B6%E4%B8%BB%E5%B8%AD%E9%80%9A%E8%AF%9D",
+     "value": 7523825,
+     "rank": 4,
+     "source": "https://okdata.online/zh/tools/hot-search/baidu/2026-12-30/",
+     "days": 1,
+     "label": "普京同古巴国家主席通话"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "朱丹自曝身体出现警告",
+     "url": "https://www.baidu.com/s?wd=%E6%9C%B1%E4%B8%B9%E8%87%AA%E6%9B%9D%E8%BA%AB%E4%BD%93%E5%87%BA%E7%8E%B0%E8%AD%A6%E5%91%8A",
+     "value": 7424071,
+     "rank": 5,
+     "source": "https://okdata.online/zh/tools/hot-search/baidu/2026-12-30/",
+     "days": 1,
+     "label": "朱丹自曝身体出现警告"
+    }
+   ]
+  },
+  "8": {
+   "unit": "热度",
+   "kind": "上榜日期",
+   "total": 50,
+   "items": [
+    {
+     "dt": "2026-12-30",
+     "title": "2027年国补为啥没有了手机家电",
+     "url": "https://www.toutiao.com/trending/7724317641875324969/",
+     "value": 40597644,
+     "rank": 1,
+     "source": "https://okdata.online/zh/tools/hot-search/toutiao/2026-12-30/",
+     "days": 1,
+     "label": "2027年国补为啥没有了手机家电"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "多家央国企股价跌入1元区 国资委出手",
+     "url": "https://www.toutiao.com/trending/7724718075953548828/",
+     "value": 36734268,
+     "rank": 2,
+     "source": "https://okdata.online/zh/tools/hot-search/toutiao/2026-12-30/",
+     "days": 1,
+     "label": "多家央国企股价跌入1元区 国资委出手"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "读懂中国外贸的两个超级角色",
+     "url": "https://www.toutiao.com/trending/7724484427295916073/",
+     "value": 33238540,
+     "rank": 3,
+     "source": "https://okdata.online/zh/tools/hot-search/toutiao/2026-12-30/",
+     "days": 1,
+     "label": "读懂中国外贸的两个超级角色"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "古巴现存军事力量规模曝光",
+     "url": "https://www.toutiao.com/trending/7724155712142114859/",
+     "value": 30075474,
+     "rank": 4,
+     "source": "https://okdata.online/zh/tools/hot-search/toutiao/2026-12-30/",
+     "days": 1,
+     "label": "古巴现存军事力量规模曝光"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "赖清德炮轰特朗普是假把式还是真翻脸",
+     "url": "https://www.toutiao.com/trending/7724652436845249051/",
+     "value": 27213415,
+     "rank": 5,
+     "source": "https://okdata.online/zh/tools/hot-search/toutiao/2026-12-30/",
+     "days": 1,
+     "label": "赖清德炮轰特朗普是假把式还是真翻脸"
+    }
+   ]
+  },
+  "9": {
+   "unit": "热度",
+   "kind": "上榜日期",
+   "total": 51,
+   "items": [
+    {
+     "dt": "2026-12-30",
+     "title": "习近平牵挂的林场",
+     "url": "https://www.kuaishou.com/search/video?searchKey=%E4%B9%A0%E8%BF%91%E5%B9%B3%E7%89%B5%E6%8C%82%E7%9A%84%E6%9E%97%E5%9C%BA",
+     "value": 12316773,
+     "rank": 1,
+     "source": "https://okdata.online/zh/tools/hot-search/kuaishou/2026-12-30/",
+     "days": 1,
+     "label": "习近平牵挂的林场"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "2027年国补有重大调整",
+     "url": "https://www.kuaishou.com/search/video?searchKey=2027%E5%B9%B4%E5%9B%BD%E8%A1%A5%E6%9C%89%E9%87%8D%E5%A4%A7%E8%B0%83%E6%95%B4",
+     "value": 12107566,
+     "rank": 2,
+     "source": "https://okdata.online/zh/tools/hot-search/kuaishou/2026-12-30/",
+     "days": 1,
+     "label": "2027年国补有重大调整"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "跨年倒计时2天",
+     "url": "https://www.kuaishou.com/search/video?searchKey=%E8%B7%A8%E5%B9%B4%E5%80%92%E8%AE%A1%E6%97%B62%E5%A4%A9",
+     "value": 11928099,
+     "rank": 3,
+     "source": "https://okdata.online/zh/tools/hot-search/kuaishou/2026-12-30/",
+     "days": 1,
+     "label": "跨年倒计时2天"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "中国航天永远值得期待",
+     "url": "https://www.kuaishou.com/search/video?searchKey=%E4%B8%AD%E5%9B%BD%E8%88%AA%E5%A4%A9%E6%B0%B8%E8%BF%9C%E5%80%BC%E5%BE%97%E6%9C%9F%E5%BE%85",
+     "value": 11330092,
+     "rank": 4,
+     "source": "https://okdata.online/zh/tools/hot-search/kuaishou/2026-12-30/",
+     "days": 1,
+     "label": "中国航天永远值得期待"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "2027春晚分会场发布",
+     "url": "https://www.kuaishou.com/search/video?searchKey=2027%E6%98%A5%E6%99%9A%E5%88%86%E4%BC%9A%E5%9C%BA%E5%8F%91%E5%B8%83",
+     "value": 10541897,
+     "rank": 5,
+     "source": "https://okdata.online/zh/tools/hot-search/kuaishou/2026-12-30/",
+     "days": 1,
+     "label": "2027春晚分会场发布"
+    }
+   ]
+  },
+  "11": {
+   "unit": "榜位",
+   "kind": "上榜日期",
+   "total": 40,
+   "items": [
+    {
+     "dt": "2026-12-30",
+     "title": "元旦要“冻透”了",
+     "url": "https://okdata.online/zh/tools/hot-search/tencent/2026-12-30/",
+     "value": null,
+     "rank": 1,
+     "source": "https://okdata.online/zh/tools/hot-search/tencent/2026-12-30/",
+     "days": 1,
+     "label": "元旦要“冻透”了",
+     "points": 1.0
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "AI时代保护个人信息这样做",
+     "url": "https://okdata.online/zh/tools/hot-search/tencent/2026-12-30/",
+     "value": null,
+     "rank": 2,
+     "source": "https://okdata.online/zh/tools/hot-search/tencent/2026-12-30/",
+     "days": 1,
+     "label": "AI时代保护个人信息这样做",
+     "points": 0.5
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "年轻人开始在洗浴中心跨年了",
+     "url": "https://okdata.online/zh/tools/hot-search/tencent/2026-12-30/",
+     "value": null,
+     "rank": 3,
+     "source": "https://okdata.online/zh/tools/hot-search/tencent/2026-12-30/",
+     "days": 1,
+     "label": "年轻人开始在洗浴中心跨年了",
+     "points": 0.3333
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "撒谎被中央巡查组拆穿后尴尬地笑了",
+     "url": "https://okdata.online/zh/tools/hot-search/tencent/2026-12-30/",
+     "value": null,
+     "rank": 4,
+     "source": "https://okdata.online/zh/tools/hot-search/tencent/2026-12-30/",
+     "days": 1,
+     "label": "撒谎被中央巡查组拆穿后尴尬地笑了",
+     "points": 0.25
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "一图看懂2027年以旧换新政策变化",
+     "url": "https://okdata.online/zh/tools/hot-search/tencent/2026-12-30/",
+     "value": null,
+     "rank": 5,
+     "source": "https://okdata.online/zh/tools/hot-search/tencent/2026-12-30/",
+     "days": 1,
+     "label": "一图看懂2027年以旧换新政策变化",
+     "points": 0.2
+    }
+   ]
+  },
+  "13": {
+   "unit": "喜欢",
+   "kind": "采集快照",
+   "total": 30,
+   "items": [
+    {
+     "dt": "2026-12-30",
+     "title": "2026我自装了一个小家🏠",
+     "url": "https://www.douban.com/group/topic/509624264/",
+     "value": 1152,
+     "rank": null,
+     "source": "https://www.douban.com/group/explore",
+     "days": 1,
+     "label": "2026我自装了一个小家🏠"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "树上挂着窗户灯笼",
+     "url": "https://www.douban.com/group/topic/509190653/",
+     "value": 749,
+     "rank": null,
+     "source": "https://www.douban.com/group/explore",
+     "days": 1,
+     "label": "树上挂着窗户灯笼"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "被阳光宠爱的老房子",
+     "url": "https://www.douban.com/group/topic/509530125/",
+     "value": 605,
+     "rank": null,
+     "source": "https://www.douban.com/group/explore",
+     "days": 1,
+     "label": "被阳光宠爱的老房子"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "分享一下我是如何利用AI学外语的",
+     "url": "https://www.douban.com/group/topic/509710495/",
+     "value": 417,
+     "rank": null,
+     "source": "https://www.douban.com/group/explore",
+     "days": 1,
+     "label": "分享一下我是如何利用AI学外语的"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "不费力的冬日范本：旧衣、色彩与好心情",
+     "url": "https://www.douban.com/group/topic/509434384/",
+     "value": 364,
+     "rank": null,
+     "source": "https://www.douban.com/group/explore",
+     "days": 1,
+     "label": "不费力的冬日范本：旧衣、色彩与好心情"
+    }
+   ]
+  },
+  "14": {
+   "unit": "回复",
+   "kind": "采集快照",
+   "total": 140,
+   "items": [
+    {
+     "dt": "2026-12-30",
+     "title": "我活着就是悲剧",
+     "url": "https://www.v2ex.com/t/1268398",
+     "value": 248,
+     "rank": null,
+     "source": "https://www.v2ex.com/t/1268398",
+     "days": 1,
+     "label": "我活着就是悲剧"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "又被裁了，烦死个熊人",
+     "url": "https://www.v2ex.com/t/1268362",
+     "value": 206,
+     "rank": null,
+     "source": "https://www.v2ex.com/t/1268362",
+     "days": 1,
+     "label": "又被裁了，烦死个熊人"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "女朋友多次与前任越界，为什么还愿意继续这段感情？",
+     "url": "https://www.v2ex.com/t/1268408",
+     "value": 176,
+     "rank": null,
+     "source": "https://www.v2ex.com/t/1268408",
+     "days": 1,
+     "label": "女朋友多次与前任越界，为什么还愿意继续这段感情？"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "花了半年做了个浏览器本地编辑 PDF 的工具，送 20 个终身 License",
+     "url": "https://www.v2ex.com/t/1268435",
+     "value": 173,
+     "rank": null,
+     "source": "https://www.v2ex.com/t/1268435",
+     "days": 1,
+     "label": "花了半年做了个浏览器本地编辑 PDF 的工具，送 20 个终身 License"
+    },
+    {
+     "dt": "2026-12-30",
+     "title": "赶在 2026 的尾巴,签署了无限期合同.",
+     "url": "https://www.v2ex.com/t/1268041",
+     "value": 134,
+     "rank": null,
+     "source": "https://www.v2ex.com/t/1268041",
+     "days": 1,
+     "label": "赶在 2026 的尾巴,签署了无限期合同."
+    }
+   ]
+  }
+ },
+ "2026-12-29": {
+  "0": {
+   "unit": "热度",
+   "kind": "上榜日期",
+   "total": 90,
+   "items": [
+    {
+     "dt": "2026-12-29",
+     "title": "小蛋糕才是糕手跨年硬通货",
+     "url": "https://www.douyin.com/search/%E5%B0%8F%E8%9B%8B%E7%B3%95%E6%89%8D%E6%98%AF%E7%B3%95%E6%89%8B%E8%B7%A8%E5%B9%B4%E7%A1%AC%E9%80%9A%E8%B4%A7",
+     "value": 12106924,
+     "rank": 2,
+     "source": "https://okdata.online/zh/tools/hot-search/douyin/2026-12-29/",
+     "days": 1,
+     "label": "小蛋糕才是糕手跨年硬通货"
+    },
+    {
+     "dt": "2026-12-29",
+     "title": "浙BA台州94:81宁海",
+     "url": "https://www.douyin.com/search/%E6%B5%99BA%E5%8F%B0%E5%B7%9E94%3A81%E5%AE%81%E6%B5%B7",
+     "value": 11425598,
+     "rank": 3,
+     "source": "https://okdata.online/zh/tools/hot-search/douyin/2026-12-29/",
+     "days": 1,
+     "label": "浙BA台州94:81宁海"
+    },
+    {
+     "dt": "2026-12-29",
+     "title": "节前消费市场热起来了",
+     "url": "https://www.douyin.com/search/%E8%8A%82%E5%89%8D%E6%B6%88%E8%B4%B9%E5%B8%82%E5%9C%BA%E7%83%AD%E8%B5%B7%E6%9D%A5%E4%BA%86",
+     "value": 11321491,
+     "rank": 4,
+     "source": "https://okdata.online/zh/tools/hot-search/douyin/2026-12-29/",
+     "days": 1,
+     "label": "节前消费市场热起来了"
+    },
     {
      "dt": "2026-12-29",
      "title": "古巴：将对美国予以军事回应",
@@ -24,36 +631,6 @@
      "source": "https://okdata.online/zh/tools/hot-search/douyin/2026-12-29/",
      "days": 1,
      "label": "美国打击古巴"
-    },
-    {
-     "dt": "2026-12-29",
-     "title": "中国制造进阶记",
-     "url": "https://www.douyin.com/search/%E4%B8%AD%E5%9B%BD%E5%88%B6%E9%80%A0%E8%BF%9B%E9%98%B6%E8%AE%B0",
-     "value": 11096541,
-     "rank": 4,
-     "source": "https://okdata.online/zh/tools/hot-search/douyin/2026-12-29/",
-     "days": 1,
-     "label": "中国制造进阶记"
-    },
-    {
-     "dt": "2026-12-29",
-     "title": "详解美国对古巴动手的背后",
-     "url": "https://www.douyin.com/search/%E8%AF%A6%E8%A7%A3%E7%BE%8E%E5%9B%BD%E5%AF%B9%E5%8F%A4%E5%B7%B4%E5%8A%A8%E6%89%8B%E7%9A%84%E8%83%8C%E5%90%8E",
-     "value": 10941768,
-     "rank": 5,
-     "source": "https://okdata.online/zh/tools/hot-search/douyin/2026-12-29/",
-     "days": 1,
-     "label": "详解美国对古巴动手的背后"
-    },
-    {
-     "dt": "2026-12-29",
-     "title": "古巴宣布与美国断交",
-     "url": "https://www.douyin.com/search/%E5%8F%A4%E5%B7%B4%E5%AE%A3%E5%B8%83%E4%B8%8E%E7%BE%8E%E5%9B%BD%E6%96%AD%E4%BA%A4",
-     "value": 10372740,
-     "rank": 6,
-     "source": "https://okdata.online/zh/tools/hot-search/douyin/2026-12-29/",
-     "days": 1,
-     "label": "古巴宣布与美国断交"
     }
    ]
   },
@@ -64,60 +641,60 @@
    "items": [
     {
      "dt": "2026-12-29",
-     "title": "古巴宣布与美国断交",
-     "url": "https://search.bilibili.com/all?keyword=%E5%8F%A4%E5%B7%B4%E5%AE%A3%E5%B8%83%E4%B8%8E%E7%BE%8E%E5%9B%BD%E6%96%AD%E4%BA%A4",
-     "value": 1072608,
+     "title": "AI解题当量超十个黎曼猜想",
+     "url": "https://search.bilibili.com/all?keyword=AI%E8%A7%A3%E9%A2%98%E5%BD%93%E9%87%8F%E8%B6%85%E5%8D%81%E4%B8%AA%E9%BB%8E%E6%9B%BC%E7%8C%9C%E6%83%B3",
+     "value": 3355303,
      "rank": 1,
      "source": "https://okdata.online/zh/tools/hot-search/bilibili/2026-12-29/",
      "days": 1,
-     "label": "古巴宣布与美国断交"
+     "label": "AI解题当量超十个黎曼猜想"
     },
     {
      "dt": "2026-12-29",
-     "title": "明年CES不会有RTX60系显卡",
-     "url": "https://search.bilibili.com/all?keyword=%E6%98%8E%E5%B9%B4CES%E4%B8%8D%E4%BC%9A%E6%9C%89RTX60%E7%B3%BB%E6%98%BE%E5%8D%A1",
-     "value": 991778,
+     "title": "终末地2.0版本PV",
+     "url": "https://search.bilibili.com/all?keyword=%E7%BB%88%E6%9C%AB%E5%9C%B02.0%E7%89%88%E6%9C%ACPV",
+     "value": 3323215,
      "rank": 2,
      "source": "https://okdata.online/zh/tools/hot-search/bilibili/2026-12-29/",
      "days": 1,
-     "label": "明年CES不会有RTX60系显卡"
+     "label": "终末地2.0版本PV"
     },
     {
      "dt": "2026-12-29",
-     "title": "中国数学家与AI合著2596页论文",
-     "url": "https://search.bilibili.com/all?keyword=%E4%B8%AD%E5%9B%BD%E6%95%B0%E5%AD%A6%E5%AE%B6%E4%B8%8EAI%E5%90%88%E8%91%972596%E9%A1%B5%E8%AE%BA%E6%96%87",
-     "value": 739332,
+     "title": "匿名帐号发布1816万行Lean代码",
+     "url": "https://search.bilibili.com/all?keyword=%E5%8C%BF%E5%90%8D%E5%B8%90%E5%8F%B7%E5%8F%91%E5%B8%831816%E4%B8%87%E8%A1%8CLean%E4%BB%A3%E7%A0%81",
+     "value": 1216162,
      "rank": 3,
      "source": "https://okdata.online/zh/tools/hot-search/bilibili/2026-12-29/",
      "days": 1,
-     "label": "中国数学家与AI合著2596页论文"
+     "label": "匿名帐号发布1816万行Lean代码"
     },
     {
      "dt": "2026-12-29",
-     "title": "怎么看剧版哈利波特的主角塑造",
-     "url": "https://search.bilibili.com/all?keyword=%E6%80%8E%E4%B9%88%E7%9C%8B%E5%89%A7%E7%89%88%E5%93%88%E5%88%A9%E6%B3%A2%E7%89%B9%E7%9A%84%E4%B8%BB%E8%A7%92%E5%A1%91%E9%80%A0",
-     "value": 667285,
+     "title": "终末地联动流浪地球3前瞻预告",
+     "url": "https://search.bilibili.com/all?keyword=%E7%BB%88%E6%9C%AB%E5%9C%B0%E8%81%94%E5%8A%A8%E6%B5%81%E6%B5%AA%E5%9C%B0%E7%90%833%E5%89%8D%E7%9E%BB%E9%A2%84%E5%91%8A",
+     "value": 1210968,
      "rank": 4,
      "source": "https://okdata.online/zh/tools/hot-search/bilibili/2026-12-29/",
      "days": 1,
-     "label": "怎么看剧版哈利波特的主角塑造"
+     "label": "终末地联动流浪地球3前瞻预告"
     },
     {
      "dt": "2026-12-29",
-     "title": "方大同爱爱爱发行20周年纪念",
-     "url": "https://search.bilibili.com/all?keyword=%E6%96%B9%E5%A4%A7%E5%90%8C%E7%88%B1%E7%88%B1%E7%88%B1%E5%8F%91%E8%A1%8C20%E5%91%A8%E5%B9%B4%E7%BA%AA%E5%BF%B5",
-     "value": 656640,
+     "title": "假如孔乙己成为当代程序员",
+     "url": "https://search.bilibili.com/all?keyword=%E5%81%87%E5%A6%82%E5%AD%94%E4%B9%99%E5%B7%B1%E6%88%90%E4%B8%BA%E5%BD%93%E4%BB%A3%E7%A8%8B%E5%BA%8F%E5%91%98",
+     "value": 1160622,
      "rank": 5,
      "source": "https://okdata.online/zh/tools/hot-search/bilibili/2026-12-29/",
      "days": 1,
-     "label": "方大同爱爱爱发行20周年纪念"
+     "label": "假如孔乙己成为当代程序员"
     }
    ]
   },
   "4": {
    "unit": "热度",
    "kind": "上榜日期",
-   "total": 30,
+   "total": 60,
    "items": [
     {
      "dt": "2026-12-29",
@@ -128,6 +705,16 @@
      "source": "https://okdata.online/zh/tools/hot-search/zhihu/2026-12-29/",
      "days": 1,
      "label": "美国总统特朗普称对古巴的打击完全成功，所有进攻性武器均已被摧毁，有哪些信息值得关注？"
+    },
+    {
+     "dt": "2026-12-29",
+     "title": "网传「南大碎尸案」疑告破，91岁男子被捕，警方称以官方通报为准，有哪些已证实信息？这类悬案侦破难在哪？",
+     "url": "https://www.zhihu.com/question/2121283716538557485",
+     "value": 63070000,
+     "rank": 1,
+     "source": "https://okdata.online/zh/tools/hot-search/zhihu/2026-12-29/",
+     "days": 1,
+     "label": "网传「南大碎尸案」疑告破，91岁男子被捕，警方称以官方通报为准，有哪些已证实信息？这类悬案侦破难在哪？"
     },
     {
      "dt": "2026-12-29",
@@ -151,87 +738,77 @@
     },
     {
      "dt": "2026-12-29",
-     "title": "美国打击古巴，古巴宣布将予以军事回应，特朗普称或发动更多军事打击，以古巴的军事力量能撑多久？",
-     "url": "https://www.zhihu.com/question/2120904374054675917",
-     "value": 5140000,
-     "rank": 4,
+     "title": "怎么看待 AI 公司创始人黄斌香港酒店坠楼身亡，生前疑投资亏损 1 亿港元?",
+     "url": "https://www.zhihu.com/question/2120952702813352894",
+     "value": 5680000,
+     "rank": 2,
      "source": "https://okdata.online/zh/tools/hot-search/zhihu/2026-12-29/",
      "days": 1,
-     "label": "美国打击古巴，古巴宣布将予以军事回应，特朗普称或发动更多军事打击，以古巴的军事力量能撑多久？"
-    },
-    {
-     "dt": "2026-12-29",
-     "title": "如何评价 Deepseek 刘胜与的年终总结《在这广袤的原野上，在这时代的浪涛中》？",
-     "url": "https://www.zhihu.com/question/2120869524287382304",
-     "value": 4130000,
-     "rank": 5,
-     "source": "https://okdata.online/zh/tools/hot-search/zhihu/2026-12-29/",
-     "days": 1,
-     "label": "如何评价 Deepseek 刘胜与的年终总结《在这广袤的原野上，在这时代的浪涛中》？"
+     "label": "怎么看待 AI 公司创始人黄斌香港酒店坠楼身亡，生前疑投资亏损 1 亿港元?"
     }
    ]
   },
   "6": {
    "unit": "热度",
    "kind": "上榜日期",
-   "total": 50,
+   "total": 99,
    "items": [
     {
      "dt": "2026-12-29",
-     "title": "美国打击古巴",
-     "url": "https://s.weibo.com/weibo?q=%23%E7%BE%8E%E5%9B%BD%E6%89%93%E5%87%BB%E5%8F%A4%E5%B7%B4%23",
-     "value": 314855,
+     "title": "国补",
+     "url": "https://s.weibo.com/weibo?q=%23%E5%9B%BD%E8%A1%A5%23",
+     "value": 2273423,
      "rank": 1,
      "source": "https://okdata.online/zh/tools/hot-search/weibo/2026-12-29/",
      "days": 1,
-     "label": "美国打击古巴"
+     "label": "国补"
     },
     {
      "dt": "2026-12-29",
-     "title": "曝后会友期2原班人马",
-     "url": "https://s.weibo.com/weibo?q=%23%E6%9B%9D%E5%90%8E%E4%BC%9A%E5%8F%8B%E6%9C%9F2%E5%8E%9F%E7%8F%AD%E4%BA%BA%E9%A9%AC%23",
-     "value": 204494,
+     "title": "美顺与长生",
+     "url": "https://s.weibo.com/weibo?q=%23%E7%BE%8E%E9%A1%BA%E4%B8%8E%E9%95%BF%E7%94%9F%23",
+     "value": 955619,
      "rank": 2,
      "source": "https://okdata.online/zh/tools/hot-search/weibo/2026-12-29/",
      "days": 1,
-     "label": "曝后会友期2原班人马"
+     "label": "美顺与长生"
     },
     {
      "dt": "2026-12-29",
-     "title": "我国经济交出亮眼成绩单",
-     "url": "https://s.weibo.com/weibo?q=%23%E6%88%91%E5%9B%BD%E7%BB%8F%E6%B5%8E%E4%BA%A4%E5%87%BA%E4%BA%AE%E7%9C%BC%E6%88%90%E7%BB%A9%E5%8D%95%23",
-     "value": 160714,
+     "title": "2026中国人解锁了这些成就",
+     "url": "https://s.weibo.com/weibo?q=%232026%E4%B8%AD%E5%9B%BD%E4%BA%BA%E8%A7%A3%E9%94%81%E4%BA%86%E8%BF%99%E4%BA%9B%E6%88%90%E5%B0%B1%23",
+     "value": 787150,
      "rank": 3,
      "source": "https://okdata.online/zh/tools/hot-search/weibo/2026-12-29/",
      "days": 1,
-     "label": "我国经济交出亮眼成绩单"
+     "label": "2026中国人解锁了这些成就"
     },
     {
      "dt": "2026-12-29",
-     "title": "白小纯彩排慢下来等青稚",
-     "url": "https://s.weibo.com/weibo?q=%23%E7%99%BD%E5%B0%8F%E7%BA%AF%E5%BD%A9%E6%8E%92%E6%85%A2%E4%B8%8B%E6%9D%A5%E7%AD%89%E9%9D%92%E7%A8%9A%23",
-     "value": 153546,
+     "title": "刘浩存黄轩就是教科书版的大大方方",
+     "url": "https://s.weibo.com/weibo?q=%23%E5%88%98%E6%B5%A9%E5%AD%98%E9%BB%84%E8%BD%A9%E5%B0%B1%E6%98%AF%E6%95%99%E7%A7%91%E4%B9%A6%E7%89%88%E7%9A%84%E5%A4%A7%E5%A4%A7%E6%96%B9%E6%96%B9%23",
+     "value": 596869,
      "rank": 4,
      "source": "https://okdata.online/zh/tools/hot-search/weibo/2026-12-29/",
      "days": 1,
-     "label": "白小纯彩排慢下来等青稚"
+     "label": "刘浩存黄轩就是教科书版的大大方方"
     },
     {
      "dt": "2026-12-29",
-     "title": "宋雨琦竟然和关晓彤看起来差不多高",
-     "url": "https://s.weibo.com/weibo?q=%23%E5%AE%8B%E9%9B%A8%E7%90%A6%E7%AB%9F%E7%84%B6%E5%92%8C%E5%85%B3%E6%99%93%E5%BD%A4%E7%9C%8B%E8%B5%B7%E6%9D%A5%E5%B7%AE%E4%B8%8D%E5%A4%9A%E9%AB%98%23",
-     "value": 101485,
+     "title": "喜人十大名著诞生",
+     "url": "https://s.weibo.com/weibo?q=%23%E5%96%9C%E4%BA%BA%E5%8D%81%E5%A4%A7%E5%90%8D%E8%91%97%E8%AF%9E%E7%94%9F%23",
+     "value": 531051,
      "rank": 5,
      "source": "https://okdata.online/zh/tools/hot-search/weibo/2026-12-29/",
      "days": 1,
-     "label": "宋雨琦竟然和关晓彤看起来差不多高"
+     "label": "喜人十大名著诞生"
     }
    ]
   },
   "7": {
    "unit": "热度",
    "kind": "上榜日期",
-   "total": 50,
+   "total": 100,
    "items": [
     {
      "dt": "2026-12-29",
@@ -242,6 +819,26 @@
      "source": "https://okdata.online/zh/tools/hot-search/baidu/2026-12-29/",
      "days": 1,
      "label": "古巴宣布与美国断交"
+    },
+    {
+     "dt": "2026-12-29",
+     "title": "2027年国补为啥没有了手机家电",
+     "url": "https://www.baidu.com/s?wd=2027%E5%B9%B4%E5%9B%BD%E8%A1%A5%E4%B8%BA%E5%95%A5%E6%B2%A1%E6%9C%89%E4%BA%86%E6%89%8B%E6%9C%BA%E5%AE%B6%E7%94%B5",
+     "value": 7808695,
+     "rank": 1,
+     "source": "https://okdata.online/zh/tools/hot-search/baidu/2026-12-29/",
+     "days": 1,
+     "label": "2027年国补为啥没有了手机家电"
+    },
+    {
+     "dt": "2026-12-29",
+     "title": "被韩国人疯抢的中国主食 贵过车厘子",
+     "url": "https://www.baidu.com/s?wd=%E8%A2%AB%E9%9F%A9%E5%9B%BD%E4%BA%BA%E7%96%AF%E6%8A%A2%E7%9A%84%E4%B8%AD%E5%9B%BD%E4%B8%BB%E9%A3%9F+%E8%B4%B5%E8%BF%87%E8%BD%A6%E5%8E%98%E5%AD%90",
+     "value": 7714436,
+     "rank": 2,
+     "source": "https://okdata.online/zh/tools/hot-search/baidu/2026-12-29/",
+     "days": 1,
+     "label": "被韩国人疯抢的中国主食 贵过车厘子"
     },
     {
      "dt": "2026-12-29",
@@ -262,33 +859,13 @@
      "source": "https://okdata.online/zh/tools/hot-search/baidu/2026-12-29/",
      "days": 1,
      "label": "文旅部发布元旦春节假期出游提示"
-    },
-    {
-     "dt": "2026-12-29",
-     "title": "演员终将回归普通职业",
-     "url": "https://www.baidu.com/s?wd=%E6%BC%94%E5%91%98%E7%BB%88%E5%B0%86%E5%9B%9E%E5%BD%92%E6%99%AE%E9%80%9A%E8%81%8C%E4%B8%9A",
-     "value": 7519906,
-     "rank": 4,
-     "source": "https://okdata.online/zh/tools/hot-search/baidu/2026-12-29/",
-     "days": 1,
-     "label": "演员终将回归普通职业"
-    },
-    {
-     "dt": "2026-12-29",
-     "title": "古巴革命领袖和国家主席均在古巴",
-     "url": "https://www.baidu.com/s?wd=%E5%8F%A4%E5%B7%B4%E9%9D%A9%E5%91%BD%E9%A2%86%E8%A2%96%E5%92%8C%E5%9B%BD%E5%AE%B6%E4%B8%BB%E5%B8%AD%E5%9D%87%E5%9C%A8%E5%8F%A4%E5%B7%B4",
-     "value": 7426517,
-     "rank": 5,
-     "source": "https://okdata.online/zh/tools/hot-search/baidu/2026-12-29/",
-     "days": 1,
-     "label": "古巴革命领袖和国家主席均在古巴"
     }
    ]
   },
   "8": {
    "unit": "热度",
    "kind": "上榜日期",
-   "total": 50,
+   "total": 100,
    "items": [
     {
      "dt": "2026-12-29",
@@ -332,13 +909,13 @@
     },
     {
      "dt": "2026-12-29",
-     "title": "DeepSeek研究员：明年AI将强到无法想象",
-     "url": "https://www.toutiao.com/trending/7724325123490057770/",
-     "value": 32344371,
-     "rank": 5,
+     "title": "明年新购新能源乘用车最高补1.3万",
+     "url": "https://www.toutiao.com/trending/7724687391092379176/",
+     "value": 35571457,
+     "rank": 1,
      "source": "https://okdata.online/zh/tools/hot-search/toutiao/2026-12-29/",
      "days": 1,
-     "label": "DeepSeek研究员：明年AI将强到无法想象"
+     "label": "明年新购新能源乘用车最高补1.3万"
     }
    ]
   },
@@ -349,53 +926,53 @@
    "items": [
     {
      "dt": "2026-12-29",
-     "title": "2026“世界向东看”",
-     "url": "https://www.kuaishou.com/search/video?searchKey=2026%E2%80%9C%E4%B8%96%E7%95%8C%E5%90%91%E4%B8%9C%E7%9C%8B%E2%80%9D",
-     "value": 13216412,
+     "title": "习近平牵挂的林场",
+     "url": "https://www.kuaishou.com/search/video?searchKey=%E4%B9%A0%E8%BF%91%E5%B9%B3%E7%89%B5%E6%8C%82%E7%9A%84%E6%9E%97%E5%9C%BA",
+     "value": 13105067,
      "rank": 1,
      "source": "https://okdata.online/zh/tools/hot-search/kuaishou/2026-12-29/",
      "days": 1,
-     "label": "2026“世界向东看”"
+     "label": "习近平牵挂的林场"
     },
     {
      "dt": "2026-12-29",
-     "title": "美国打击古巴",
-     "url": "https://www.kuaishou.com/search/video?searchKey=%E7%BE%8E%E5%9B%BD%E6%89%93%E5%87%BB%E5%8F%A4%E5%B7%B4",
-     "value": 13114945,
+     "title": "2027春晚分会场发布",
+     "url": "https://www.kuaishou.com/search/video?searchKey=2027%E6%98%A5%E6%99%9A%E5%88%86%E4%BC%9A%E5%9C%BA%E5%8F%91%E5%B8%83",
+     "value": 13031685,
      "rank": 2,
      "source": "https://okdata.online/zh/tools/hot-search/kuaishou/2026-12-29/",
      "days": 1,
-     "label": "美国打击古巴"
+     "label": "2027春晚分会场发布"
     },
     {
      "dt": "2026-12-29",
-     "title": "古巴宣布与美国断交",
-     "url": "https://www.kuaishou.com/search/video?searchKey=%E5%8F%A4%E5%B7%B4%E5%AE%A3%E5%B8%83%E4%B8%8E%E7%BE%8E%E5%9B%BD%E6%96%AD%E4%BA%A4",
-     "value": 12791068,
+     "title": "跨年倒计时3天",
+     "url": "https://www.kuaishou.com/search/video?searchKey=%E8%B7%A8%E5%B9%B4%E5%80%92%E8%AE%A1%E6%97%B63%E5%A4%A9",
+     "value": 13004937,
      "rank": 3,
      "source": "https://okdata.online/zh/tools/hot-search/kuaishou/2026-12-29/",
      "days": 1,
-     "label": "古巴宣布与美国断交"
+     "label": "跨年倒计时3天"
     },
     {
      "dt": "2026-12-29",
-     "title": "数说天路二十载",
-     "url": "https://www.kuaishou.com/search/video?searchKey=%E6%95%B0%E8%AF%B4%E5%A4%A9%E8%B7%AF%E4%BA%8C%E5%8D%81%E8%BD%BD",
-     "value": 12503342,
+     "title": "中国航天永远值得期待",
+     "url": "https://www.kuaishou.com/search/video?searchKey=%E4%B8%AD%E5%9B%BD%E8%88%AA%E5%A4%A9%E6%B0%B8%E8%BF%9C%E5%80%BC%E5%BE%97%E6%9C%9F%E5%BE%85",
+     "value": 12873681,
      "rank": 4,
      "source": "https://okdata.online/zh/tools/hot-search/kuaishou/2026-12-29/",
      "days": 1,
-     "label": "数说天路二十载"
+     "label": "中国航天永远值得期待"
     },
     {
      "dt": "2026-12-29",
-     "title": "中方强烈谴责美国打击古巴",
-     "url": "https://www.kuaishou.com/search/video?searchKey=%E4%B8%AD%E6%96%B9%E5%BC%BA%E7%83%88%E8%B0%B4%E8%B4%A3%E7%BE%8E%E5%9B%BD%E6%89%93%E5%87%BB%E5%8F%A4%E5%B7%B4",
-     "value": 11879566,
+     "title": "Hello新年要抱抱",
+     "url": "https://www.kuaishou.com/search/video?searchKey=Hello%E6%96%B0%E5%B9%B4%E8%A6%81%E6%8A%B1%E6%8A%B1",
+     "value": 12511296,
      "rank": 5,
      "source": "https://okdata.online/zh/tools/hot-search/kuaishou/2026-12-29/",
      "days": 1,
-     "label": "中方强烈谴责美国打击古巴"
+     "label": "Hello新年要抱抱"
     }
    ]
   },
@@ -406,57 +983,57 @@
    "items": [
     {
      "dt": "2026-12-29",
-     "title": "这些新规1月1日起实施",
+     "title": "中央军委：坚决防止“带病当选”",
      "url": "https://okdata.online/zh/tools/hot-search/tencent/2026-12-29/",
      "value": null,
      "rank": 1,
      "source": "https://okdata.online/zh/tools/hot-search/tencent/2026-12-29/",
      "days": 1,
-     "label": "这些新规1月1日起实施",
+     "label": "中央军委：坚决防止“带病当选”",
      "points": 1.0
     },
     {
      "dt": "2026-12-29",
-     "title": "特朗普：对古巴的打击“完全成功”",
+     "title": "一图看懂2027年以旧换新政策变化",
      "url": "https://okdata.online/zh/tools/hot-search/tencent/2026-12-29/",
      "value": null,
      "rank": 2,
      "source": "https://okdata.online/zh/tools/hot-search/tencent/2026-12-29/",
      "days": 1,
-     "label": "特朗普：对古巴的打击“完全成功”",
+     "label": "一图看懂2027年以旧换新政策变化",
      "points": 0.5
     },
     {
      "dt": "2026-12-29",
-     "title": "外交部：美方应慎重处理涉台问题",
+     "title": "多地宣布结婚发钱了",
      "url": "https://okdata.online/zh/tools/hot-search/tencent/2026-12-29/",
      "value": null,
      "rank": 3,
      "source": "https://okdata.online/zh/tools/hot-search/tencent/2026-12-29/",
      "days": 1,
-     "label": "外交部：美方应慎重处理涉台问题",
+     "label": "多地宣布结婚发钱了",
      "points": 0.3333
     },
     {
      "dt": "2026-12-29",
-     "title": "别再嚼了！它是一级致癌物",
+     "title": "撒谎被中央巡查组拆穿后尴尬地笑了",
      "url": "https://okdata.online/zh/tools/hot-search/tencent/2026-12-29/",
      "value": null,
      "rank": 4,
      "source": "https://okdata.online/zh/tools/hot-search/tencent/2026-12-29/",
      "days": 1,
-     "label": "别再嚼了！它是一级致癌物",
+     "label": "撒谎被中央巡查组拆穿后尴尬地笑了",
      "points": 0.25
     },
     {
      "dt": "2026-12-29",
-     "title": "中方强烈谴责美国对古巴发动打击",
+     "title": "年轻人开始在洗浴中心跨年了",
      "url": "https://okdata.online/zh/tools/hot-search/tencent/2026-12-29/",
      "value": null,
      "rank": 5,
      "source": "https://okdata.online/zh/tools/hot-search/tencent/2026-12-29/",
      "days": 1,
-     "label": "中方强烈谴责美国对古巴发动打击",
+     "label": "年轻人开始在洗浴中心跨年了",
      "points": 0.2
     }
    ]
@@ -521,7 +1098,7 @@
   "14": {
    "unit": "回复",
    "kind": "采集快照",
-   "total": 147,
+   "total": 145,
    "items": [
     {
      "dt": "2026-12-29",
@@ -572,6 +1149,90 @@
      "source": "https://www.v2ex.com/t/1268069",
      "days": 1,
      "label": "忍无可忍，无法沟通，求整治楼上吵闹手段"
+    }
+   ]
+  },
+  "1": {
+   "unit": "点赞",
+   "kind": "发布样本",
+   "total": 4,
+   "items": [
+    {
+     "dt": "2026-12-29",
+     "title": "就现在的汽车都达到白给都不要的地步了吗？真的假的？",
+     "url": "https://www.moyudata.com/hot/wechat-video/auto",
+     "value": 477,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat-video/auto",
+     "days": 1,
+     "label": "就现在的汽车都达到白给都不要的地步了吗？真的假的？"
+    },
+    {
+     "dt": "2026-12-29",
+     "title": "吉利具身智能多场景落地，思路和特斯拉相近，反向带动整车智能，已连续四年登上 CES，技术持续量产上车。 CES",
+     "url": "https://www.moyudata.com/hot/wechat-video/auto",
+     "value": 103,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat-video/auto",
+     "days": 1,
+     "label": "吉利具身智能多场景落地，思路和特斯拉相近，反向带动整车智能，已连续四年登上 CES，技术持续量产上车。 CES"
+    },
+    {
+     "dt": "2026-12-29",
+     "title": "叮~师大教育惊喜跨年礼包已送达！2027，师大陪你“羊”帆起航！ 师大专升本 专升本 爱在师大",
+     "url": "https://www.moyudata.com/hot/wechat-video/education",
+     "value": 76,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat-video/education",
+     "days": 1,
+     "label": "叮~师大教育惊喜跨年礼包已送达！2027，师大陪你“羊”帆起航！ 师大专升本 专升本 爱在师大"
+    },
+    {
+     "dt": "2026-12-29",
+     "title": "王力宏一身赛车服，坐着腾势 Z 直接进直播间。",
+     "url": "https://www.moyudata.com/hot/wechat-video/auto",
+     "value": 1,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat-video/auto",
+     "days": 1,
+     "label": "王力宏一身赛车服，坐着腾势 Z 直接进直播间。"
+    }
+   ]
+  },
+  "5": {
+   "unit": "阅读",
+   "kind": "发布样本",
+   "total": 3,
+   "items": [
+    {
+     "dt": "2026-12-29",
+     "title": "神经了！今日铜价暴跌！跌破10万！",
+     "url": "https://www.moyudata.com/hot/wechat/finance",
+     "value": 100000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat/finance",
+     "days": 1,
+     "label": "神经了！今日铜价暴跌！跌破10万！"
+    },
+    {
+     "dt": "2026-12-29",
+     "title": "官方通报“疑似学生欺负女教师”事件细节",
+     "url": "https://www.moyudata.com/hot/wechat",
+     "value": 100000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat",
+     "days": 1,
+     "label": "官方通报“疑似学生欺负女教师”事件细节"
+    },
+    {
+     "dt": "2026-12-29",
+     "title": "“鸿茅药酒事件”当事人谭秦东去世，年仅47岁",
+     "url": "https://www.moyudata.com/hot/wechat",
+     "value": 100000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat",
+     "days": 1,
+     "label": "“鸿茅药酒事件”当事人谭秦东去世，年仅47岁"
     }
    ]
   }
@@ -1208,6 +1869,110 @@
      "label": "蒲言延+1爆闪冷都妆A爆了"
     }
    ]
+  },
+  "1": {
+   "unit": "点赞",
+   "kind": "发布样本",
+   "total": 4,
+   "items": [
+    {
+     "dt": "2026-12-28",
+     "title": "今天是12月29日，星期二，伙伴早安。这世上总有人惦记着你，一句问候、一声叮咛，都是藏在平淡里的暖意。被人放在心上…",
+     "url": "https://www.moyudata.com/hot/wechat-video/ai-tech",
+     "value": 1135,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat-video/ai-tech",
+     "days": 1,
+     "label": "晨间问候与祝福"
+    },
+    {
+     "dt": "2026-12-28",
+     "title": "年底的出纳，天又塌了！",
+     "url": "https://www.moyudata.com/hot/wechat-video/workplace",
+     "value": 165,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat-video/workplace",
+     "days": 1,
+     "label": "年底的出纳，天又塌了！"
+    },
+    {
+     "dt": "2026-12-28",
+     "title": "狗窝的介绍 自媒体创业 涨粉",
+     "url": "https://www.moyudata.com/hot/wechat-video/creator",
+     "value": 61,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat-video/creator",
+     "days": 1,
+     "label": "狗窝的介绍 自媒体创业 涨粉"
+    },
+    {
+     "dt": "2026-12-28",
+     "title": "毛主席鼓励我们 : 好好学习，天天向上。中国985世界一流大学湖南大学东方红广场雨中疾速走拍。据当地人介绍…",
+     "url": "https://www.moyudata.com/hot/wechat-video/creator",
+     "value": 8,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat-video/creator",
+     "days": 1,
+     "label": "毛主席鼓励我们 : 好好学习，天天向上。中国985世界一流大学湖南大学东方红广场雨中疾速走拍。据当地人介绍…"
+    }
+   ]
+  },
+  "5": {
+   "unit": "阅读",
+   "kind": "发布样本",
+   "total": 11,
+   "items": [
+    {
+     "dt": "2026-12-28",
+     "title": "放假通知！",
+     "url": "https://www.moyudata.com/hot/wechat/education",
+     "value": 100000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat/education",
+     "days": 1,
+     "label": "放假通知！"
+    },
+    {
+     "dt": "2026-12-28",
+     "title": "徐小明：周二操作策略(1229)",
+     "url": "https://www.moyudata.com/hot/wechat/finance",
+     "value": 100000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat/finance",
+     "days": 1,
+     "label": "徐小明：周二操作策略(1229)"
+    },
+    {
+     "dt": "2026-12-28",
+     "title": "徐小明：回调过程中(1228)",
+     "url": "https://www.moyudata.com/hot/wechat/finance",
+     "value": 100000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat/finance",
+     "days": 1,
+     "label": "徐小明：回调过程中(1228)"
+    },
+    {
+     "dt": "2026-12-28",
+     "title": "美联储加息，突传大消息！金价，跳水！",
+     "url": "https://www.moyudata.com/hot/wechat/finance",
+     "value": 100000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat/finance",
+     "days": 1,
+     "label": "美联储加息，突传大消息！金价，跳水！"
+    },
+    {
+     "dt": "2026-12-28",
+     "title": "性生活的极限年龄是多大？看看你能啪到多少岁…",
+     "url": "https://www.moyudata.com/hot/wechat/health",
+     "value": 100000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat/health",
+     "days": 1,
+     "label": "性生活的极限年龄是多大？看看你能啪到多少岁…"
+    }
+   ]
   }
  },
  "2026-12-27": {
@@ -1783,6 +2548,127 @@
      "days": 1,
      "label": "江西省委原常委任珠峰被查",
      "points": 0.2
+    }
+   ]
+  },
+  "1": {
+   "unit": "点赞",
+   "kind": "发布样本",
+   "total": 6,
+   "items": [
+    {
+     "dt": "2026-12-27",
+     "title": "7岁姐姐毫无征兆推妹妹，致妹妹头撞在家具上缝了4针，妈妈没招了：我该怎么教育姐姐",
+     "url": "https://www.moyudata.com/hot/wechat-video/education",
+     "value": 827,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat-video/education",
+     "days": 1,
+     "label": "7岁姐姐毫无征兆推妹妹，致妹妹头撞在家具上缝了4针，妈妈没招了：我该怎么教育姐姐"
+    },
+    {
+     "dt": "2026-12-27",
+     "title": "“哈工程海天一号”成功发射入轨！@工信微报 @微言教育 @微信高校",
+     "url": "https://www.moyudata.com/hot/wechat-video/education",
+     "value": 392,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat-video/education",
+     "days": 1,
+     "label": "“哈工程海天一号”成功发射入轨！@工信微报 @微言教育 @微信高校"
+    },
+    {
+     "dt": "2026-12-27",
+     "title": "普宁市普师建校100周年，捐赠10万庆祝校庆",
+     "url": "https://www.moyudata.com/hot/wechat-video/education",
+     "value": 271,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat-video/education",
+     "days": 1,
+     "label": "普宁市普师建校100周年，捐赠10万庆祝校庆"
+    },
+    {
+     "dt": "2026-12-27",
+     "title": "长城猛龙有哪些优缺点？10分钟看完油耗/静音/智驾/加速制动等测试。",
+     "url": "https://www.moyudata.com/hot/wechat-video/auto",
+     "value": 82,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat-video/auto",
+     "days": 1,
+     "label": "长城猛龙有哪些优缺点？10分钟看完油耗/静音/智驾/加速制动等测试。"
+    },
+    {
+     "dt": "2026-12-27",
+     "title": "替孩子存下吧！ 高考",
+     "url": "https://www.moyudata.com/hot/wechat-video/education",
+     "value": 59,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat-video/education",
+     "days": 1,
+     "label": "替孩子存下吧！ 高考"
+    }
+   ]
+  },
+  "5": {
+   "unit": "阅读",
+   "kind": "发布样本",
+   "total": 4,
+   "items": [
+    {
+     "dt": "2026-12-27",
+     "title": "华为女员工坠亡，更多信息流出，到底哪里出了问题",
+     "url": "https://www.moyudata.com/hot/wechat/finance",
+     "value": 100000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat/finance",
+     "days": 1,
+     "label": "华为女员工坠亡，更多信息流出，到底哪里出了问题"
+    },
+    {
+     "dt": "2026-12-27",
+     "title": "古巴国家主席发声：古巴不会投降，也不会措手不及！外媒：美军舰已抵近古巴近海，约20架美军机向佛州集结…",
+     "url": "https://www.moyudata.com/hot/wechat/finance",
+     "value": 100000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat/finance",
+     "days": 1,
+     "label": "古巴国家主席发声：古巴不会投降，也不会措手不及！外媒：美军舰已抵近古巴近海，约20架美军机向佛州集结…"
+    },
+    {
+     "dt": "2026-12-27",
+     "title": "全部下架、召回！假卤牛肉，冲上热搜！央视曝光→",
+     "url": "https://www.moyudata.com/hot/wechat/finance",
+     "value": 100000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat/finance",
+     "days": 1,
+     "label": "全部下架、召回！假卤牛肉，冲上热搜！央视曝光→"
+    },
+    {
+     "dt": "2026-12-27",
+     "title": "谈谈我对22岁女生遭受职场霸凌自杀的新闻看法。",
+     "url": "https://www.moyudata.com/hot/wechat/workplace",
+     "value": 40000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat/workplace",
+     "days": 1,
+     "label": "谈谈我对22岁女生遭受职场霸凌自杀的新闻看法。"
+    }
+   ]
+  },
+  "12": {
+   "unit": "阅读",
+   "kind": "发布样本",
+   "total": 1,
+   "items": [
+    {
+     "dt": "2026-12-27",
+     "title": "新规实施后打车难，上海网友称叫货拉拉“运自己”，平台回应：如有货物运输可选“人跟车”，但无货载人属违规",
+     "url": "https://www.moyudata.com/hot/baijiahao",
+     "value": 321000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/baijiahao",
+     "days": 1,
+     "label": "新规实施后打车难，上海网友称叫货拉拉“运自己”，平台回应：如有货物运输可选“人跟车”，但无货载人属违规"
     }
    ]
   }
@@ -2423,7 +3309,7 @@
   "5": {
    "unit": "阅读",
    "kind": "发布样本",
-   "total": 2,
+   "total": 10,
    "items": [
     {
      "dt": "2026-12-26",
@@ -2444,6 +3330,130 @@
      "source": "https://www.moyudata.com/hot/wechat",
      "days": 1,
      "label": "做7件小事，好好跟2026说再见"
+    },
+    {
+     "dt": "2026-12-26",
+     "title": "利好来了！北京，重大发布",
+     "url": "https://www.moyudata.com/hot/wechat/finance",
+     "value": 100000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat/finance",
+     "days": 1,
+     "label": "利好来了！北京，重大发布"
+    },
+    {
+     "dt": "2026-12-26",
+     "title": "推荐｜洛阳中心医院党委副书记、院长闫宏宪",
+     "url": "https://www.moyudata.com/hot/wechat/health",
+     "value": 100000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat/health",
+     "days": 1,
+     "label": "推荐｜洛阳中心医院党委副书记、院长闫宏宪"
+    },
+    {
+     "dt": "2026-12-26",
+     "title": "小米粥再次被点名！研究发现：吃得越多，肺癌患者病情或会好转？",
+     "url": "https://www.moyudata.com/hot/wechat/health",
+     "value": 100000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat/health",
+     "days": 1,
+     "label": "小米粥再次被点名！研究发现：吃得越多，肺癌患者病情或会好转？"
+    }
+   ]
+  },
+  "1": {
+   "unit": "点赞",
+   "kind": "发布样本",
+   "total": 7,
+   "items": [
+    {
+     "dt": "2026-12-26",
+     "title": "邂逅难得一见的“日照金山”，接住这份大自然的祝福。愿您阖家安康，心想事成。 日照金山",
+     "url": "https://www.moyudata.com/hot/wechat-video/ai-tech",
+     "value": 1492,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat-video/ai-tech",
+     "days": 1,
+     "label": "邂逅难得一见的“日照金山”，接住这份大自然的祝福。愿您阖家安康，心想事成。 日照金山"
+    },
+    {
+     "dt": "2026-12-26",
+     "title": "楠楠真是越长大越不懂事了，今天又想让我把卡给她解开，家里做好的饭不吃，就要点外卖，还吃不完都浪费了，绝对不能再惯着她…",
+     "url": "https://www.moyudata.com/hot/wechat-video/education",
+     "value": 507,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat-video/education",
+     "days": 1,
+     "label": "楠楠真是越长大越不懂事了，今天又想让我把卡给她解开，家里做好的饭不吃，就要点外卖，还吃不完都浪费了，绝对不能再惯着她…"
+    },
+    {
+     "dt": "2026-12-26",
+     "title": "㊗️所有属牛人平安健康越来越好。 ㊗️所有属牛人平安健康 属牛 越来越好 原创视频 自媒体创业 涨粉",
+     "url": "https://www.moyudata.com/hot/wechat-video/creator",
+     "value": 183,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat-video/creator",
+     "days": 1,
+     "label": "㊗️所有属牛人平安健康越来越好。 ㊗️所有属牛人平安健康 属牛 越来越好 原创视频 自媒体创业 涨粉"
+    },
+    {
+     "dt": "2026-12-26",
+     "title": "业绩垫底，情商封顶。",
+     "url": "https://www.moyudata.com/hot/wechat-video/workplace",
+     "value": 124,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat-video/workplace",
+     "days": 1,
+     "label": "业绩垫底，情商封顶。"
+    },
+    {
+     "dt": "2026-12-26",
+     "title": "《众包员工》",
+     "url": "https://www.moyudata.com/hot/wechat-video/workplace",
+     "value": 108,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat-video/workplace",
+     "days": 1,
+     "label": "《众包员工》"
+    }
+   ]
+  },
+  "12": {
+   "unit": "阅读",
+   "kind": "发布样本",
+   "total": 3,
+   "items": [
+    {
+     "dt": "2026-12-26",
+     "title": "飞出新高度",
+     "url": "https://www.moyudata.com/hot/baijiahao",
+     "value": 306000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/baijiahao",
+     "days": 1,
+     "label": "飞出新高度"
+    },
+    {
+     "dt": "2026-12-26",
+     "title": "供水能力提升3倍，居民告别水车拉水",
+     "url": "https://www.moyudata.com/hot/baijiahao",
+     "value": 244000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/baijiahao",
+     "days": 1,
+     "label": "供水能力提升3倍，居民告别水车拉水"
+    },
+    {
+     "dt": "2026-12-26",
+     "title": "山东一1米6女子嫁给身高1米82、体重200斤老公，生出壮汉宝宝，妈妈：儿子两岁半，身高1米、体重超40斤，快抱不动了",
+     "url": "https://www.moyudata.com/hot/baijiahao",
+     "value": 200000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/baijiahao",
+     "days": 1,
+     "label": "山东一1米6女子嫁给身高1米82、体重200斤老公，生出壮汉宝宝，妈妈：儿子两岁半，身高1米、体重超40斤，快抱不动了"
     }
    ]
   }
@@ -2509,7 +3519,7 @@
   "5": {
    "unit": "阅读",
    "kind": "发布样本",
-   "total": 2,
+   "total": 5,
    "items": [
     {
      "dt": "2026-12-25",
@@ -2530,6 +3540,110 @@
      "source": "https://www.moyudata.com/hot/wechat",
      "days": 1,
      "label": "2026年的十大网络热词公布：普通人过日子，真的大变样了"
+    },
+    {
+     "dt": "2026-12-25",
+     "title": "明确了：高中生14天，大学生21天",
+     "url": "https://www.moyudata.com/hot/wechat/education",
+     "value": 100000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat/education",
+     "days": 1,
+     "label": "明确了：高中生14天，大学生21天"
+    },
+    {
+     "dt": "2026-12-25",
+     "title": "协洽咸宁——杭州灵隐寺新春年历如约而至",
+     "url": "https://www.moyudata.com/hot/wechat/lifestyle",
+     "value": 100000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat/lifestyle",
+     "days": 1,
+     "label": "协洽咸宁——杭州灵隐寺新春年历如约而至"
+    },
+    {
+     "dt": "2026-12-25",
+     "title": "十二生肖-属龙的人时来允转！",
+     "url": "https://www.moyudata.com/hot/wechat",
+     "value": 100000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat",
+     "days": 1,
+     "label": "十二生肖-属龙的人时来允转！"
+    }
+   ]
+  },
+  "1": {
+   "unit": "点赞",
+   "kind": "发布样本",
+   "total": 8,
+   "items": [
+    {
+     "dt": "2026-12-25",
+     "title": "12月26日，星期六，农历十一月十八。新晨纳吉，福伴朝夕，祝您日子舒心，福气随身！早安！",
+     "url": "https://www.moyudata.com/hot/wechat-video/ai-tech",
+     "value": 2313,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat-video/ai-tech",
+     "days": 1,
+     "label": "晨间问候与祝福"
+    },
+    {
+     "dt": "2026-12-25",
+     "title": "4S店违约还要扣定金事件第二集—我被挂了4次电话 买车 汽车人共创计划",
+     "url": "https://www.moyudata.com/hot/wechat-video/auto",
+     "value": 1332,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat-video/auto",
+     "days": 1,
+     "label": "4S店违约还要扣定金事件第二集—我被挂了4次电话 买车 汽车人共创计划"
+    },
+    {
+     "dt": "2026-12-25",
+     "title": "【轰】女孩子从小就应该听这些话长大啊！！",
+     "url": "https://www.moyudata.com/hot/wechat-video/education",
+     "value": 552,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat-video/education",
+     "days": 1,
+     "label": "【轰】女孩子从小就应该听这些话长大啊！！"
+    },
+    {
+     "dt": "2026-12-25",
+     "title": "别人往车里装 AI，AIVA 是AI定义汽车，先有 AI 再有车",
+     "url": "https://www.moyudata.com/hot/wechat-video/auto",
+     "value": 547,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat-video/auto",
+     "days": 1,
+     "label": "别人往车里装 AI，AIVA 是AI定义汽车，先有 AI 再有车"
+    },
+    {
+     "dt": "2026-12-25",
+     "title": "十八十八，好运大发！祝您财源日日发，天天笑开花，日子乐哈哈！ 祝福",
+     "url": "https://www.moyudata.com/hot/wechat-video/ai-tech",
+     "value": 415,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat-video/ai-tech",
+     "days": 1,
+     "label": "十八十八，好运大发！祝您财源日日发，天天笑开花，日子乐哈哈！ 祝福"
+    }
+   ]
+  },
+  "12": {
+   "unit": "阅读",
+   "kind": "发布样本",
+   "total": 1,
+   "items": [
+    {
+     "dt": "2026-12-25",
+     "title": "咕咕嘎嘎的童年往事｜童年回忆里的辣条",
+     "url": "https://www.moyudata.com/hot/baijiahao",
+     "value": 211000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/baijiahao",
+     "days": 1,
+     "label": "咕咕嘎嘎的童年往事｜童年回忆里的辣条"
     }
    ]
   }
@@ -3050,6 +4164,147 @@
      "source": "https://www.v2ex.com/t/1266717",
      "days": 1,
      "label": "90-94 年出生，没结婚的人还有可能结婚吗"
+    }
+   ]
+  },
+  "1": {
+   "unit": "点赞",
+   "kind": "发布样本",
+   "total": 8,
+   "items": [
+    {
+     "dt": "2026-12-24",
+     "title": "感谢大家的关心和认可 高速救援",
+     "url": "https://www.moyudata.com/hot/wechat-video/ai-tech",
+     "value": 98000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat-video/ai-tech",
+     "days": 1,
+     "label": "感谢大家的关心和认可 高速救援"
+    },
+    {
+     "dt": "2026-12-24",
+     "title": "“不想让孩子饿着肚子去上学。”学生买早餐发现忘带钱，店铺老板爽快让其拿走吃，第二天一大早学生赶来还钱。暖心的老板…",
+     "url": "https://www.moyudata.com/hot/wechat-video/ai-tech",
+     "value": 31000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat-video/ai-tech",
+     "days": 1,
+     "label": "“不想让孩子饿着肚子去上学。”学生买早餐发现忘带钱，店铺老板爽快让其拿走吃，第二天一大早学生赶来还钱。暖心的老板…"
+    },
+    {
+     "dt": "2026-12-24",
+     "title": "学历大通胀时代来临，该怎么应对？ 财经知识 教育发展 大学生前景",
+     "url": "https://www.moyudata.com/hot/wechat-video/education",
+     "value": 847,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat-video/education",
+     "days": 1,
+     "label": "学历大通胀时代来临，该怎么应对？ 财经知识 教育发展 大学生前景"
+    },
+    {
+     "dt": "2026-12-24",
+     "title": "特斯拉无人驾驶汽车开卖了，新车自己开到你家",
+     "url": "https://www.moyudata.com/hot/wechat-video/auto",
+     "value": 140,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat-video/auto",
+     "days": 1,
+     "label": "特斯拉无人驾驶汽车开卖了，新车自己开到你家"
+    },
+    {
+     "dt": "2026-12-24",
+     "title": "日更100天后，她断更100天了。来评论区，给这个小盆友一点动力吧，哈哈哈。 自媒体 IP @朱佳航 @朱佳航的碎碎念",
+     "url": "https://www.moyudata.com/hot/wechat-video/creator",
+     "value": 96,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat-video/creator",
+     "days": 1,
+     "label": "日更100天后，她断更100天了。来评论区，给这个小盆友一点动力吧，哈哈哈。 自媒体 IP @朱佳航 @朱佳航的碎碎念"
+    }
+   ]
+  },
+  "5": {
+   "unit": "阅读",
+   "kind": "发布样本",
+   "total": 11,
+   "items": [
+    {
+     "dt": "2026-12-24",
+     "title": "1、正月生是来还债的",
+     "url": "https://www.moyudata.com/hot/wechat/education",
+     "value": 100000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat/education",
+     "days": 1,
+     "label": "1、正月生是来还债的"
+    },
+    {
+     "dt": "2026-12-24",
+     "title": "女性胸罩杯ABCDE，到底是如何测量？",
+     "url": "https://www.moyudata.com/hot/wechat/health",
+     "value": 100000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat/health",
+     "days": 1,
+     "label": "女性胸罩杯ABCDE，到底是如何测量？"
+    },
+    {
+     "dt": "2026-12-24",
+     "title": "辽宁省管干部任前公示",
+     "url": "https://www.moyudata.com/hot/wechat/lifestyle",
+     "value": 100000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat/lifestyle",
+     "days": 1,
+     "label": "辽宁省管干部任前公示"
+    },
+    {
+     "dt": "2026-12-24",
+     "title": "刷到新娘穿着礼服在ATM前存钱这一幕，说实话挺触动的",
+     "url": "https://www.moyudata.com/hot/wechat/lifestyle",
+     "value": 98000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat/lifestyle",
+     "days": 1,
+     "label": "刷到新娘穿着礼服在ATM前存钱这一幕，说实话挺触动的"
+    },
+    {
+     "dt": "2026-12-24",
+     "title": "陈伟霆北京豪宅曝光！何穗晒巨型圣诞树，落地窗外是雪景庭院，1岁儿子意外抢镜！",
+     "url": "https://www.moyudata.com/hot/wechat/lifestyle",
+     "value": 90000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat/lifestyle",
+     "days": 1,
+     "label": "陈伟霆北京豪宅曝光！何穗晒巨型圣诞树，落地窗外是雪景庭院，1岁儿子意外抢镜！"
+    }
+   ]
+  },
+  "12": {
+   "unit": "阅读",
+   "kind": "发布样本",
+   "total": 2,
+   "items": [
+    {
+     "dt": "2026-12-24",
+     "title": "冰雪大世界女团表演，台下观众握手差点变摸腿，穿太厚根本没感觉",
+     "url": "https://www.moyudata.com/hot/baijiahao",
+     "value": 707000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/baijiahao",
+     "days": 1,
+     "label": "冰雪大世界女团表演，台下观众握手差点变摸腿，穿太厚根本没感觉"
+    },
+    {
+     "dt": "2026-12-24",
+     "title": "复杂路况、陌生道路，华为乾崑智驾ADS 5车位到车位有多不一样？",
+     "url": "https://www.moyudata.com/hot/baijiahao",
+     "value": 291000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/baijiahao",
+     "days": 1,
+     "label": "复杂路况、陌生道路，华为乾崑智驾ADS 5车位到车位有多不一样？"
     }
    ]
   }
@@ -3633,7 +4888,7 @@
   "5": {
    "unit": "阅读",
    "kind": "发布样本",
-   "total": 3,
+   "total": 14,
    "items": [
     {
      "dt": "2026-12-23",
@@ -3664,6 +4919,120 @@
      "source": "https://www.moyudata.com/hot/wechat",
      "days": 1,
      "label": "澳网红称在英国航母上偷偷放追踪器，通过手机看到航母实时位置，英国海军紧急调查；此前有英军发跑步记录意外暴露位置"
+    },
+    {
+     "dt": "2026-12-23",
+     "title": "老人味的原因被找到，40岁后少碰这些",
+     "url": "https://www.moyudata.com/hot/wechat/health",
+     "value": 100000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat/health",
+     "days": 1,
+     "label": "老人味的原因被找到，40岁后少碰这些"
+    },
+    {
+     "dt": "2026-12-23",
+     "title": "豆瓣2026年度电影榜单，这一年的好电影全在这里了！",
+     "url": "https://www.moyudata.com/hot/wechat/lifestyle",
+     "value": 100000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat/lifestyle",
+     "days": 1,
+     "label": "豆瓣2026年度电影榜单，这一年的好电影全在这里了！"
+    }
+   ]
+  },
+  "1": {
+   "unit": "点赞",
+   "kind": "发布样本",
+   "total": 9,
+   "items": [
+    {
+     "dt": "2026-12-23",
+     "title": "黎家盈：现在我可以对全国人民，特别是香港市民说，我完成了祖国和人民赋予我的使命，我没有辜负大家的期望。",
+     "url": "https://www.moyudata.com/hot/wechat-video/ai-tech",
+     "value": 42000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat-video/ai-tech",
+     "days": 1,
+     "label": "黎家盈：现在我可以对全国人民，特别是香港市民说，我完成了祖国和人民赋予我的使命，我没有辜负大家的期望。"
+    },
+    {
+     "dt": "2026-12-23",
+     "title": "商务部对两家在华日资企业作出了行政处罚 两家企业被罚超5亿元",
+     "url": "https://www.moyudata.com/hot/wechat-video/ai-tech",
+     "value": 33000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat-video/ai-tech",
+     "days": 1,
+     "label": "商务部对两家在华日资企业作出了行政处罚 两家企业被罚超5亿元"
+    },
+    {
+     "dt": "2026-12-23",
+     "title": "创造，是另一种抵达。",
+     "url": "https://www.moyudata.com/hot/wechat-video/auto",
+     "value": 1941,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat-video/auto",
+     "days": 1,
+     "label": "创造，是另一种抵达。"
+    },
+    {
+     "dt": "2026-12-23",
+     "title": "据南方都市报报道，12月22日，四川资阳茶花九年义务教育学校一名八年级学生…",
+     "url": "https://www.moyudata.com/hot/wechat-video/education",
+     "value": 906,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat-video/education",
+     "days": 1,
+     "label": "据南方都市报报道，12月22日，四川资阳茶花九年义务教育学校一名八年级学生…"
+    },
+    {
+     "dt": "2026-12-23",
+     "title": "10万出头 纯电四驱方盒开回家",
+     "url": "https://www.moyudata.com/hot/wechat-video/auto",
+     "value": 701,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat-video/auto",
+     "days": 1,
+     "label": "10万出头 纯电四驱方盒开回家"
+    }
+   ]
+  },
+  "12": {
+   "unit": "阅读",
+   "kind": "发布样本",
+   "total": 3,
+   "items": [
+    {
+     "dt": "2026-12-23",
+     "title": "行业首次34吨白车身静压 银河战舰700挑战成功",
+     "url": "https://www.moyudata.com/hot/baijiahao",
+     "value": 826000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/baijiahao",
+     "days": 1,
+     "label": "行业首次34吨白车身静压 银河战舰700挑战成功"
+    },
+    {
+     "dt": "2026-12-23",
+     "title": "湖南一女子网购被子，发现图案带AI水印，网友调侃：这波算是赚到了，起码是近两年的新货；客服致歉并表示会转交售后处理",
+     "url": "https://www.moyudata.com/hot/baijiahao",
+     "value": 289000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/baijiahao",
+     "days": 1,
+     "label": "湖南一女子网购被子，发现图案带AI水印，网友调侃：这波算是赚到了，起码是近两年的新货；客服致歉并表示会转交售后处理"
+    },
+    {
+     "dt": "2026-12-23",
+     "title": "【 】一起看 陈丽君_点绛唇 倾情演绎《我的大观园》选段，一唱一咏之间，尽显婉转越音的独特雅韵~（央视文艺）",
+     "url": "https://www.moyudata.com/hot/baijiahao",
+     "value": 239000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/baijiahao",
+     "days": 1,
+     "label": "【 】一起看 陈丽君_点绛唇 倾情演绎《我的大观园》选段，一唱一咏之间，尽显婉转越音的独特雅韵~（央视文艺）"
     }
    ]
   }
@@ -4366,7 +5735,7 @@
   "1": {
    "unit": "点赞",
    "kind": "发布样本",
-   "total": 1,
+   "total": 2,
    "items": [
     {
      "dt": "2026-12-22",
@@ -4377,6 +5746,16 @@
      "source": "https://www.moyudata.com/hot/wechat-video",
      "days": 1,
      "label": "晨间问候与祝福"
+    },
+    {
+     "dt": "2026-12-22",
+     "title": "自媒体创作",
+     "url": "https://www.moyudata.com/hot/wechat-video/creator",
+     "value": 177,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat-video/creator",
+     "days": 1,
+     "label": "自媒体创作"
     }
    ]
   }
@@ -7147,6 +8526,23 @@
      "label": "美国有一种教育，一边学习一边赚钱，为什么很多中国家长却不知道？"
     }
    ]
+  },
+  "5": {
+   "unit": "阅读",
+   "kind": "发布样本",
+   "total": 1,
+   "items": [
+    {
+     "dt": "2026-12-14",
+     "title": "杨幂工作室“单发神图”，被吐槽有“老人味”！网友：能不能招点懂审美的年轻人啊？",
+     "url": "https://www.moyudata.com/hot/wechat",
+     "value": 100000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat",
+     "days": 1,
+     "label": "杨幂工作室“单发神图”，被吐槽有“老人味”！网友：能不能招点懂审美的年轻人啊？"
+    }
+   ]
   }
  },
  "2026-12-13": {
@@ -7256,8 +8652,18 @@
   "5": {
    "unit": "阅读",
    "kind": "发布样本",
-   "total": 4,
+   "total": 5,
    "items": [
+    {
+     "dt": "2026-12-12",
+     "title": "深圳地铁老板“大头照”广告惹争议！网友：视觉污染，沦为县城审美",
+     "url": "https://www.moyudata.com/hot/wechat",
+     "value": 100000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat",
+     "days": 1,
+     "label": "深圳地铁老板“大头照”广告惹争议！网友：视觉污染，沦为县城审美"
+    },
     {
      "dt": "2026-12-12",
      "title": "梁杰财遇袭身亡，筹款超7500万元，其表弟回应是否成立基金会：不会贸然决定；涉嫌杀害梁杰财的13岁嫌犯首度道歉…",
@@ -7696,7 +9102,7 @@
   "5": {
    "unit": "阅读",
    "kind": "发布样本",
-   "total": 1,
+   "total": 2,
    "items": [
     {
      "dt": "2026-12-01",
@@ -7707,6 +9113,16 @@
      "source": "https://www.moyudata.com/hot/wechat",
      "days": 1,
      "label": "字节上线全模态音频模型Seed Audio 1.5，音频创作也终于迎来了它的Seedance。"
+    },
+    {
+     "dt": "2026-12-01",
+     "title": "AI吐了，张朝阳悟了",
+     "url": "https://www.moyudata.com/hot/wechat",
+     "value": 100000,
+     "rank": null,
+     "source": "https://www.moyudata.com/hot/wechat",
+     "days": 1,
+     "label": "AI吐了，张朝阳悟了"
     }
    ]
   }
